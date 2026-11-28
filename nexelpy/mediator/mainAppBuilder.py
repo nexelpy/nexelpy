@@ -5,8 +5,10 @@ import os
 import sys
 import inspect
 from pathlib import Path
+from .registerations.run_decorator import RunRegistry
 from ..criptyle.nexcript.runtime_info import RuntimeInfo
 from .reloader import Reloader
+from .registerations.moduleRunHasDecorator import ModuleRunHasDecorator
 from .mainAppHelper import (
     print_branding,
     setup_routes,
@@ -18,6 +20,7 @@ from .mainAppHelper import (
     resolve_secret_key
 )
 from rich.console import Console
+
 console = Console()
 
 class MainAppBuilder(Starlette):
@@ -33,37 +36,55 @@ class MainAppBuilder(Starlette):
         self.Middleware_modules: list[str] = []
         self.manual_routes: list[dict] = []
         self.ignore_watch_dirs = ignore_watch_dirs or []
-        
-        # ---------- 2. Detect parent vs child  ----------
+
+        # ---------- 2. Detect parent vs child ----------
         is_direct_run = sys.argv[0].endswith(".py")
         self._is_parent = is_direct_run and not Reloader.is_child()
 
-        # ---------- 3. Secret Key & Branding ----------
+        # ---------- 3. Secret Key & Branding & Node ----------
         self.secretKey = resolve_secret_key(secretKey)
         has_env_key = bool(secretKey or os.getenv("NEXELPY_SECRET_KEY"))
         
-        # ---------- 4. Node.js info ----------
         info = RuntimeInfo()
         self.has_node = info.has_node
         self.node_version_ok = info.node_version_ok
         self.node_version = info.node_version
 
-        # ---------- 5. Setup ----------
         if self._is_parent:
             print_branding(self.root_Path, self.has_node, has_secret_key=has_env_key)
         else:
+            # ---------- 4. Scan Routes and Run Hooks ----------
             result = setup_routes(self, self.file)
             self.AutoRegister_list = result["routes"]
             self.Middleware_modules = result["middleware_modules"]
+            run_modules = result.get("run_modules", [])
+
+            # A. Import modules with @Run decorator
+            ModuleRunHasDecorator(run_modules).run()
+
+            # B. Execute Before hooks
+            for func in RunRegistry().get_before():
+                func()
+
+            # C. Register routes
             register_root_list(self, self.AutoRegister_list)
+
+            # D. Execute After hooks
+            for func in RunRegistry().get_after():
+                func()
+
+            # E. Setup Middlewares
             setup_middlewares(self)
 
-        # ---------- 6. Production Static Files Warning ----------
+        # ---------- 5. Production Static Files Warning & Setup ----------
         setup_statics(self, self.file, mountStatics)
-        StaticProductionVerifier.verify_startup(mount_statics=mountStatics, is_direct_run=is_direct_run, is_parent=self._is_parent)
+        StaticProductionVerifier.verify_startup(
+            mount_statics=mountStatics, 
+            is_direct_run=is_direct_run, 
+            is_parent=self._is_parent
+        )
         self._signal_ready()
 
-    # ---------------------------------------------------------
     def _signal_ready(self) -> None:
         path = os.getenv("NEXELPY_READY_FILE")
         if not path:
@@ -73,17 +94,14 @@ class MainAppBuilder(Starlette):
         except Exception:
             pass
 
-    # ---------------------------------------------------------
     def run(self, host="127.0.0.1", port=8000):
         self.is_local = True
         self.session_secure = False
         run_app(self, host=host, port=port)
 
-    # ---------------------------------------------------------
     def add_manual_route(self, route="", prefix="", methods=None, func=None):
-        return add_manual_route(self, route=route, prefix=prefix, methods=methods, func=func,)
+        return add_manual_route(self, route=route, prefix=prefix, methods=methods, func=func)
 
-    # ---------------------------------------------------------
     def route(self, route="", methods=["GET"], prefix=""):
         def decorator(func):
             if not inspect.iscoroutinefunction(func):
@@ -92,6 +110,7 @@ class MainAppBuilder(Starlette):
                 console.print(f"         [blue]error:[/blue] Handler must be async (use 'async def').")
                 console.print()
                 sys.exit(1)
+            
             self.add_manual_route(route=route, prefix=prefix, methods=methods, func=func)
             return func
         return decorator

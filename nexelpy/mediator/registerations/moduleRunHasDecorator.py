@@ -1,10 +1,8 @@
 import importlib
-import sys
 from rich.console import Console
 from datetime import datetime
 
 console = Console()
-
 
 class ModuleRunHasDecorator:
     def __init__(self, modules: list):
@@ -17,7 +15,7 @@ class ModuleRunHasDecorator:
             except Exception as e:
                 console.print(
                     f"\n[yellow]{datetime.now().strftime('%H:%M:%S')}[/yellow] "
-                    f"[bold red](nexelpy Import Error):[/bold red]"
+                    f"[bold red](NexelPy Import Error):[/bold red]"
                 )
                 console.print(f"         [blue]module:[/blue] {module_name}")
                 console.print(f"         [blue]error:[/blue] {str(e)}")

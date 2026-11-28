@@ -677,8 +677,80 @@ return x.RESPONSE(status_code=200, theme="dark", user_role="admin")
   "user_role": "admin",
 }
 ```
-
 ---
+
+
+## Lifecycle Hooks (@Run)
+
+In real-world projects, not every file is tied to a Route or a Plugin. Sometimes you need to execute code at startup (e.g., generating HTML from Markdown files or compiling SCSS), but you don't want to import that file into `main.py`.
+
+The **`@Run`** decorator is built exactly for this purpose. Any code decorated with `@Run` is automatically detected by the NexelPy scanner and executed at startup.
+
+### The `@Run` Decorator
+This decorator accepts a `when` argument with two possible values:
+*   **`@Run("before")`**: Executes the code **before** routes are registered in the application.
+*   **`@Run("after")`**: Executes the code **after** routes are registered.
+
+**Important Note:** You do not need to import the file containing the `@Run` decorator into `main.py`. NexelPy will find and execute it automatically.
+
+### When to use `before` vs `after`?
+*   **Before Registering Routes (`before`):** Use this when your function's output must be ready **before** the server starts. For instance, if you are generating a `sitemap.xml` or compiling static files (like SCSS to CSS), use `before` to ensure these files exist before the first user request.
+*   **After Registering Routes (`after`):** Use this when your function needs access to application data (like the list of registered routes) or performs cleanup tasks. For example, clearing temporary files after the server has started.
+
+### Example 1: Compiling Markdown to HTML (Before Startup)
+Suppose you have a `docs` folder full of `.md` files and want to convert them to `.html` at startup to improve page load speed.
+
+**File `md_compiler.py`:**
+```python
+import markdown
+from pathlib import Path
+from nexelpy import Run
+
+# Using "before" ensures HTML files are ready before routes are registered
+@Run("before")
+def compile_markdown_docs():
+    docs_dir = Path("docs")
+    output_dir = Path("static/docs_html")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for md_file in docs_dir.glob("*.md"):
+        html_content = markdown.markdown(md_file.read_text(encoding="utf-8"))
+        html_file = output_dir / (md_file.stem + ".html")
+        html_file.write_text(html_content, encoding="utf-8")
+        
+    print("✅ All Markdown files compiled to HTML.")
+```
+
+### Example 2: Generating a Sitemap (After Startup)
+Suppose you want to generate a `sitemap.xml` file containing a list of all registered URLs in the project. You must wait until the routes are registered.
+
+**File `sitemap_gen.py`:**
+```python
+from pathlib import Path
+from nexelpy import Run
+
+@Run("after")
+def generate_sitemap():
+    # Here, we simulate fetching the URLs (e.g., from a database or a static list)
+    urls = ["/", "/about", "/docs/quick-start"]
+    
+    xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for url in urls:
+        xml_content += f"  <url><loc>https://nexelpy.net{url}</loc></url>\n"
+    xml_content += "</urlset>"
+    
+    Path("static/sitemap.xml").write_text(xml_content)
+    print("✅ Sitemap generated successfully.")
+```
+
+### How does `@Run` work under the hood?
+1. The NexelPy scanner checks project files and finds any file decorated with `@Run`.
+2. It imports that file (which registers the function in the `RunRegistry`).
+3. It executes the functions marked with `before` in order.
+4. It registers the routes.
+5. It executes the functions marked with `after`.
+
+With this feature, you can manage complex project workflows (like static site generation or asset compilation) entirely within NexelPy, without needing external scripts.
 
 ## API Responses Management (RestApi)
 

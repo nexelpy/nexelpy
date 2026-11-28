@@ -172,6 +172,7 @@ def test_registration_builder_get_routes_and_find(tmp_path):
         mock_inspector.return_value.run.return_value = {
             "route_modules": [],
             "middleware_modules": [],
+             "run_modules": []
         }
 
         builder = RegistrationBuilder(str(main))

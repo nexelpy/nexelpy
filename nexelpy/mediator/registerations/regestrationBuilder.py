@@ -18,6 +18,7 @@ class RegistrationBuilder:
         self._scanned_modules: List[str] = []
         self._route_modules: List[str] = []
         self._middleware_modules: List[str] = []
+        self._run_modules: List[str] = [] 
         self._registered_routes: List[Dict] = []
 
     def run(self) -> Dict:
@@ -26,6 +27,7 @@ class RegistrationBuilder:
             {
                 "routes": [...],
                 "middleware_modules": [...],
+                "run_modules": [...],
             }
         """
         console.print("=" * 80)
@@ -40,6 +42,7 @@ class RegistrationBuilder:
         inspected = inspector.run()
         self._route_modules = inspected["route_modules"]
         self._middleware_modules = inspected["middleware_modules"]
+        self._run_modules = inspected["run_modules"] 
 
         console.print(
             f"[bold][NexelPy Inspector][/bold] [blue]modules with Route :[/blue] "
@@ -50,6 +53,11 @@ class RegistrationBuilder:
             f"{len(self._middleware_modules)}"
         )
 
+        console.print(
+            f"[bold][NexelPy Inspector][/bold] [blue]modules with Run :[/blue] "
+            f"{len(self._run_modules)}"
+        )
+
         if self._middleware_modules:
             runner_middleware = ModuleRunHasDecorator(self._middleware_modules)
             runner_middleware.run()
@@ -58,13 +66,14 @@ class RegistrationBuilder:
             runner_route = ModuleRunHasDecorator(self._route_modules)
             runner_route.run()
 
+
         self._registered_routes = self._registry.get_all()
 
         return {
             "routes": self._registered_routes,
             "middleware_modules": self._middleware_modules,
+            "run_modules": self._run_modules  
         }
-
 
     def get_routes(self) -> List[Dict]:
         return self._registered_routes

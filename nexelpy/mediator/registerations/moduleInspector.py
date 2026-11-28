@@ -14,7 +14,8 @@ class ModuleInspector:
         self._scan_python_file = scan_python_file
         self._route_modules = []
         self._middleware_modules = []
-
+        self._run_modules = []
+        
     def run(self) -> dict:
         """
         Returns:
@@ -25,12 +26,13 @@ class ModuleInspector:
         """
         self._route_modules = []
         self._middleware_modules = []
-
+        self._run_modules = [] 
         if not self._root:
             console.print("[red]Error: root project not set.[/red]")
             return {
                 "route_modules": [],
                 "middleware_modules": [],
+                 "run_modules": [],
             }
 
         for module_name in self._scan_python_file:
@@ -61,6 +63,7 @@ class ModuleInspector:
 
             found_route = False
             found_middleware = False
+            found_run = False
 
             for node in ast.walk(tree):
                 if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -76,13 +79,18 @@ class ModuleInspector:
                         if not found_middleware:
                             self._middleware_modules.append(module_name)
                             found_middleware = True
+                    elif decorator_name == 'Run':
+                        if not found_run:
+                            self._run_modules.append(module_name)
+                            found_run = True
 
-                if found_route and found_middleware:
+                if found_route and found_middleware and found_run:
                     break
 
         return {
             "route_modules": self._route_modules,
             "middleware_modules": self._middleware_modules,
+            "run_modules": self._run_modules
         }
 
     @staticmethod

@@ -48,3 +48,26 @@ class PathBuilder:
         base_str = self._project_root_str if is_root_path else str(self._current_dir)
 
         return _cached_resolve_file(base_str, standard_path, self._project_root_str)
+
+
+
+
+class Pathing:
+    def __init__(self, current_file, relative_path):
+        caller_dir = Path(current_file).resolve().parent
+        
+        if relative_path.startswith("."):
+            dots = len(relative_path) - len(relative_path.lstrip("."))
+            rest = relative_path[dots:].lstrip("/")
+            base = caller_dir
+            for _ in range(dots - 1):
+                base = base.parent
+            self._path = (base / rest).resolve()
+        else:
+            self._path = (caller_dir / relative_path).resolve()
+
+    def __str__(self):
+        return str(self._path)
+
+    def __fspath__(self):
+        return str(self._path)

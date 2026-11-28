@@ -689,6 +689,81 @@ return x.RESPONSE(status_code=200, theme="dark", user_role="admin")
 ---
 
 
+## Lifecycle Hooks (@Run)
+
+در پروژه‌های واقعی، همیشه تمام فایل‌ها به یک Route (مسیر) یا Plugin متصل نمی‌شوند. گاهی نیاز دارید کدی در زمان استارتاپ اجرا شود (مثلاً ساخت فایل‌های HTML از Markdown یا کامپایل SCSS)، اما نمی‌خواهید آن فایل را در `main.py` ایمپورت کنید.
+
+دکوریتور **`@Run`** برای همین کار ساخته شده است. کدی که با این دکوریتور نوشته می‌شود، توسط اسکنر NexelPy پیدا شده و در زمان استارتاپ اجرا می‌شود.
+
+### دکوریتور `@Run`
+این دکوریتور دو حالت (When) دارد:
+*   **`@Run("before")`**: کد **قبل از** ثبت Routeها در اپلیکیشن اجرا می‌شود.
+*   **`@Run("after")`**: کد **بعد از** ثبت Routeها اجرا می‌شود.
+
+**نکته مهم:** نیازی نیست فایلی که دکوریتور `@Run` دارد را در `main.py` ایمپورت کنید. NexelPy خودش آن را در زمان اجرا پیدا و اجرا می‌کند.
+
+### تفاوت `before` و `after` چیست و کدام را انتخاب کنیم؟
+*   **قبل از ثبت Routeها (`before`):** زمانی استفاده می‌شود که خروجی تابع شما باید **قبل از** راه‌اندازی سرور آماده باشد. مثلاً اگر در حال ساخت یک فایل `sitemap.xml` یا کامپایل فایل‌های استاتیک (مثل CSS) هستید، باید از `before` استفاده کنید تا مطمئن شوید فایل‌ها قبل از اولین درخواست کاربر آماده هستند.
+*   **بعد از ثبت Routeها (`after`):** زمانی استفاده می‌شود که تابع شما به اطلاعات اپلیکیشن (مثل لیست Routeهای ثبت‌شده) نیاز دارد، یا کارهای پاکسازی (Cleanup) را انجام می‌دهد. مثلاً پاک کردن فایل‌های موقت بعد از بالا آمدن سرور.
+
+### مثال ۱: ساخت فایل HTML از Markdown (قبل از استارتاپ)
+فرض کنید پوشه‌ای به نام `docs` دارید که پر از فایل‌های `.md` است و می‌خواهید آن‌ها را در زمان استارتاپ به `.html` تبدیل کنید تا سرعت لود سایت بالا برود.
+
+**فایل `md_compiler.py`:**
+```python
+import markdown
+from pathlib import Path
+from nexelpy import Run
+
+# با استفاده از before تضمین می‌کنیم که فایل‌های HTML قبل از ثبت روت‌ها آماده می‌شوند
+@Run("before")
+def compile_markdown_docs():
+    docs_dir = Path("docs")
+    output_dir = Path("static/docs_html")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for md_file in docs_dir.glob("*.md"):
+        html_content = markdown.markdown(md_file.read_text(encoding="utf-8"))
+        html_file = output_dir / (md_file.stem + ".html")
+        html_file.write_text(html_content, encoding="utf-8")
+        
+    print("✅ All Markdown files compiled to HTML.")
+```
+*نکته:* چون از `before` استفاده کردیم، این فایل‌های HTML دقیقاً قبل از اینکه سرور Uvicorn شروع به کار کند، ساخته می‌شوند.
+
+### مثال ۲: تولید فایل Sitemap (بعد از استارتاپ)
+فرض کنید می‌خواهید یک فایل `sitemap.xml` بسازید که لیست تمام URLهای ثبت‌شده در پروژه را داشته باشد. برای این کار باید صبر کنید تا Routeها در اپلیکیشن ثبت شوند.
+
+**فایل `sitemap_gen.py`:**
+```python
+from pathlib import Path
+from nexelpy import Run
+
+@Run("after")
+def generate_sitemap():
+    # در اینجا به اپلیکیشن اصلی دسترسی نداریم، 
+    # اما می‌توانیم از فایل‌های تولید شده یا لاگ‌ها استفاده کنیم.
+    # (یا از یک دیتابیس بخوانیم)
+    urls = ["/", "/about", "/docs/quick-start"]
+    
+    xml_content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for url in urls:
+        xml_content += f"  <url><loc>https://nexelpy.net{url}</loc></url>\n"
+    xml_content += "</urlset>"
+    
+    Path("static/sitemap.xml").write_text(xml_content)
+    print("✅ Sitemap generated successfully.")
+```
+
+### چگونه `@Run` کار می‌کند؟ (پشت صحنه)
+1. اسکنر NexelPy فایل‌های پروژه را بررسی می‌کند و هر فایلی که دکوریتور `@Run` داشته باشد را پیدا می‌کند.
+2. آن فایل را ایمپورت می‌کند (که باعث ثبت تابع در `RunRegistry` می‌شود).
+3. توابعی که `before` هستند را به ترتیب اجرا می‌کند.
+4. روت‌ها را ثبت می‌کند.
+5. توابعی که `after` هستند را اجرا می‌کند.
+
+با این قابلیت، می‌توانید پروژه‌های پیچیده‌ای (مثل سیستم‌های مدیریت محتوا یا وبلاگ‌های استاتیک) را بدون نیاز به اسکریپت‌های جانبی، کاملاً درون خود NexelPy مدیریت کنید.
+
 
 
 ## مدیریت پاسخ‌های API (RestApi)
