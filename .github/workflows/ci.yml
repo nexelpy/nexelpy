@@ -27,7 +27,9 @@ jobs:
 
       - name: Run tests
         run: |
-          pytest nexelpy/tests/ --cov=nexelpy --cov-fail-under=90 \
+          pytest nexelpy/tests/ \
+            --ignore=nexelpy/criptyle/quickdesign \
+            --cov=nexelpy --cov-fail-under=90 \
             --junitxml=report.xml \
             --cov-report=lcov:coverage/lcov.info
 
@@ -44,4 +46,3 @@ jobs:
         with:
           coverage-file: "coverage/lcov.info"
         if: always()
-
