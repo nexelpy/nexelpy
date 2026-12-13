@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فرم‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link is-active" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>فرم‌ها</h1><p class="lead">ورودی‌های هماهنگ با دکمه‌ها: متن، انتخاب، چک‌باکس، سوییچ، اسلایدر و بیشتر.</p>
+        
+<p>خانواده‌ی فرم با دکمه‌ها هماهنگ است: همان مقیاس اندازه و گوشه‌ی گرد، همان حلقه‌ی
+focus با رنگ accent و همان transition. مقدار هر کلاس، رنگ accent است؛ یعنی می‌توانید
+کلید پالت (<code>pink-10</code>) یا رنگ خام (<code>#ea2d8c</code>) بدهید.</p>
+
+<h2 id="classes">یوتیلیتی‌های فرم<a class="doc-anchor" href="#classes">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>عنصر</th></tr></thead><tbody><tr><td><code>input-text</code></td><td>ورودی متنی</td></tr><tr><td><code>input-area</code></td><td>textarea</td></tr><tr><td><code>input-select</code></td><td>select با فلش سفارشی</td></tr><tr><td><code>input-check</code></td><td>checkbox با تیک SVG</td></tr><tr><td><code>input-radio</code></td><td>radio</td></tr><tr><td><code>input-switch</code></td><td>سوییچ</td></tr><tr><td><code>input-range</code></td><td>اسلایدر با thumb سفارشی</td></tr><tr><td><code>input-file</code></td><td>ورودی فایل با دکمه‌ی سفارشی</td></tr><tr><td><code>input-color</code></td><td>ورودی رنگ</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--info">هر یوتیلیتی پسوند سایز می‌گیرد: <code>-sm</code>، بدون پسوند (نرمال) و <code>-lg</code>. مثلاً <code>input-text-sm</code>، <code>input-text</code>، <code>input-text-lg</code>.</div>
+
+<h2 id="text">ورودی متنی (input-text)<a class="doc-anchor" href="#text">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center"><input type="text" class="input-text-sm=blue-8" placeholder="کوچک"><input type="text" class="input-text=blue-8" placeholder="معمولی"><input type="text" class="input-text-lg=blue-8" placeholder="بزرگ"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text-sm=blue-8&quot; placeholder=&quot;کوچک&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8&quot; placeholder=&quot;معمولی&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text-lg=blue-8&quot; placeholder=&quot;بزرگ&quot;&gt;</code></pre>
+  </div>
+</div>
+<p>روی عنصر کلیک کنید تا حلقه‌ی focus را ببینید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center"><input type="text" class="input-text=pink-10" placeholder="رنگ accent صورتی"><input type="text" class="input-text=teal-10" placeholder="رنگ accent فیروزه‌ای"><input type="text" class="input-text=blue-8" placeholder="غیرفعال" disabled></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text=pink-10&quot; placeholder=&quot;رنگ accent صورتی&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text=teal-10&quot; placeholder=&quot;رنگ accent فیروزه‌ای&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8&quot; placeholder=&quot;غیرفعال&quot; disabled&gt;</code></pre>
+  </div>
+</div>
+<h2 id="placeholder">رنگ و سایز placeholder<a class="doc-anchor" href="#placeholder">¶</a></h2>
+<p>کلاس <code>placeholder</code> ظاهر متن راهنمای ورودی را تنظیم می‌کند.
+فرم ساده رنگ می‌گیرد و فرم <code>رنگ|سایز</code> هر دو را:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center"><input type="text" class="input-text=blue-8 placeholder=pink-10" placeholder="placeholder صورتی"><input type="text" class="input-text=blue-8 placeholder=teal-10|1.1rem" placeholder="رنگ + سایز بزرگ‌تر"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8 placeholder=pink-10&quot; placeholder=&quot;placeholder صورتی&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8 placeholder=teal-10|1.1rem mt=8px&quot; placeholder=&quot;رنگ + سایز بزرگ‌تر&quot;&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="area">ناحیه‌ی متنی (input-area)<a class="doc-anchor" href="#area">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><textarea class="input-area=violet-10" placeholder="متن خود را بنویسید..."></textarea></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;textarea class=&quot;input-area=violet-10&quot; placeholder=&quot;متن خود را بنویسید...&quot;&gt;&lt;/textarea&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="select">انتخاب (input-select)<a class="doc-anchor" href="#select">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><select class="input-select=green-10"><option>گزینه‌ی اول</option><option>گزینه‌ی دوم</option><option>گزینه‌ی سوم</option></select></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;select class=&quot;input-select=green-10&quot;&gt;
+  &lt;option&gt;گزینه‌ی اول&lt;/option&gt;
+  &lt;option&gt;گزینه‌ی دوم&lt;/option&gt;
+  &lt;option&gt;گزینه‌ی سوم&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="check">چک‌باکس (input-check)<a class="doc-anchor" href="#check">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><label class="d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px"><input type="checkbox" class="input-check=pink-10" checked> انتخاب شده</label><label class="d=inline-flex flex-items=center flex-gap=8px m=0"><input type="checkbox" class="input-check=pink-10"> انتخاب نشده</label></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;input-check=pink-10&quot; checked&gt; انتخاب شده
+&lt;/label&gt;
+&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;input-check=pink-10&quot;&gt; انتخاب نشده
+&lt;/label&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="radio">رادیو (input-radio)<a class="doc-anchor" href="#radio">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><label class="d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px"><input type="radio" name="r" class="input-radio=blue-8" checked> اول</label><label class="d=inline-flex flex-items=center flex-gap=8px m=0"><input type="radio" name="r" class="input-radio=blue-8"> دوم</label></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;r&quot; class=&quot;input-radio=blue-8&quot; checked&gt; اول
+&lt;/label&gt;
+&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;r&quot; class=&quot;input-radio=blue-8&quot;&gt; دوم
+&lt;/label&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="switch">سوییچ (input-switch)<a class="doc-anchor" href="#switch">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><label class="d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px"><input type="checkbox" class="input-switch=green-10" checked> روشن</label><label class="d=inline-flex flex-items=center flex-gap=8px m=0"><input type="checkbox" class="input-switch=green-10"> خاموش</label></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0 mr=16px&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;input-switch=green-10&quot; checked&gt; روشن
+&lt;/label&gt;
+&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=8px m=0&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;input-switch=green-10&quot;&gt; خاموش
+&lt;/label&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="range">اسلایدر (input-range)<a class="doc-anchor" href="#range">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input type="range" class="input-range=pink-10" value="60"></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;range&quot; class=&quot;input-range=pink-10&quot; value=&quot;60&quot;&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="file">ورودی فایل (input-file)<a class="doc-anchor" href="#file">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input type="file" class="input-file=blue-8"></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;file&quot; class=&quot;input-file=blue-8&quot;&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="color">ورودی رنگ (input-color)<a class="doc-anchor" href="#color">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input type="color" class="input-color=pink-10" value="#ea2d8c"></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;color&quot; class=&quot;input-color=pink-10&quot; value=&quot;#ea2d8c&quot;&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="sizes">اندازه‌ها کنار هم<a class="doc-anchor" href="#sizes">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center"><input type="text" class="input-text-sm=teal-10" placeholder="small"><input type="text" class="input-text=teal-10" placeholder="normal"><input type="text" class="input-text-lg=teal-10" placeholder="large"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text-sm=teal-10&quot; placeholder=&quot;small&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text=teal-10&quot; placeholder=&quot;normal&quot;&gt;
+&lt;input type=&quot;text&quot; class=&quot;input-text-lg=teal-10&quot; placeholder=&quot;large&quot;&gt;</code></pre>
+  </div>
+</div>
+<p>همه‌ی کنترل‌ها پسوند <code>-sm</code> و <code>-lg</code> را می‌پذیرند؛ مثلاً
+<code>input-select-sm</code> و <code>input-select-lg</code>:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center"><select class="input-select-sm=violet-10"><option>small</option></select><select class="input-select=violet-10"><option>normal</option></select><select class="input-select-lg=violet-10"><option>large</option></select></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;select class=&quot;input-select-sm=violet-10&quot;&gt;&lt;option&gt;small&lt;/option&gt;&lt;/select&gt;
+&lt;select class=&quot;input-select=violet-10&quot;&gt;&lt;option&gt;normal&lt;/option&gt;&lt;/select&gt;
+&lt;select class=&quot;input-select-lg=violet-10&quot;&gt;&lt;option&gt;large&lt;/option&gt;&lt;/select&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کنترل</th><th>small</th><th>normal</th><th>large</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>input-text-sm</code></td><td><code>input-text</code></td><td><code>input-text-lg</code></td></tr><tr><td><code>area</code></td><td><code>input-area-sm</code></td><td><code>input-area</code></td><td><code>input-area-lg</code></td></tr><tr><td><code>select</code></td><td><code>input-select-sm</code></td><td><code>input-select</code></td><td><code>input-select-lg</code></td></tr><tr><td><code>check</code></td><td><code>input-check-sm</code></td><td><code>input-check</code></td><td><code>input-check-lg</code></td></tr><tr><td><code>radio</code></td><td><code>input-radio-sm</code></td><td><code>input-radio</code></td><td><code>input-radio-lg</code></td></tr><tr><td><code>switch</code></td><td><code>input-switch-sm</code></td><td><code>input-switch</code></td><td><code>input-switch-lg</code></td></tr><tr><td><code>range</code></td><td><code>input-range-sm</code></td><td><code>input-range</code></td><td><code>input-range-lg</code></td></tr><tr><td><code>file</code></td><td><code>input-file-sm</code></td><td><code>input-file</code></td><td><code>input-file-lg</code></td></tr><tr><td><code>color</code></td><td><code>input-color-sm</code></td><td><code>input-color</code></td><td><code>input-color-lg</code></td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--tip">همه‌ی کنترل‌ها حالت‌های <code>:focus</code>، <code>:disabled</code>، <code>::placeholder</code> و (برای چک‌باکس و سوییچ) <code>:checked</code> را خودکار دارند. رنگ accent روی حلقه‌ی focus و عناصر انتخاب‌شده اثر می‌گذارد.</div>
+
+        <nav class="doc-pager"><a href="buttons.html"><span class="dir">قبلی</span><span class="title">← دکمه‌ها</span></a><a class="next" href="theme.html"><span class="dir">بعدی</span><span class="title">تم روشن/تاریک →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

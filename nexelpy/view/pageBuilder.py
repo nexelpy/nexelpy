@@ -9,7 +9,7 @@ class PageBilder(PluginBuilder):
         self.element("meta",parent=self.headTag,charset="UTF-8",selfClose=True,)
         self.element("meta",parent=self.headTag,name="viewport",content="width=device-width, initial-scale=1.0",selfClose=True,)
         self.element("title",parent=self.headTag,text=title,)
-        self.element("link",parent=self.headTag,rel="icon",href=favicon_path,type=favicon_type,selfClose=True,)
+        # self.element("link",parent=self.headTag,rel="icon",href=favicon_path,type=favicon_type,selfClose=True,)
 
         # self._add_nextyle_links(nextyles)
 

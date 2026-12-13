@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ویژگی‌های فلکس — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link is-active" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>ویژگی‌های فلکس</h1><p class="lead">کنترل دقیق رشد، جهت، تراز و فاصله در فلکس.</p>
+        
+<h2 id="why">چرا ویژگی‌های جدا؟<a class="doc-anchor" href="#why">¶</a></h2>
+<p><code>flex=...</code> حالت‌های پرکاربرد را پوشش می‌دهد. برای کنترل دقیق‌تر
+(مثل رشد، کوچک‌شدن، ترتیب یا فاصله‌ی متفاوت) از کلاس‌های تک‌ویژگی استفاده کنید.</p>
+<h2 id="table">فهرست ویژگی‌ها<a class="doc-anchor" href="#table">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>flex-short</code></td><td>flex</td><td><code>flex-short=1|1|auto</code></td></tr><tr><td><code>flex-grow</code></td><td>flex-grow</td><td><code>flex-grow=1</code></td></tr><tr><td><code>flex-shrink</code></td><td>flex-shrink</td><td><code>flex-shrink=0</code></td></tr><tr><td><code>flex-basis</code></td><td>flex-basis</td><td><code>flex-basis=240px</code></td></tr><tr><td><code>flex-order</code></td><td>order</td><td><code>flex-order=-1</code></td></tr><tr><td><code>flex-self</code></td><td>align-self</td><td><code>flex-self=center</code></td></tr><tr><td><code>flex-content</code></td><td>align-content</td><td><code>flex-content=between</code></td></tr><tr><td><code>flex-justify</code></td><td>justify-content</td><td><code>flex-justify=between</code></td></tr><tr><td><code>flex-items</code></td><td>align-items</td><td><code>flex-items=center</code></td></tr><tr><td><code>flex-dir</code></td><td>flex-direction</td><td><code>flex-dir=row-reverse</code></td></tr><tr><td><code>flex-wrap</code></td><td>flex-wrap</td><td><code>flex-wrap=nowrap</code></td></tr><tr><td><code>flex-flow</code></td><td>flex-flow</td><td><code>flex-flow=row|nowrap</code></td></tr><tr><td><code>flex-gap</code></td><td>gap</td><td><code>flex-gap=12px</code></td></tr><tr><td><code>flex-gap-x</code></td><td>column-gap</td><td><code>flex-gap-x=12px</code></td></tr><tr><td><code>flex-gap-y</code></td><td>row-gap</td><td><code>flex-gap-y=8px</code></td></tr></tbody></table></div>
+<h2 id="tokens">نام‌های کوتاه<a class="doc-anchor" href="#tokens">¶</a></h2>
+<ul>
+  <li><code>flex-dir</code>: <code>row</code>، <code>col</code>، <code>row-reverse</code>، <code>col-reverse</code>.</li>
+  <li><code>flex-wrap</code>: <code>wrap</code>، <code>nowrap</code>، <code>reverse</code>.</li>
+  <li><code>flex-justify</code> / <code>flex-content</code>: <code>start</code>، <code>center</code>، <code>end</code>، <code>between</code>، <code>around</code>، <code>evenly</code>.</li>
+  <li><code>flex-items</code> / <code>flex-self</code>: <code>start</code>، <code>center</code>، <code>end</code>، <code>stretch</code>، <code>baseline</code>.</li>
+</ul>
+<h2 id="grow">رشد و کوچک‌شدن<a class="doc-anchor" href="#grow">¶</a></h2>
+<p>با <code>flex-grow=1</code> یک آیتم فضای اضافی را پر می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=10px bg=slate-2 p=10px radius=6px"><div class="bg=blue-4 p=10px radius=4px">ثابت</div><div class="bg=blue-6 p=10px radius=4px flex-grow=1">رشد می‌کند</div><div class="bg=blue-4 p=10px radius=4px">ثابت</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=10px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;bg=blue-4 p=10px radius=4px&quot;&gt;ثابت&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-6 p=10px radius=4px flex-grow=1&quot;&gt;رشد می‌کند&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-4 p=10px radius=4px&quot;&gt;ثابت&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="dir">جهت و شکستن خط<a class="doc-anchor" href="#dir">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px radius=6px"><div class="bg=teal-4 p=8px radius=4px">آیتم ۱</div><div class="bg=teal-5 p=8px radius=4px">آیتم ۲</div><div class="bg=teal-6 p=8px radius=4px">آیتم ۳</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;bg=teal-4 p=8px radius=4px&quot;&gt;آیتم ۱&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-5 p=8px radius=4px&quot;&gt;آیتم ۲&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-6 p=8px radius=4px&quot;&gt;آیتم ۳&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="self">تراز یک آیتم خاص<a class="doc-anchor" href="#self">¶</a></h2>
+<p><code>flex-self</code> تراز یک آیتم را جدا از بقیه تنظیم می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px radius=6px" style="height:110px"><div class="bg=pink-4 p=8px radius=4px">بالا</div><div class="bg=pink-6 p=8px radius=4px flex-self=center">وسط</div><div class="bg=pink-4 p=8px radius=4px flex-self=end">پایین</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px radius=6px&quot; style=&quot;height:110px&quot;&gt;
+  &lt;div class=&quot;bg=pink-4 p=8px radius=4px&quot;&gt;بالا&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-6 p=8px radius=4px flex-self=center&quot;&gt;وسط&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-4 p=8px radius=4px flex-self=end&quot;&gt;پایین&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="order">ترتیب نمایش<a class="doc-anchor" href="#order">¶</a></h2>
+<p><code>flex-order</code> ترتیب دیده‌شدن آیتم‌ها را عوض می‌کند، بدون تغییر ترتیب کد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px"><div class="flex-order=2 bg=blue-4 p=8px radius=4px">اول در کد</div><div class="flex-order=1 bg=blue-6 p=8px radius=4px">دوم در کد</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=8px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;flex-order=2 bg=blue-4 p=8px radius=4px&quot;&gt;اول در کد&lt;/div&gt;
+  &lt;div class=&quot;flex-order=1 bg=blue-6 p=8px radius=4px&quot;&gt;دوم در کد&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="basis">عرض پایه<a class="doc-anchor" href="#basis">¶</a></h2>
+<p><code>flex-basis</code> اندازه‌ی اولیه‌ی آیتم را تعیین می‌کند و
+<code>flex-grow</code> فضای باقی‌مانده را پر می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px"><div class="flex-basis=180px bg=green-4 p=8px radius=4px">basis=180px</div><div class="flex-grow=1 bg=green-6 p=8px radius=4px">grow=1</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=8px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;flex-basis=180px bg=green-4 p=8px radius=4px&quot;&gt;basis=180px&lt;/div&gt;
+  &lt;div class=&quot;flex-grow=1 bg=green-6 p=8px radius=4px&quot;&gt;grow=1&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="wrap">شکستن خط<a class="doc-anchor" href="#wrap">¶</a></h2>
+<p>با <code>flex-wrap=wrap</code> آیتم‌ها وقتی جا نشوند به خط بعد می‌روند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px"><div class="bg=orange-4 p=8px radius=4px">آیتم ۱</div><div class="bg=orange-5 p=8px radius=4px">آیتم ۲</div><div class="bg=orange-6 p=8px radius=4px">آیتم ۳</div><div class="bg=orange-7 p=8px radius=4px">آیتم ۴</div><div class="bg=orange-8 p=8px radius=4px">آیتم ۵</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px radius=6px&quot; style=&quot;max-width:260px&quot;&gt;
+  &lt;div class=&quot;bg=orange-4 p=8px radius=4px&quot;&gt;آیتم ۱&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-5 p=8px radius=4px&quot;&gt;آیتم ۲&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-6 p=8px radius=4px&quot;&gt;آیتم ۳&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-7 p=8px radius=4px&quot;&gt;آیتم ۴&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-8 p=8px radius=4px&quot;&gt;آیتم ۵&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="shrink">کوچک نشدن (flex-shrink)<a class="doc-anchor" href="#shrink">¶</a></h2>
+<p><code>flex-shrink=0</code> مانع کوچک‌شدن آیتم می‌شود. کادر را باریک کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px"><div class="flex-basis=160px flex-shrink=0 bg=red-4 p=8px radius=4px">shrink=0</div><div class="flex-basis=160px bg=red-6 p=8px radius=4px">عادی</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=8px bg=slate-2 p=10px radius=6px&quot; style=&quot;max-width:260px&quot;&gt;
+  &lt;div class=&quot;flex-basis=160px flex-shrink=0 bg=red-4 p=8px radius=4px&quot;&gt;shrink=0&lt;/div&gt;
+  &lt;div class=&quot;flex-basis=160px bg=red-6 p=8px radius=4px&quot;&gt;عادی&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="flow">جهت و شکستن با هم (flex-flow)<a class="doc-anchor" href="#flow">¶</a></h2>
+<p><code>flex-flow</code> ترکیب <code>dir|wrap</code> است:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:120px"><div class="bg=violet-4 p=8px radius=4px">۱</div><div class="bg=violet-5 p=8px radius=4px">۲</div><div class="bg=violet-6 p=8px radius=4px">۳</div><div class="bg=violet-7 p=8px radius=4px">۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px radius=6px&quot; style=&quot;height:120px&quot;&gt;
+  &lt;div class=&quot;bg=violet-4 p=8px radius=4px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-5 p=8px radius=4px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-6 p=8px radius=4px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-7 p=8px radius=4px&quot;&gt;۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="content">تراز خطوط (flex-content)<a class="doc-anchor" href="#content">¶</a></h2>
+<p>وقتی آیتم‌ها به چند خط می‌روند، <code>flex-content</code> خطوط را تراز می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:150px;max-width:240px"><div class="bg=teal-4 p=8px radius=4px">۱</div><div class="bg=teal-5 p=8px radius=4px">۲</div><div class="bg=teal-6 p=8px radius=4px">۳</div><div class="bg=teal-7 p=8px radius=4px">۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px radius=6px&quot; style=&quot;height:150px;max-width:240px&quot;&gt;
+  &lt;div class=&quot;bg=teal-4 p=8px radius=4px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-5 p=8px radius=4px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-6 p=8px radius=4px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-7 p=8px radius=4px&quot;&gt;۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="gap-axes">فاصله‌ی افقی و عمودی جدا (flex-gap-x و flex-gap-y)<a class="doc-anchor" href="#gap-axes">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px radius=6px" style="max-width:240px"><div class="bg=blue-4 p=8px radius=4px">۱</div><div class="bg=blue-5 p=8px radius=4px">۲</div><div class="bg=blue-6 p=8px radius=4px">۳</div><div class="bg=blue-7 p=8px radius=4px">۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px radius=6px&quot; style=&quot;max-width:240px&quot;&gt;
+  &lt;div class=&quot;bg=blue-4 p=8px radius=4px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-5 p=8px radius=4px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-6 p=8px radius=4px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-7 p=8px radius=4px&quot;&gt;۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="short">شورت‌هند flex (flex-short)<a class="doc-anchor" href="#short">¶</a></h2>
+<p><code>flex-short=grow|shrink|basis</code> هر سه مقدار را با هم می‌دهد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px"><div class="flex-short=1|1|0 bg=green-4 p=8px radius=4px">flex-short=1|1|0</div><div class="flex-short=0|0|120px bg=green-6 p=8px radius=4px">0|0|120px</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=8px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;flex-short=1|1|0 bg=green-4 p=8px radius=4px&quot;&gt;flex-short=1|1|0&lt;/div&gt;
+  &lt;div class=&quot;flex-short=0|0|120px bg=green-6 p=8px radius=4px&quot;&gt;0|0|120px&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+        <nav class="doc-pager"><a href="flex.html"><span class="dir">قبلی</span><span class="title">← فلکس</span></a><a class="next" href="grid.html"><span class="dir">بعدی</span><span class="title">گرید →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

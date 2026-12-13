@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شروع سریع — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link is-active" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>شروع سریع</h1><p class="lead">در چند دقیقه QuickDesign را راه بیندازید و اولین صفحه‌تان را بسازید.</p>
+        
+<h2 id="need">چه چیزی لازم دارید؟<a class="doc-anchor" href="#need">¶</a></h2>
+<p>QuickDesign یک افزونه برای <strong>NexelPy</strong> است؛ یعنی صفحه‌ها را با Python
+و ویوهای NexelPy می‌سازید. برای شروع به Python و یک پروژه‌ی NexelPy نیاز دارید.
+اگر با HTML و CSS آشنایی سطحی داشته باشید کافی است.</p>
+<h2 id="tree">ساختار پروژه<a class="doc-anchor" href="#tree">¶</a></h2>
+<p>یک ساختار ساده و معمول به این شکل است:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>فایل <code>.nexelpy</code> فقط یک نشانگر خالی است که ریشه‌ی پروژه را به QuickDesign معرفی می‌کند.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">TREE</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>myproject/
+├── .nexelpy
+├── main.py
+└── static/
+    └── css/
+        └── quickdesign.css</code></pre>
+  </div>
+</div>
+<h2 id="first">اولین صفحه<a class="doc-anchor" href="#first">¶</a></h2>
+<p>در فایل <code>main.py</code>، ابتدا فایل CSS ساخته‌شده را به صفحه وصل می‌کنید و بعد
+با کلاس‌ها ظاهر را می‌سازید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>این کد یک تیتر آبی‌تیره و یک متن خاکستری داخل یک کانتینر می‌سازد.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>from nexelpy import Nexelpy, View
+app = Nexelpy(__file__)
+
+@app.route(&#x27;/&#x27;)
+async def home():
+    x = View(__file__)
+    x.link(parent=x.headTag, rel=&#x27;stylesheet&#x27;,
+           href=&#x27;static/css/quickdesign.css&#x27;)
+
+    with x.div(Class=&#x27;container=lg p=20px&#x27;):
+        x.h1(&#x27;سلام دنیا&#x27;, Class=&#x27;text=navy text-size=32px&#x27;)
+        x.p(&#x27;اولین صفحه‌ی من.&#x27;, Class=&#x27;text=slate-14&#x27;)
+    return x.RESPONSE()
+
+app.run()</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--warn">همیشه <code>Class</code> را با حرف <strong>C</strong> بزرگ بنویسید. اگر <code>class</code> بنویسید، QuickDesign آن را نمی‌بیند.</div>
+<h2 id="how">CSS چطور ساخته می‌شود؟<a class="doc-anchor" href="#how">¶</a></h2>
+<p>QuickDesign پروژه را اسکن می‌کند، همه‌ی رشته‌های <code>Class="..."</code> را جمع می‌کند،
+تکراری‌ها را حذف می‌کند و فقط برای کلاس‌هایی که واقعاً استفاده کرده‌اید CSS می‌نویسد.
+این کار با یک هوک <code>@Run("before")</code> قبل از اجرای برنامه انجام می‌شود.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>در بیشتر پروژه‌ها لازم نیست این را دستی صدا بزنید؛ هوک خودکار اجرا می‌شود.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>from QuickDesign import build_css
+
+# خروجی پیش‌فرض: static/css/quickdesign.css
+build_css()
+
+# مسیر یا ریشه‌ی دلخواه:
+build_css(output_path=&#x27;static/css/site.css&#x27;, root=&#x27;.&#x27;)</code></pre>
+  </div>
+</div>
+<h2 id="limits">نکته‌ی مهم درباره‌ی اسکن<a class="doc-anchor" href="#limits">¶</a></h2>
+<p>فقط رشته‌های <strong>ثابت</strong> داخل <code>Class="..."</code> خوانده می‌شوند.
+اگر کلاس را با f-string یا متغیر بسازید، QuickDesign آن را پیدا نمی‌کند و CSS آن نوشته نمی‌شود.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>اگر نیاز به مقدار پویا دارید، کلاس‌های ممکن را به‌صورت ثابت بنویسید.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code># ✅ پیدا می‌شود
+x.div(Class=&#x27;bg=teal-4 p=16px&#x27;)
+
+# ❌ پیدا نمی‌شود (مقدار متغیر است)
+color = &#x27;teal-4&#x27;
+x.div(Class=f&#x27;bg={color} p=16px&#x27;)</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip"><strong>خروجی تمیز:</strong> چون فقط کلاس‌های استفاده‌شده نوشته می‌شوند، فایل CSS نهایی سبک می‌ماند و کلاس بی‌استفاده ندارد.</div>
+
+        <nav class="doc-pager"><a href="index.html"><span class="dir">قبلی</span><span class="title">← خانه</span></a><a class="next" href="syntax.html"><span class="dir">بعدی</span><span class="title">ساختار کلاس →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

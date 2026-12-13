@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دکمه‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link is-active" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>دکمه‌ها</h1><p class="lead">دکمه‌های آماده با سه اندازه، رنگ پالت و حالت‌های تعاملی.</p>
+        
+<p>سه کلاس دکمه داریم که ظاهر آماده‌ی بوت‌استرپی می‌سازند: اندازه، فاصله‌ی داخلی،
+اندازه‌ی فونت، گوشه‌ی گرد، رنگ متن خودکار و حالت‌های hover/active/focus/disabled.
+کافی است رنگ پالت را بعد از <code>=</code> بنویسید.</p>
+
+<h2 id="classes">کلاس‌های دکمه<a class="doc-anchor" href="#classes">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>سایز</th><th>padding</th><th>font-size</th><th>radius</th></tr></thead><tbody><tr><td><code>btn-sm</code></td><td>small</td><td><code>0.35em 0.8em</code></td><td><code>0.85rem</code></td><td><code>0.45rem</code></td></tr><tr><td><code>btn</code></td><td>normal</td><td><code>0.55em 1.15em</code></td><td><code>0.95rem</code></td><td><code>0.55rem</code></td></tr><tr><td><code>btn-lg</code></td><td>large</td><td><code>0.75em 1.5em</code></td><td><code>1.1rem</code></td><td><code>0.65rem</code></td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--info">رنگ را با نام پالت بدهید؛ مثلاً <code>btn=red-14</code>، <code>btn=blue-8</code> یا <code>btn=slate-2</code>. رنگ خام مثل <code>btn=#0d6efd</code> هم پذیرفته می‌شود و رنگ متن روشن/تیره خودکار انتخاب می‌شود.</div>
+
+<h2 id="basic">دکمه‌ی پایه<a class="doc-anchor" href="#basic">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="btn=red-14">حذف</button><button class="btn=blue-8">ذخیره</button><button class="btn=green-10">تأیید</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;btn=red-14&quot;&gt;حذف&lt;/button&gt;
+&lt;button class=&quot;btn=blue-8&quot;&gt;ذخیره&lt;/button&gt;
+&lt;button class=&quot;btn=green-10&quot;&gt;تأیید&lt;/button&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="sizes">اندازه‌ها<a class="doc-anchor" href="#sizes">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="btn-sm=blue-8">کوچک</button><button class="btn=blue-8">معمولی</button><button class="btn-lg=blue-8">بزرگ</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;btn-sm=blue-8&quot;&gt;کوچک&lt;/button&gt;
+&lt;button class=&quot;btn=blue-8&quot;&gt;معمولی&lt;/button&gt;
+&lt;button class=&quot;btn-lg=blue-8&quot;&gt;بزرگ&lt;/button&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="palette">رنگ‌های مختلف<a class="doc-anchor" href="#palette">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="btn=red-14">red-14</button><button class="btn=orange-10">orange-10</button><button class="btn=teal-10">teal-10</button><button class="btn=violet-10">violet-10</button><button class="btn=slate-12">slate-12</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;btn=red-14&quot;&gt;red-14&lt;/button&gt;
+&lt;button class=&quot;btn=orange-10&quot;&gt;orange-10&lt;/button&gt;
+&lt;button class=&quot;btn=teal-10&quot;&gt;teal-10&lt;/button&gt;
+&lt;button class=&quot;btn=violet-10&quot;&gt;violet-10&lt;/button&gt;
+&lt;button class=&quot;btn=slate-12&quot;&gt;slate-12&lt;/button&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="transparent">دکمه‌ی شفاف (bg=none)<a class="doc-anchor" href="#transparent">¶</a></h2>
+<p>با کلاس <code>bg=none</code> پس‌زمینه‌ی دکمه شفاف می‌شود. چون کلاس‌های بعدی
+روی قبلی را می‌پوشانند، <code>bg=none</code> را بعد از <code>btn</code> بنویسید و
+رنگ متن و حاشیه را خودتان تعیین کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button><button class="btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14">شفاف قرمز</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8&quot;&gt;شفاف آبی&lt;/button&gt;
+&lt;button class=&quot;btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14&quot;&gt;شفاف قرمز&lt;/button&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="link">دکمه به شکل لینک<a class="doc-anchor" href="#link">¶</a></h2>
+<p>همان کلاس‌ها روی <code>a</code> هم کار می‌کنند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><a href="#" class="btn=teal-10">لینک دکمه‌ای</a></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;a href=&quot;#&quot; class=&quot;btn=teal-10&quot;&gt;لینک دکمه‌ای&lt;/a&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="disabled">حالت غیرفعال<a class="doc-anchor" href="#disabled">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="btn=blue-8" disabled>غیرفعال</button><button class="btn=blue-8">فعال</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;btn=blue-8&quot; disabled&gt;غیرفعال&lt;/button&gt;
+&lt;button class=&quot;btn=blue-8&quot;&gt;فعال&lt;/button&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">دکمه‌ها به‌صورت خودکار حالت <code>hover</code>، <code>active</code>، <code>focus-visible</code> و <code>disabled</code> دارند؛ لازم نیست خودتان بنویسید.</div>
+
+<h2 id="glass">دکمه‌ی شیشه‌ای (btn-glass)<a class="doc-anchor" href="#glass">¶</a></h2>
+<p>نسخه‌ی شیشه‌ای همان سه اندازه را دارد، اما پس‌زمینه‌ی نیمه‌شفاف،
+<code>backdrop-filter</code> و سایه‌ی نرم دارد. برای دیدن جلوه‌ی شیشه، آن را روی
+تصویر یا پس‌زمینه‌ی رنگی بگذارید:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>padding</th><th>font-size</th><th>radius</th></tr></thead><tbody><tr><td><code>btn-glass-sm</code></td><td><code>0.35em 0.8em</code></td><td><code>0.85rem</code></td><td><code>0.45rem</code></td></tr><tr><td><code>btn-glass</code></td><td><code>0.55em 1.15em</code></td><td><code>0.95rem</code></td><td><code>0.55rem</code></td></tr><tr><td><code>btn-glass-lg</code></td><td><code>0.75em 1.5em</code></td><td><code>1.1rem</code></td><td><code>0.65rem</code></td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass-sm=blue-4">Glass small</button><button class="btn-glass=blue-4">Glass</button><button class="btn-glass-lg=blue-4">Glass large</button></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
+  &lt;button class=&quot;btn-glass-sm=blue-4&quot;&gt;Glass small&lt;/button&gt;
+  &lt;button class=&quot;btn-glass=blue-4&quot;&gt;Glass&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-lg=blue-4&quot;&gt;Glass large&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>رنگ‌های دیگر:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass=slate-2">روشن</button><button class="btn-glass=teal-4">فیروزه‌ای</button><button class="btn-glass=orange-4">نارنجی</button><button class="btn-glass=red-4">قرمز</button></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
+  &lt;button class=&quot;btn-glass=slate-2&quot;&gt;روشن&lt;/button&gt;
+  &lt;button class=&quot;btn-glass=teal-4&quot;&gt;فیروزه‌ای&lt;/button&gt;
+  &lt;button class=&quot;btn-glass=orange-4&quot;&gt;نارنجی&lt;/button&gt;
+  &lt;button class=&quot;btn-glass=red-4&quot;&gt;قرمز&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">در حالت <code>hover</code> پس‌زمینه کمی پررنگ‌تر و بلور بیشتر می‌شود؛ رنگ متن ثابت می‌ماند. حالت‌های <code>active</code>، <code>focus-visible</code> و <code>disabled</code> هم مثل دکمه‌های معمولی هستند.</div>
+
+        <nav class="doc-pager"><a href="display.html"><span class="dir">قبلی</span><span class="title">← نمایش</span></a><a class="next" href="forms.html"><span class="dir">بعدی</span><span class="title">فرم‌ها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جدول‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link is-active" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>جدول‌ها</h1><p class="lead">چیدمان، حاشیه، فاصله، عنوان و خانه‌های خالی جدول.</p>
+        
+<p>پنج ویژگی مخصوص جدول داریم که رفتار چیدمان و ظاهر خانه‌ها را کنترل می‌کنند.
+خود جدول را با <code>d=table</code> (یا تگ <code>table</code>) می‌سازید.</p>
+
+<h2 id="classes">کلاس‌های جدول<a class="doc-anchor" href="#classes">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>table-layout</code></td><td>table-layout</td><td><code>table-layout=fixed</code></td></tr><tr><td><code>border-collapse</code></td><td>border-collapse</td><td><code>border-collapse=collapse</code></td></tr><tr><td><code>border-spacing</code></td><td>border-spacing</td><td><code>border-spacing=0|8px</code></td></tr><tr><td><code>caption-side</code></td><td>caption-side</td><td><code>caption-side=bottom</code></td></tr><tr><td><code>empty-cells</code></td><td>empty-cells</td><td><code>empty-cells=hide</code></td></tr></tbody></table></div>
+
+<h2 id="layout">چیدمان جدول (table-layout)<a class="doc-anchor" href="#layout">¶</a></h2>
+<p><code>fixed</code> عرض ستون‌ها را بر اساس عرض تعریف‌شده ثابت می‌کند و
+<code>auto</code> (پیش‌فرض) بر اساس محتوا. <code>border-collapse=collapse</code>
+حاشیه‌های مجاور را یکی می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><table class="d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff radius=8px overflow=hidden"><thead class="bg=slate-2"><tr><th class="p=8px text-align=right">نام</th><th class="p=8px text-align=right">تعداد</th></tr></thead><tbody><tr><td class="p=8px border=1px|solid|slate-4">سیب</td><td class="p=8px border=1px|solid|slate-4">۳</td></tr><tr><td class="p=8px border=1px|solid|slate-4">موز</td><td class="p=8px border=1px|solid|slate-4">۵</td></tr></tbody></table></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;table class=&quot;d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff radius=8px overflow=hidden&quot;&gt;
+  &lt;thead class=&quot;bg=slate-2&quot;&gt;
+    &lt;tr&gt;&lt;th class=&quot;p=8px text-align=right&quot;&gt;نام&lt;/th&gt;&lt;th class=&quot;p=8px text-align=right&quot;&gt;تعداد&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td class=&quot;p=8px border=1px|solid|slate-4&quot;&gt;سیب&lt;/td&gt;&lt;td class=&quot;p=8px border=1px|solid|slate-4&quot;&gt;۳&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class=&quot;p=8px border=1px|solid|slate-4&quot;&gt;موز&lt;/td&gt;&lt;td class=&quot;p=8px border=1px|solid|slate-4&quot;&gt;۵&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="spacing">فاصله‌ی خانه‌ها (border-spacing)<a class="doc-anchor" href="#spacing">¶</a></h2>
+<p>وقتی <code>border-collapse=separate</code> باشد، <code>border-spacing</code>
+فاصله‌ی افقی و عمودی خانه‌ها را تعیین می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><table class="d=table border-collapse=separate border-spacing=0|8px"><tr><td class="bg=sky-3 p=8px radius=4px">A</td><td class="bg=sky-3 p=8px radius=4px">B</td></tr><tr><td class="bg=sky-5 p=8px radius=4px">C</td><td class="bg=sky-5 p=8px radius=4px">D</td></tr></table></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;table class=&quot;d=table border-collapse=separate border-spacing=0|8px&quot;&gt;
+  &lt;tr&gt;&lt;td class=&quot;bg=sky-3 p=8px radius=4px&quot;&gt;A&lt;/td&gt;&lt;td class=&quot;bg=sky-3 p=8px radius=4px&quot;&gt;B&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td class=&quot;bg=sky-5 p=8px radius=4px&quot;&gt;C&lt;/td&gt;&lt;td class=&quot;bg=sky-5 p=8px radius=4px&quot;&gt;D&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="caption">عنوان و خانه‌های خالی<a class="doc-anchor" href="#caption">¶</a></h2>
+<p><code>caption-side</code> جای عنوان جدول را تعیین می‌کند و
+<code>empty-cells=hide</code> خانه‌های خالی را پنهان می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><table class="d=table border-collapse=collapse caption-side=bottom"><caption class="p=6px text-color=slate-10">عنوان پایین جدول</caption><tr><td class="border=1px|solid|slate-4 p=8px">A</td><td class="border=1px|solid|slate-4 p=8px"></td></tr></table></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;table class=&quot;d=table border-collapse=collapse caption-side=bottom&quot;&gt;
+  &lt;caption class=&quot;p=6px text-color=slate-10&quot;&gt;عنوان پایین جدول&lt;/caption&gt;
+  &lt;tr&gt;&lt;td class=&quot;border=1px|solid|slate-4 p=8px&quot;&gt;A&lt;/td&gt;&lt;td class=&quot;border=1px|solid|slate-4 p=8px&quot;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">برای جدول‌های داده‌ی زیاد، <code>table-layout=fixed</code> + <code>border-collapse=collapse</code> معمولاً مرتب‌ترین نتیجه را می‌دهد.</div>
+
+        <nav class="doc-pager"><a href="dividers.html"><span class="dir">قبلی</span><span class="title">← جداکننده و رینگ</span></a><a class="next" href="gradient.html"><span class="dir">بعدی</span><span class="title">گرادیانت →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

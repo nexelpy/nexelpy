@@ -83,7 +83,8 @@ def Route(route: str = "/", methods: Iterable[str] | None = ["GET"], prefix: str
             "module": module,
             "line": line,
             "route": route or "",
-            "prefix": prefix or "",})
+            "prefix": prefix or "",
+            "manual": False,})
         return func
 
     return decorator

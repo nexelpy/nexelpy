@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تصویر پس‌زمینه — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link is-active" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>تصویر پس‌زمینه</h1><p class="lead">آدرس، اندازه، موقعیت، تکرار، چسبیدن و برش تصویر پس‌زمینه.</p>
+        
+<p>شش کلاس برای کنترل تصویر پس‌زمینه داریم: آدرس تصویر، اندازه، موقعیت، تکرار،
+چسبیدن و برش. این‌ها با هم یک پس‌زمینه‌ی کامل می‌سازند.</p>
+<div class="doc-callout doc-callout--info">مسیر تصویر نسبت به فایل CSS تولیدشده (پوشه‌ی <code>assets</code>) حساب می‌شود. در این آموزش از <code>pattern.svg</code> استفاده می‌کنیم.</div>
+
+<h2 id="utilities">کلاس‌های تصویر پس‌زمینه<a class="doc-anchor" href="#utilities">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>bg-img-url</code></td><td>background-image</td><td><code>bg-img-url=pattern.svg</code></td></tr><tr><td><code>bg-img-size</code></td><td>background-size</td><td><code>bg-img-size=cover</code></td></tr><tr><td><code>bg-img-pos</code></td><td>background-position</td><td><code>bg-img-pos=center</code></td></tr><tr><td><code>bg-img-repeat</code></td><td>background-repeat</td><td><code>bg-img-repeat=no-repeat</code></td></tr><tr><td><code>bg-img-attach</code></td><td>background-attachment</td><td><code>bg-img-attach=fixed</code></td></tr><tr><td><code>bg-img-clip</code></td><td>background-clip</td><td><code>bg-img-clip=content-box</code></td></tr></tbody></table></div>
+
+<h2 id="url">آدرس تصویر (bg-img-url)<a class="doc-anchor" href="#url">¶</a></h2>
+<p>اگر مسیر خالی بدهید، خودکار داخل <code>url(...)</code> قرار می‌گیرد.
+<code>none</code> هم تصویر را حذف می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg w=260px h=150px radius=10px"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg w=260px h=150px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-img-url=url(pattern.svg) w=260px h=150px radius=10px"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=url(pattern.svg) w=260px h=150px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="size">اندازه (bg-img-size)<a class="doc-anchor" href="#size">¶</a></h2>
+<p><code>cover</code> کل کادر را پر می‌کند، <code>contain</code> کل تصویر را
+داخل کادر جا می‌دهد و یک طول مثل <code>60px</code> هم پذیرفته می‌شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=12px"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px radius=8px"></div><div class="bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px radius=8px bg=slate-2"></div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px radius=8px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="pos">موقعیت (bg-img-pos)<a class="doc-anchor" href="#pos">¶</a></h2>
+<p>مقدارهای ساده مثل <code>center</code>، <code>top</code>، <code>left</code>
+یا یک درصد/طول:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px"><div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px radius=8px bg=slate-2"></div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="repeat">تکرار (bg-img-repeat)<a class="doc-anchor" href="#repeat">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>مقدار</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>no-repeat</code></td><td>بدون تکرار</td></tr><tr><td><code>repeat</code></td><td>تکرار در هر دو جهت</td></tr><tr><td><code>repeat-x</code></td><td>تکرار افقی</td></tr><tr><td><code>repeat-y</code></td><td>تکرار عمودی</td></tr><tr><td><code>space</code></td><td>فاصله بین تکرارها</td></tr><tr><td><code>round</code></td><td>کشیدن تصویر تا تکرار کامل</td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=10px"><div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px radius=8px bg=slate-2"></div><div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px radius=8px bg=slate-2"></div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px radius=8px bg=slate-2&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="attach">چسبیدن (bg-img-attach)<a class="doc-anchor" href="#attach">¶</a></h2>
+<p><code>scroll</code> (پیش‌فرض)، <code>fixed</code> و <code>local</code>.
+تفاوت <code>fixed</code> وقتی دیده می‌شود که صفحه اسکرول شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px radius=10px"></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="clip">برش (bg-img-clip)<a class="doc-anchor" href="#clip">¶</a></h2>
+<p><code>border-box</code>، <code>padding-box</code>، <code>content-box</code> و
+<code>text</code>. برای دیدن تفاوت، حاشیه و فاصله‌ی داخلی اضافه کرده‌ایم:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-wrap=wrap flex-gap=12px"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>با <code>text</code> تصویر داخل حروف می‌افتد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><span class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text text-color=transparent text-size=48px text-weight=800">QuickDesign</span></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;span class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text text-color=transparent text-size=48px text-weight=800&quot;&gt;QuickDesign&lt;/span&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="combine">ترکیب کامل<a class="doc-anchor" href="#combine">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px radius=14px d=flex flex-items=center flex-justify=center"><span class="text=#fff text-size=26px text-weight=800 text-shadow=0|2px|6px|rgba(0,0,0,0.5)">پس‌زمینه‌ی تصویری</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px radius=14px d=flex flex-items=center flex-justify=center&quot;&gt;
+  &lt;span class=&quot;text=#fff text-size=26px text-weight=800 text-shadow=0|2px|6px|rgba(0,0,0,0.5)&quot;&gt;پس‌زمینه‌ی تصویری&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+        <nav class="doc-pager"><a href="gradient.html"><span class="dir">قبلی</span><span class="title">← گرادیانت</span></a><a class="next" href="filters.html"><span class="dir">بعدی</span><span class="title">فیلترها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

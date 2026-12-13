@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رنگ‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link is-active" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>رنگ‌ها</h1><p class="lead">پانزده رنگ، هر کدام بیست پله؛ به‌علاوه‌ی امکان نوشتن هر رنگ CSS.</p>
+        
+<h2 id="palette">پالت رنگ<a class="doc-anchor" href="#palette">¶</a></h2>
+<p>QuickDesign پانزده رنگ دارد. هر رنگ یک طیف بیست‌پله‌ای از روشن به تیره است:
+پله‌ی <code>1</code> روشن‌ترین و پله‌ی <code>20</code> تیره‌ترین است.
+اگر فقط نام رنگ را بنویسید (بدون شماره)، رنگ میانی و پررنگ را می‌گیرید.</p>
+<div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">red</span><span>red-1 (روشن) تا red-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(254,241,241) 0.0%, rgb(252,219,219) 5.3%, rgb(250,197,197) 10.5%, rgb(248,175,175) 15.8%, rgb(247,152,152) 21.1%, rgb(245,130,130) 26.3%, rgb(243,108,108) 31.6%, rgb(241,86,86) 36.8%, rgb(240,64,64) 42.1%, rgb(238,42,42) 47.4%, rgb(236,20,20) 52.6%, rgb(215,17,17) 57.9%, rgb(192,16,16) 63.2%, rgb(170,14,14) 68.4%, rgb(148,12,12) 73.7%, rgb(126,10,10) 78.9%, rgb(104,8,8) 84.2%, rgb(82,7,7) 89.5%, rgb(60,5,5) 94.7%, rgb(38,3,3) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">orange</span><span>orange-1 (روشن) تا orange-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(254,247,240) 0.0%, rgb(254,234,217) 5.3%, rgb(253,222,194) 10.5%, rgb(252,209,171) 15.8%, rgb(251,196,148) 21.1%, rgb(250,183,125) 26.3%, rgb(249,171,102) 31.6%, rgb(249,158,79) 36.8%, rgb(248,145,56) 42.1%, rgb(247,133,33) 47.4%, rgb(246,120,10) 52.6%, rgb(224,109,8) 57.9%, rgb(201,98,7) 63.2%, rgb(178,86,6) 68.4%, rgb(155,75,6) 73.7%, rgb(132,64,5) 78.9%, rgb(109,53,4) 84.2%, rgb(85,42,3) 89.5%, rgb(62,30,2) 94.7%, rgb(39,19,1) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">brown</span><span>brown-1 (روشن) تا brown-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(251,247,243) 0.0%, rgb(246,233,225) 5.3%, rgb(240,220,207) 10.5%, rgb(234,207,189) 15.8%, rgb(228,194,171) 21.1%, rgb(223,181,153) 26.3%, rgb(217,167,134) 31.6%, rgb(211,154,116) 36.8%, rgb(205,141,98) 42.1%, rgb(200,128,80) 47.4%, rgb(194,115,62) 52.6%, rgb(176,104,56) 57.9%, rgb(158,93,50) 63.2%, rgb(140,82,44) 68.4%, rgb(122,72,38) 73.7%, rgb(104,61,33) 78.9%, rgb(85,50,27) 84.2%, rgb(67,40,21) 89.5%, rgb(49,29,16) 94.7%, rgb(31,18,10) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">yellow</span><span>yellow-1 (روشن) تا yellow-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(254,252,240) 0.0%, rgb(253,246,217) 5.3%, rgb(252,241,194) 10.5%, rgb(252,236,172) 15.8%, rgb(251,230,149) 21.1%, rgb(250,225,126) 26.3%, rgb(249,219,103) 31.6%, rgb(248,214,80) 36.8%, rgb(247,209,57) 42.1%, rgb(246,203,34) 47.4%, rgb(245,198,11) 52.6%, rgb(223,180,9) 57.9%, rgb(200,161,8) 63.2%, rgb(177,143,7) 68.4%, rgb(154,124,6) 73.7%, rgb(131,106,5) 78.9%, rgb(108,87,4) 84.2%, rgb(85,69,4) 89.5%, rgb(62,50,3) 94.7%, rgb(39,32,2) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">lime</span><span>lime-1 (روشن) تا lime-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(249,253,242) 0.0%, rgb(240,250,221) 5.3%, rgb(231,246,201) 10.5%, rgb(222,243,180) 15.8%, rgb(213,239,160) 21.1%, rgb(204,236,139) 26.3%, rgb(195,233,119) 31.6%, rgb(186,229,98) 36.8%, rgb(177,226,77) 42.1%, rgb(167,223,57) 47.4%, rgb(158,219,36) 52.6%, rgb(144,199,32) 57.9%, rgb(129,179,29) 63.2%, rgb(114,158,26) 68.4%, rgb(99,138,22) 73.7%, rgb(85,117,19) 78.9%, rgb(70,97,16) 84.2%, rgb(55,76,12) 89.5%, rgb(40,56,9) 94.7%, rgb(25,35,6) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">green</span><span>green-1 (روشن) تا green-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(242,253,246) 0.0%, rgb(222,249,231) 5.3%, rgb(202,245,216) 10.5%, rgb(182,241,202) 15.8%, rgb(162,237,187) 21.1%, rgb(142,233,172) 26.3%, rgb(122,230,158) 31.6%, rgb(102,226,143) 36.8%, rgb(82,222,128) 42.1%, rgb(62,218,114) 47.4%, rgb(41,214,99) 52.6%, rgb(37,195,90) 57.9%, rgb(33,175,80) 63.2%, rgb(29,155,71) 68.4%, rgb(26,135,62) 73.7%, rgb(22,115,53) 78.9%, rgb(18,94,43) 84.2%, rgb(14,74,34) 89.5%, rgb(10,54,25) 94.7%, rgb(7,34,16) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">teal</span><span>teal-1 (روشن) تا teal-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(243,252,251) 0.0%, rgb(223,248,246) 5.3%, rgb(204,243,240) 10.5%, rgb(185,238,235) 15.8%, rgb(165,234,229) 21.1%, rgb(146,229,224) 26.3%, rgb(127,225,218) 31.6%, rgb(107,220,213) 36.8%, rgb(88,216,207) 42.1%, rgb(68,211,202) 47.4%, rgb(49,207,196) 52.6%, rgb(44,188,178) 57.9%, rgb(40,169,160) 63.2%, rgb(35,149,142) 68.4%, rgb(30,130,123) 73.7%, rgb(26,110,105) 78.9%, rgb(21,91,86) 84.2%, rgb(17,72,68) 89.5%, rgb(12,52,50) 94.7%, rgb(8,33,31) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">blue</span><span>blue-1 (روشن) تا blue-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(241,246,254) 0.0%, rgb(219,233,252) 5.3%, rgb(197,220,250) 10.5%, rgb(175,207,248) 15.8%, rgb(152,193,247) 21.1%, rgb(130,180,245) 26.3%, rgb(108,167,243) 31.6%, rgb(86,153,241) 36.8%, rgb(64,140,240) 42.1%, rgb(42,127,238) 47.4%, rgb(20,113,236) 52.6%, rgb(17,103,215) 57.9%, rgb(16,92,192) 63.2%, rgb(14,82,170) 68.4%, rgb(12,71,148) 73.7%, rgb(10,60,126) 78.9%, rgb(8,50,104) 84.2%, rgb(7,39,82) 89.5%, rgb(5,29,60) 94.7%, rgb(3,18,38) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">navy</span><span>navy-1 (روشن) تا navy-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(243,244,252) 0.0%, rgb(225,228,246) 5.3%, rgb(206,211,241) 10.5%, rgb(188,194,235) 15.8%, rgb(169,177,230) 21.1%, rgb(151,160,225) 26.3%, rgb(132,144,219) 31.6%, rgb(114,127,214) 36.8%, rgb(95,110,209) 42.1%, rgb(77,93,203) 47.4%, rgb(58,77,198) 52.6%, rgb(52,69,180) 57.9%, rgb(47,62,161) 63.2%, rgb(41,55,143) 68.4%, rgb(36,48,124) 73.7%, rgb(31,41,106) 78.9%, rgb(25,34,87) 84.2%, rgb(20,26,69) 89.5%, rgb(15,19,50) 94.7%, rgb(9,12,32) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">sky</span><span>sky-1 (روشن) تا sky-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(241,250,254) 0.0%, rgb(218,242,253) 5.3%, rgb(196,234,251) 10.5%, rgb(173,226,250) 15.8%, rgb(151,217,248) 21.1%, rgb(128,209,247) 26.3%, rgb(106,201,245) 31.6%, rgb(83,193,244) 36.8%, rgb(61,185,243) 42.1%, rgb(39,177,241) 47.4%, rgb(16,169,240) 52.6%, rgb(14,153,218) 57.9%, rgb(12,138,196) 63.2%, rgb(11,122,173) 68.4%, rgb(10,106,151) 73.7%, rgb(8,90,128) 78.9%, rgb(7,74,106) 84.2%, rgb(5,59,83) 89.5%, rgb(4,43,61) 94.7%, rgb(2,27,38) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">magenta</span><span>magenta-1 (روشن) تا magenta-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(254,241,254) 0.0%, rgb(252,219,252) 5.3%, rgb(250,197,250) 10.5%, rgb(248,175,248) 15.8%, rgb(246,153,246) 21.1%, rgb(244,131,244) 26.3%, rgb(242,109,242) 31.6%, rgb(240,87,240) 36.8%, rgb(238,65,238) 42.1%, rgb(237,43,237) 47.4%, rgb(235,21,235) 52.6%, rgb(213,19,213) 57.9%, rgb(191,17,191) 63.2%, rgb(169,15,169) 68.4%, rgb(147,13,147) 73.7%, rgb(125,11,125) 78.9%, rgb(103,9,103) 84.2%, rgb(81,7,81) 89.5%, rgb(60,5,60) 94.7%, rgb(38,3,38) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">violet</span><span>violet-1 (روشن) تا violet-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(247,241,254) 0.0%, rgb(234,219,252) 5.3%, rgb(222,197,250) 10.5%, rgb(209,175,248) 15.8%, rgb(196,153,246) 21.1%, rgb(184,131,244) 26.3%, rgb(171,109,242) 31.6%, rgb(159,87,240) 36.8%, rgb(146,65,238) 42.1%, rgb(133,43,237) 47.4%, rgb(121,21,235) 52.6%, rgb(109,19,213) 57.9%, rgb(98,17,191) 63.2%, rgb(87,15,169) 68.4%, rgb(76,13,147) 73.7%, rgb(64,11,125) 78.9%, rgb(53,9,103) 84.2%, rgb(42,7,81) 89.5%, rgb(31,5,60) 94.7%, rgb(19,3,38) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">purple</span><span>purple-1 (روشن) تا purple-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(250,242,253) 0.0%, rgb(243,222,249) 5.3%, rgb(235,201,246) 10.5%, rgb(228,181,242) 15.8%, rgb(220,161,238) 21.1%, rgb(213,140,235) 26.3%, rgb(205,120,231) 31.6%, rgb(198,100,228) 36.8%, rgb(190,80,224) 42.1%, rgb(183,59,220) 47.4%, rgb(175,39,217) 52.6%, rgb(159,35,197) 57.9%, rgb(143,31,177) 63.2%, rgb(126,28,157) 68.4%, rgb(110,24,136) 73.7%, rgb(94,20,116) 78.9%, rgb(77,17,96) 84.2%, rgb(61,13,75) 89.5%, rgb(44,10,55) 94.7%, rgb(28,6,35) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">pink</span><span>pink-1 (روشن) تا pink-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(254,241,247) 0.0%, rgb(251,219,235) 5.3%, rgb(249,198,223) 10.5%, rgb(247,176,212) 15.8%, rgb(245,154,200) 21.1%, rgb(243,132,188) 26.3%, rgb(241,111,176) 31.6%, rgb(239,89,164) 36.8%, rgb(236,67,152) 42.1%, rgb(234,45,140) 47.4%, rgb(232,24,128) 52.6%, rgb(211,21,116) 57.9%, rgb(189,19,104) 63.2%, rgb(168,17,92) 68.4%, rgb(146,14,80) 73.7%, rgb(124,12,68) 78.9%, rgb(102,10,56) 84.2%, rgb(81,8,44) 89.5%, rgb(59,6,32) 94.7%, rgb(37,4,20) 100.0%)"></div></div><div class="doc-ramp"><div class="doc-ramp-head"><span class="doc-ramp-name">slate</span><span>slate-1 (روشن) تا slate-20 (تیره)</span></div><div class="doc-ramp-bar" style="background:linear-gradient(to right,rgb(247,247,247) 0.0%, rgb(235,235,235) 5.3%, rgb(223,223,223) 10.5%, rgb(212,212,212) 15.8%, rgb(200,200,200) 21.1%, rgb(188,188,188) 26.3%, rgb(176,176,176) 31.6%, rgb(164,164,164) 36.8%, rgb(152,152,152) 42.1%, rgb(140,140,140) 47.4%, rgb(128,128,128) 52.6%, rgb(116,116,116) 57.9%, rgb(104,104,104) 63.2%, rgb(92,92,92) 68.4%, rgb(80,80,80) 73.7%, rgb(68,68,68) 78.9%, rgb(56,56,56) 84.2%, rgb(44,44,44) 89.5%, rgb(32,32,32) 94.7%, rgb(20,20,20) 100.0%)"></div></div>
+<h2 id="base">رنگ‌های پایه<a class="doc-anchor" href="#base">¶</a></h2>
+<p>این‌ها همان رنگ‌های بدون شماره هستند:</p>
+<div class="doc-swatches"><div class="doc-swatch"><div class="chip" style="background:rgb(236,19,19)"></div><div class="label">red</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(246,120,9)"></div><div class="label">orange</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(194,114,61)"></div><div class="label">brown</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(245,198,10)"></div><div class="label">yellow</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(158,219,36)"></div><div class="label">lime</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(41,214,99)"></div><div class="label">green</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(48,207,196)"></div><div class="label">teal</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(19,113,236)"></div><div class="label">blue</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(57,76,198)"></div><div class="label">navy</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(15,169,240)"></div><div class="label">sky</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(235,20,235)"></div><div class="label">magenta</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(120,20,235)"></div><div class="label">violet</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(175,38,217)"></div><div class="label">purple</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(232,23,128)"></div><div class="label">pink</div></div><div class="doc-swatch"><div class="chip" style="background:rgb(128,128,128)"></div><div class="label">slate</div></div></div>
+<h2 id="names">نام رنگ‌ها<a class="doc-anchor" href="#names">¶</a></h2>
+<p>نام‌ها را در کلاس‌ها به همین شکل انگلیسی می‌نویسید:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>نام</th><th>نام</th><th>نام</th></tr></thead><tbody><tr><td><code>red</code></td><td><code>orange</code></td><td><code>brown</code></td></tr><tr><td><code>yellow</code></td><td><code>lime</code></td><td><code>green</code></td></tr><tr><td><code>teal</code></td><td><code>blue</code></td><td><code>navy</code></td></tr><tr><td><code>sky</code></td><td><code>magenta</code></td><td><code>violet</code></td></tr><tr><td><code>purple</code></td><td><code>pink</code></td><td><code>slate</code></td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--info"><code>slate</code> رنگ خنثی (بدون اشباع) است و از تقریباً سفید تا تقریباً سیاه می‌رود؛ برای متن، حاشیه و پس‌زمینه‌ی خاکستری عالی است.</div>
+<div class="doc-callout doc-callout--info"><code>navy</code> حالا به ایندیگو متمایل و کم‌اشباع‌تر است تا با <code>blue</code> اشتباه نشود: <code>blue</code> آبی روشن‌تر و <code>navy</code> آبی-بنفش تیره‌تر است.</div>
+<h2 id="keywords">رنگ‌های کلیدواژه‌ای<a class="doc-anchor" href="#keywords">¶</a></h2>
+<p>دو کلیدواژه‌ی CSS هم هر جا رنگ قبول می‌شود کار می‌کنند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>مقدار</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>transparent</code></td><td>کاملاً شفاف</td></tr><tr><td><code>currentColor</code></td><td>همان رنگ متن فعلی (کلید کوتاه: <code>current</code>)</td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=transparent border=1px|solid|slate-8 p=10px radius=6px">bg=transparent</div><div class="text-color=teal-10 bg=current p=10px radius=6px mt=8px">bg=current (هم‌رنگ متن)</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=transparent border=1px|solid|slate-8 p=10px radius=6px&quot;&gt;bg=transparent&lt;/div&gt;
+&lt;div class=&quot;text-color=teal-10 bg=current p=10px radius=6px mt=8px&quot;&gt;bg=current (هم‌رنگ متن)&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip"><code>bg=none</code> هم دقیقاً معادل <code>bg=transparent</code> است؛ برای دکمه‌های شفاف از آن استفاده کنید.</div>
+<h2 id="utilities">کلاس‌های رنگ<a class="doc-anchor" href="#utilities">¶</a></h2>
+<p>هر کلاس رنگ، یک ویژگی CSS را تنظیم می‌کند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>bg</code></td><td>background-color</td><td><code>bg=teal-4</code></td></tr><tr><td><code>text-color</code></td><td>color</td><td><code>text-color=navy</code></td></tr><tr><td><code>fill</code></td><td>fill</td><td><code>fill=red-10</code></td></tr><tr><td><code>stroke</code></td><td>stroke</td><td><code>stroke=#123</code></td></tr><tr><td><code>caret</code></td><td>caret-color</td><td><code>caret=blue-12</code></td></tr><tr><td><code>accent</code></td><td>accent-color</td><td><code>accent=violet</code></td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--info"><code>text</code> حالا یک شورتکات تایپوگرافی است و می‌تواند رنگ، اندازه، وزن و فونت را با هم بگیرد. برای رنگ خالص از <code>text-color</code> استفاده کنید. جزئیات در بخش <a href='text.html'>متن و تایپوگرافی</a>.</div>
+<h2 id="examples">مثال‌ها<a class="doc-anchor" href="#examples">¶</a></h2>
+<p>سه پله از یک رنگ:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=blue-2 p=12px radius=6px">blue-2 روشن</div><div class="bg=blue-10 p=12px radius=6px mt=8px">blue-10 میانی</div><div class="bg=blue-18 p=12px radius=6px mt=8px text-color=#fff">blue-18 تیره</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=blue-2 p=12px radius=6px&quot;&gt;blue-2 روشن&lt;/div&gt;
+&lt;div class=&quot;bg=blue-10 p=12px radius=6px mt=8px&quot;&gt;blue-10 میانی&lt;/div&gt;
+&lt;div class=&quot;bg=blue-18 p=12px radius=6px mt=8px text-color=#fff&quot;&gt;blue-18 تیره&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>رنگ متن:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><p class="text-color=green-12 text-size=18px m=0">متن سبز</p><p class="text-color=red-14 text-size=18px m=0">متن قرمز</p><p class="text-color=slate-8 text-size=18px m=0">متن خاکستری</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;p class=&quot;text-color=green-12 text-size=18px m=0&quot;&gt;متن سبز&lt;/p&gt;
+&lt;p class=&quot;text-color=red-14 text-size=18px m=0&quot;&gt;متن قرمز&lt;/p&gt;
+&lt;p class=&quot;text-color=slate-8 text-size=18px m=0&quot;&gt;متن خاکستری&lt;/p&gt;</code></pre>
+  </div>
+</div>
+<h2 id="other">fill، stroke، caret و accent<a class="doc-anchor" href="#other">¶</a></h2>
+<p>چهار کلاس رنگ دیگر برای موارد خاص:</p>
+<ul>
+  <li><code>fill</code> و <code>stroke</code> رنگ داخل و خط دور شکل‌های SVG را تنظیم می‌کنند.</li>
+  <li><code>caret</code> رنگ نشانگر متن در ورودی‌هاست.</li>
+  <li><code>accent</code> رنگ چک‌باکس، رادیو و نوار لغزنده را عوض می‌کند.</li>
+</ul>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input class="caret=red-10 border=1px p=6px radius=6px" value="متن نمونه"><label class="d=inline-flex flex-items=center flex-gap=6px m=0 mr=12px"><input type="checkbox" class="accent=blue-8" checked> فعال</label><svg width="54" height="54" viewBox="0 0 54 54" class="fill=teal-5 stroke=navy-12"><circle cx="27" cy="27" r="20" stroke-width="3"></circle></svg></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input class=&quot;caret=red-10 border=1px p=6px radius=6px&quot; value=&quot;متن نمونه&quot;&gt;
+&lt;label class=&quot;d=inline-flex flex-items=center flex-gap=6px m=0 mr=12px&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; class=&quot;accent=blue-8&quot; checked&gt; فعال
+&lt;/label&gt;
+&lt;svg width=&quot;54&quot; height=&quot;54&quot; viewBox=&quot;0 0 54 54&quot; class=&quot;fill=teal-5 stroke=navy-12&quot;&gt;
+  &lt;circle cx=&quot;27&quot; cy=&quot;27&quot; r=&quot;20&quot; stroke-width=&quot;3&quot;&gt;&lt;/circle&gt;
+&lt;/svg&gt;</code></pre>
+  </div>
+</div>
+<h2 id="transparent">پس‌زمینه‌ی شفاف (bg=none)<a class="doc-anchor" href="#transparent">¶</a></h2>
+<p>مقدار ویژه‌ی <code>none</code> پس‌زمینه را کاملاً شفاف می‌کند
+(<code>background-color:transparent</code>). برای دکمه‌های شفاف، کارت‌های روی تصویر
+یا حذف پس‌زمینه‌ی پیش‌فرض به کار می‌رود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-3 p=14px radius=8px"><div class="bg=none border=1px|dashed|slate-10 p=10px radius=6px">پس‌زمینه شفاف</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=slate-3 p=14px radius=8px&quot;&gt;
+  &lt;div class=&quot;bg=none border=1px|dashed|slate-10 p=10px radius=6px&quot;&gt;پس‌زمینه شفاف&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="raw">رنگ خام (بدون پالت)<a class="doc-anchor" href="#raw">¶</a></h2>
+<p>هر مقدار رنگی CSS هم مستقیم پذیرفته می‌شود. اگر مقدار در پالت نباشد،
+همان‌طور که نوشته‌اید در CSS قرار می‌گیرد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=#0d6efd text=#fff p=12px radius=6px">bg=#0d6efd</div><div class="bg=rgb(111,66,193) text=#fff p=12px radius=6px mt=8px">bg=rgb(111,66,193)</div><div class="bg=hsl(176,62%,45%) text=#fff p=12px radius=6px mt=8px">bg=hsl(176,62%,45%)</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=#0d6efd text=#fff p=12px radius=6px&quot;&gt;bg=#0d6efd&lt;/div&gt;
+&lt;div class=&quot;bg=rgb(111,66,193) text=#fff p=12px radius=6px mt=8px&quot;&gt;bg=rgb(111,66,193)&lt;/div&gt;
+&lt;div class=&quot;bg=hsl(176,62%,45%) text=#fff p=12px radius=6px mt=8px&quot;&gt;bg=hsl(176,62%,45%)&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">برای طراحی سریع و یکدست، اول از پالت استفاده کنید. رنگ خام را برای برند یا مقدار دقیق نگه دارید.</div>
+<div class="doc-callout doc-callout--info">علاوه بر پالت، توکن‌های تم مثل <code>bg</code>، <code>fg</code>، <code>surface</code> و <code>line</code> هم به‌عنوان رنگ پذیرفته می‌شوند. صفحه‌ی <a href='theme.html'>تم روشن/تاریک</a> را ببینید.</div>
+
+        <nav class="doc-pager"><a href="reference.html"><span class="dir">قبلی</span><span class="title">← مرجع سینتکس</span></a><a class="next" href="sizing.html"><span class="dir">بعدی</span><span class="title">اندازه‌ها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

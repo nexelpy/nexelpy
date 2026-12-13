@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>گرید — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link is-active" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>گرید</h1><p class="lead">چیدمان دو‌بعدی با پیش‌تنظیم‌ها، ستون‌های دلخواه و گسترش آیتم‌ها.</p>
+        
+<h2 id="intro">گرید چیست؟<a class="doc-anchor" href="#intro">¶</a></h2>
+<p>گرید (Grid) برای چیدمان‌های <strong>دو‌بعدی</strong> است: هم ردیف داریم و هم ستون.
+فلکس برای یک ردیف یا یک ستون عالی است؛ اما وقتی می‌خواهید هم‌زمان سطر و ستون
+کنترل کنید، گرید ساده‌تر است.</p>
+<p>مثل فلکس دو لایه داریم:</p>
+<ul>
+  <li><strong>پیش‌تنظیم:</strong> <code>grid=...</code> برای چیدمان‌های آماده.</li>
+  <li><strong>ویژگی‌های تک‌به‌تک:</strong> <code>grid-cols</code>، <code>grid-gap</code>، <code>grid-col</code> و... .</li>
+</ul>
+<div class="doc-callout doc-callout--info"><code>grid=...</code> فقط یک لایه‌ی پایه است. اگر بعداً <code>grid-cols=...</code> بگذارید، ستون‌ها را بازنویسی می‌کند.</div>
+<h2 id="presets">پیش‌تنظیم‌ها<a class="doc-anchor" href="#presets">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>grid=3</code></td><td>سه ستون مساوی</td></tr><tr><td><code>grid=2x3</code></td><td>دو ستون و سه ردیف</td></tr><tr><td><code>grid=auto-200px</code></td><td>ستون‌های خودکار با حداقل ۲۰۰ پیکسل</td></tr><tr><td><code>grid=center</code></td><td>یک خانه‌ی وسط‌چین</td></tr></tbody></table></div>
+<p>سه ستون مساوی:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-gap=10px"><div class="bg=blue-3 p=12px radius=6px">۱</div><div class="bg=blue-4 p=12px radius=6px">۲</div><div class="bg=blue-5 p=12px radius=6px">۳</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-4 p=12px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-5 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>دو ستون و سه ردیف:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=2x3 grid-gap=10px"><div class="bg=teal-3 p=12px radius=6px">۱</div><div class="bg=teal-4 p=12px radius=6px">۲</div><div class="bg=teal-5 p=12px radius=6px">۳</div><div class="bg=teal-6 p=12px radius=6px">۴</div><div class="bg=teal-7 p=12px radius=6px">۵</div><div class="bg=teal-8 p=12px radius=6px">۶</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=2x3 grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=teal-3 p=12px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-4 p=12px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-5 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-6 p=12px radius=6px&quot;&gt;۴&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-7 p=12px radius=6px&quot;&gt;۵&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-8 p=12px radius=6px&quot;&gt;۶&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>grid=auto-200px</code> ستون‌ها را خودکار می‌چیند و در عرض کم می‌شکند.
+برای کارت‌های واکنش‌گرا بسیار مناسب است:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=auto-200px grid-gap=10px"><div class="bg=orange-3 p=12px radius=6px">کارت ۱</div><div class="bg=orange-4 p=12px radius=6px">کارت ۲</div><div class="bg=orange-5 p=12px radius=6px">کارت ۳</div><div class="bg=orange-6 p=12px radius=6px">کارت ۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=auto-200px grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=orange-3 p=12px radius=6px&quot;&gt;کارت ۱&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-4 p=12px radius=6px&quot;&gt;کارت ۲&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-5 p=12px radius=6px&quot;&gt;کارت ۳&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-6 p=12px radius=6px&quot;&gt;کارت ۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>grid=center</code> یک خانه می‌سازد و محتوای داخلش را وسط‌چین می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=center bg=violet-2 radius=8px" style="height:160px"><div class="bg=violet-6 text=#fff p=16px radius=6px">وسط کادر</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=center bg=violet-2 radius=8px&quot; style=&quot;height:160px&quot;&gt;
+  &lt;div class=&quot;bg=violet-6 text=#fff p=16px radius=6px&quot;&gt;وسط کادر&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="utilities">فهرست ویژگی‌ها<a class="doc-anchor" href="#utilities">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>grid-cols</code></td><td>grid-template-columns</td><td><code>grid-cols=1fr|2fr|1fr</code></td></tr><tr><td><code>grid-rows</code></td><td>grid-template-rows</td><td><code>grid-rows=repeat(2,1fr)</code></td></tr><tr><td><code>grid-flow</code></td><td>grid-auto-flow</td><td><code>grid-flow=col-dense</code></td></tr><tr><td><code>grid-auto-cols</code></td><td>grid-auto-columns</td><td><code>grid-auto-cols=120px</code></td></tr><tr><td><code>grid-auto-rows</code></td><td>grid-auto-rows</td><td><code>grid-auto-rows=80px</code></td></tr><tr><td><code>grid-gap</code></td><td>gap</td><td><code>grid-gap=16px</code></td></tr><tr><td><code>grid-gap-x</code></td><td>column-gap</td><td><code>grid-gap-x=12px</code></td></tr><tr><td><code>grid-gap-y</code></td><td>row-gap</td><td><code>grid-gap-y=8px</code></td></tr><tr><td><code>grid-justify</code></td><td>justify-content</td><td><code>grid-justify=between</code></td></tr><tr><td><code>grid-content</code></td><td>align-content</td><td><code>grid-content=center</code></td></tr><tr><td><code>grid-items</code></td><td>align-items</td><td><code>grid-items=center</code></td></tr><tr><td><code>grid-self</code></td><td>align-self</td><td><code>grid-self=end</code></td></tr><tr><td><code>grid-justify-items</code></td><td>justify-items</td><td><code>grid-justify-items=start</code></td></tr><tr><td><code>grid-justify-self</code></td><td>justify-self</td><td><code>grid-justify-self=center</code></td></tr><tr><td><code>grid-col</code></td><td>grid-column</td><td><code>grid-col=2</code> یا <code>grid-col=1/3</code></td></tr><tr><td><code>grid-row</code></td><td>grid-row</td><td><code>grid-row=2</code></td></tr><tr><td><code>grid-area</code></td><td>grid-area</td><td><code>grid-area=header</code></td></tr></tbody></table></div>
+<h2 id="tokens">نام‌های کوتاه<a class="doc-anchor" href="#tokens">¶</a></h2>
+<ul>
+  <li><code>grid-flow</code>: <code>row</code>، <code>col</code>، <code>dense</code>، <code>row-dense</code>، <code>col-dense</code>.</li>
+  <li><code>grid-justify</code> / <code>grid-content</code>: <code>start</code>، <code>center</code>، <code>end</code>، <code>between</code>، <code>around</code>، <code>evenly</code>، <code>stretch</code>.</li>
+  <li><code>grid-items</code> / <code>grid-self</code> / <code>grid-justify-items</code> / <code>grid-justify-self</code>: <code>start</code>، <code>center</code>، <code>end</code>، <code>stretch</code>.</li>
+  <li><code>grid-col</code> / <code>grid-row</code>: عدد خالی یعنی <code>span n / span n</code>؛ مقدارهایی مثل <code>1/3</code> مستقیم رد می‌شوند.</li>
+</ul>
+<h2 id="cols">ستون‌های دلخواه (grid-cols)<a class="doc-anchor" href="#cols">¶</a></h2>
+<p>بخش‌ها را با <code>|</code> جدا کنید. مثلاً <code>1fr|2fr|1fr</code> یعنی ستون وسط دو برابر است:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid-cols=1fr|2fr|1fr grid-gap=10px"><div class="bg=green-3 p=12px radius=6px">۱fr</div><div class="bg=green-5 p=12px radius=6px">۲fr</div><div class="bg=green-3 p=12px radius=6px">۱fr</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid-cols=1fr|2fr|1fr grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=green-3 p=12px radius=6px&quot;&gt;۱fr&lt;/div&gt;
+  &lt;div class=&quot;bg=green-5 p=12px radius=6px&quot;&gt;۲fr&lt;/div&gt;
+  &lt;div class=&quot;bg=green-3 p=12px radius=6px&quot;&gt;۱fr&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>می‌توانید اندازه‌ی ثابت هم بدهید: <code>grid-cols=240px|1fr</code> برای یک
+ستون کنار و یک محتوای کشسان:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid-cols=200px|1fr grid-gap=10px"><div class="bg=slate-3 p=12px radius=6px">کنار</div><div class="bg=slate-5 p=12px radius=6px">محتوا</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid-cols=200px|1fr grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=slate-3 p=12px radius=6px&quot;&gt;کنار&lt;/div&gt;
+  &lt;div class=&quot;bg=slate-5 p=12px radius=6px&quot;&gt;محتوا&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="span">گسترش یک آیتم (grid-col و grid-row)<a class="doc-anchor" href="#span">¶</a></h2>
+<p>عدد خالی یعنی «به اندازه‌ی n خانه». در مثال زیر آیتم اول دو ستون را می‌گیرد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-gap=10px"><div class="grid-col=2 bg=pink-4 p=12px radius=6px">grid-col=2</div><div class="bg=pink-3 p=12px radius=6px">۳</div><div class="bg=pink-3 p=12px radius=6px">۴</div><div class="bg=pink-3 p=12px radius=6px">۵</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;grid-col=2 bg=pink-4 p=12px radius=6px&quot;&gt;grid-col=2&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=12px radius=6px&quot;&gt;۴&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=12px radius=6px&quot;&gt;۵&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>با شماره‌ی خطوط هم می‌شود: <code>grid-col=1/3</code> یعنی از خط ۱ تا خط ۳.
+و <code>grid-row=2</code> آیتم را دو ردیف بلند می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-gap=10px"><div class="grid-col=1/3 bg=blue-4 p=12px radius=6px">grid-col=1/3</div><div class="grid-row=2 bg=blue-2 p=12px radius=6px">grid-row=2</div><div class="bg=blue-3 p=12px radius=6px">۳</div><div class="bg=blue-3 p=12px radius=6px">۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;grid-col=1/3 bg=blue-4 p=12px radius=6px&quot;&gt;grid-col=1/3&lt;/div&gt;
+  &lt;div class=&quot;grid-row=2 bg=blue-2 p=12px radius=6px&quot;&gt;grid-row=2&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="area">نام‌گذاری خانه‌ها (grid-area)<a class="doc-anchor" href="#area">¶</a></h2>
+<p>اگر با <code>grid-template-areas</code> نام‌گذاری کرده باشید، هر آیتم با
+<code>grid-area=نام</code> جای خودش را پیدا می‌کند. این مثال از یک استایل کوچک
+برای تعریف نقشه استفاده می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid-cols=1fr|1fr grid-gap=10px" style="grid-template-areas:'header header' 'main side'"><div class="grid-area=header bg=teal-5 p=12px radius=6px">هدر</div><div class="grid-area=main bg=teal-3 p=12px radius=6px">محتوا</div><div class="grid-area=side bg=teal-4 p=12px radius=6px">کنار</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid-cols=1fr|1fr grid-gap=10px&quot;
+     style=&quot;grid-template-areas:&#x27;header header&#x27; &#x27;main side&#x27;&quot;&gt;
+  &lt;div class=&quot;grid-area=header bg=teal-5 p=12px radius=6px&quot;&gt;هدر&lt;/div&gt;
+  &lt;div class=&quot;grid-area=main bg=teal-3 p=12px radius=6px&quot;&gt;محتوا&lt;/div&gt;
+  &lt;div class=&quot;grid-area=side bg=teal-4 p=12px radius=6px&quot;&gt;کنار&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="gap">فاصله‌ها<a class="doc-anchor" href="#gap">¶</a></h2>
+<p><code>grid-gap</code> هم افقی و هم عمودی را با هم تنظیم می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-gap=20px"><div class="bg=yellow-3 p=12px radius=6px">۱</div><div class="bg=yellow-3 p=12px radius=6px">۲</div><div class="bg=yellow-3 p=12px radius=6px">۳</div><div class="bg=yellow-3 p=12px radius=6px">۴</div><div class="bg=yellow-3 p=12px radius=6px">۵</div><div class="bg=yellow-3 p=12px radius=6px">۶</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-gap=20px&quot;&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۴&lt;/div&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۵&lt;/div&gt;
+  &lt;div class=&quot;bg=yellow-3 p=12px radius=6px&quot;&gt;۶&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>برای فاصله‌ی افقی و عمودی جدا، از <code>grid-gap-x</code> و
+<code>grid-gap-y</code> استفاده کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-gap-x=30px grid-gap-y=6px"><div class="bg=red-3 p=10px radius=6px">۱</div><div class="bg=red-3 p=10px radius=6px">۲</div><div class="bg=red-3 p=10px radius=6px">۳</div><div class="bg=red-3 p=10px radius=6px">۴</div><div class="bg=red-3 p=10px radius=6px">۵</div><div class="bg=red-3 p=10px radius=6px">۶</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-gap-x=30px grid-gap-y=6px&quot;&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۴&lt;/div&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۵&lt;/div&gt;
+  &lt;div class=&quot;bg=red-3 p=10px radius=6px&quot;&gt;۶&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="auto">ردیف‌های خودکار (grid-auto-rows)<a class="doc-anchor" href="#auto">¶</a></h2>
+<p>وقتی آیتم‌ها از تعداد ردیف‌های تعریف‌شده بیشتر شوند، ردیف‌های اضافه با
+<code>grid-auto-rows</code> ساخته می‌شوند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-auto-rows=70px grid-gap=10px"><div class="bg=violet-3 p=10px radius=6px">۱</div><div class="bg=violet-3 p=10px radius=6px">۲</div><div class="bg=violet-3 p=10px radius=6px">۳</div><div class="bg=violet-3 p=10px radius=6px">۴</div><div class="bg=violet-3 p=10px radius=6px">۵</div><div class="bg=violet-3 p=10px radius=6px">۶</div><div class="bg=violet-5 p=10px radius=6px">۷ (ردیف خودکار)</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-auto-rows=70px grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۴&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۵&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-3 p=10px radius=6px&quot;&gt;۶&lt;/div&gt;
+  &lt;div class=&quot;bg=violet-5 p=10px radius=6px&quot;&gt;۷ (ردیف خودکار)&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="align">ترازبندی<a class="doc-anchor" href="#align">¶</a></h2>
+<p><code>grid-justify</code> کل شبکه را افقی و <code>grid-content</code> آن را
+عمودی تراز می‌کند (وقتی فضای اضافه دارید):</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px radius=6px" style="height:120px"><div class="bg=blue-4 p=10px radius=4px">۱</div><div class="bg=blue-5 p=10px radius=4px">۲</div><div class="bg=blue-6 p=10px radius=4px">۳</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px radius=6px&quot; style=&quot;height:120px&quot;&gt;
+  &lt;div class=&quot;bg=blue-4 p=10px radius=4px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-5 p=10px radius=4px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-6 p=10px radius=4px&quot;&gt;۳&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>grid-items</code> همه‌ی آیتم‌ها را در خانه‌شان تراز می‌کند و
+<code>grid-self</code> فقط یک آیتم را:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-items=center bg=slate-2 p=10px radius=6px" style="height:140px"><div class="bg=orange-4 p=10px radius=4px">وسط</div><div class="bg=orange-5 p=10px radius=4px grid-self=end">پایین</div><div class="bg=orange-6 p=10px radius=4px grid-self=start">بالا</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-items=center bg=slate-2 p=10px radius=6px&quot; style=&quot;height:140px&quot;&gt;
+  &lt;div class=&quot;bg=orange-4 p=10px radius=4px&quot;&gt;وسط&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-5 p=10px radius=4px grid-self=end&quot;&gt;پایین&lt;/div&gt;
+  &lt;div class=&quot;bg=orange-6 p=10px radius=4px grid-self=start&quot;&gt;بالا&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>برای تراز افقی داخل هر خانه از <code>grid-justify-items</code> و
+<code>grid-justify-self</code> استفاده کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-justify-items=center bg=slate-2 p=10px radius=6px"><div class="w=60px bg=green-4 p=10px radius=4px">۱</div><div class="w=60px bg=green-5 p=10px radius=4px">۲</div><div class="w=60px bg=green-6 p=10px radius=4px grid-justify-self=end">۳</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-justify-items=center bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;div class=&quot;w=60px bg=green-4 p=10px radius=4px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;w=60px bg=green-5 p=10px radius=4px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;w=60px bg=green-6 p=10px radius=4px grid-justify-self=end&quot;&gt;۳&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="flow">جریان خودکار (grid-flow)<a class="doc-anchor" href="#flow">¶</a></h2>
+<p><code>grid-flow=col</code> آیتم‌ها را به‌جای ردیف، در ستون‌ها می‌چیند.
+<code>dense</code> هم خانه‌های خالی را پر می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid=3 grid-flow=col grid-auto-rows=60px grid-gap=10px"><div class="bg=pink-3 p=10px radius=6px">۱</div><div class="bg=pink-3 p=10px radius=6px">۲</div><div class="bg=pink-3 p=10px radius=6px">۳</div><div class="bg=pink-3 p=10px radius=6px">۴</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid=3 grid-flow=col grid-auto-rows=60px grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=pink-3 p=10px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=10px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=10px radius=6px&quot;&gt;۳&lt;/div&gt;
+  &lt;div class=&quot;bg=pink-3 p=10px radius=6px&quot;&gt;۴&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="responsive">گرید واکنش‌گرا<a class="doc-anchor" href="#responsive">¶</a></h2>
+<p>با واریانت‌های بریک‌پوینت می‌توانید تعداد ستون‌ها را در عرض‌های مختلف عوض کنید.
+مثال: یک ستون در موبایل، دو ستون از <code>sm</code> و سه ستون از <code>lg</code>:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="grid-cols=1fr sm:grid-cols=1fr|1fr lg:grid-cols=1fr|1fr|1fr grid-gap=10px"><div class="bg=teal-3 p=12px radius=6px">۱</div><div class="bg=teal-4 p=12px radius=6px">۲</div><div class="bg=teal-5 p=12px radius=6px">۳</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;grid-cols=1fr sm:grid-cols=1fr|1fr lg:grid-cols=1fr|1fr|1fr grid-gap=10px&quot;&gt;
+  &lt;div class=&quot;bg=teal-3 p=12px radius=6px&quot;&gt;۱&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-4 p=12px radius=6px&quot;&gt;۲&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-5 p=12px radius=6px&quot;&gt;۳&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">پیش‌تنظیم <code>grid=auto-200px</code> خودش واکنش‌گراست و در بیشتر کارت‌ها به واریانت نیاز ندارد.</div>
+<h2 id="summary">خلاصه<a class="doc-anchor" href="#summary">¶</a></h2>
+<ul>
+  <li><code>grid=...</code> چیدمان آماده می‌سازد؛ <code>grid-cols</code> آن را بازنویسی می‌کند.</li>
+  <li><code>grid-cols</code> و <code>grid-rows</code> بخش‌ها را با <code>|</code> می‌گیرند.</li>
+  <li><code>grid-col</code> / <code>grid-row</code> یک آیتم را چند خانه گسترش می‌دهند.</li>
+  <li><code>grid-gap</code> فاصله‌ی هر دو محور است؛ <code>-x</code> و <code>-y</code> جدا.</li>
+  <li><code>grid-items</code> / <code>grid-self</code> عمودی و <code>grid-justify-items</code> / <code>grid-justify-self</code> افقی تراز می‌کنند.</li>
+</ul>
+
+        <nav class="doc-pager"><a href="flex-properties.html"><span class="dir">قبلی</span><span class="title">← ویژگی‌های فلکس</span></a><a class="next" href="display.html"><span class="dir">بعدی</span><span class="title">نمایش →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

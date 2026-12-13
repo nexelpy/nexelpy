@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>واریانت‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link is-active" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>واریانت‌ها</h1><p class="lead">حالت‌های hover و focus، به‌علاوه‌ی واکنش‌گرایی با بریک‌پوینت.</p>
+        
+<h2 id="what">واریانت چیست؟<a class="doc-anchor" href="#what">¶</a></h2>
+<p>واریانت یک شرط به کلاس اضافه می‌کند: «این ویژگی فقط در حالت hover» یا
+«فقط وقتی صفحه از این عرض بزرگ‌تر است». واریانت را قبل از ویژگی و با
+<strong>دونقطه</strong> می‌نویسید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>مثلاً <code>hover:bg=red-5</code> یا <code>sm:text-size=40px</code>.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">SYNTAX</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>[variant:]utility=value</code></pre>
+  </div>
+</div>
+<h2 id="pseudo">واریانت‌های حالت<a class="doc-anchor" href="#pseudo">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>واریانت</th><th>چه وقت فعال می‌شود</th></tr></thead><tbody><tr><td><code>hover:</code></td><td>وقتی نشانگر روی عنصر است</td></tr><tr><td><code>focus:</code></td><td>وقتی عنصر فوکوس دارد</td></tr><tr><td><code>active:</code></td><td>وقتی در حال کلیک/فشردن است</td></tr><tr><td><code>visited:</code></td><td>لینک بازدیدشده</td></tr><tr><td><code>disabled:</code></td><td>عنصر غیرفعال</td></tr><tr><td><code>checked:</code></td><td>چک‌باکس/رادیو انتخاب‌شده</td></tr><tr><td><code>focus-visible:</code></td><td>فوکوس با کیبورد</td></tr><tr><td><code>focus-within:</code></td><td>وقتی فرزندی فوکوس دارد</td></tr><tr><td><code>first:</code></td><td>اولین فرزند</td></tr><tr><td><code>last:</code></td><td>آخرین فرزند</td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9">روی من برو</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9&quot;&gt;روی من برو&lt;/button&gt;</code></pre>
+  </div>
+</div>
+<h2 id="breakpoints">بریک‌پوینت‌ها<a class="doc-anchor" href="#breakpoints">¶</a></h2>
+<p>این پیشوندها کلاس را داخل یک media query می‌گذارند؛ یعنی از آن عرض به بالا فعال می‌شوند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>پیشوند</th><th>حداقل عرض</th></tr></thead><tbody><tr><td><code>sm:</code></td><td>640px</td></tr><tr><td><code>md:</code></td><td>768px</td></tr><tr><td><code>lg:</code></td><td>1024px</td></tr><tr><td><code>xl:</code></td><td>1280px</td></tr><tr><td><code>ul:</code></td><td>1140px</td></tr><tr><td><code>uw:</code></td><td>1320px</td></tr><tr><td><code>2k:</code></td><td>1920px</td></tr><tr><td><code>4k:</code></td><td>2560px</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--info">این پیشوندها فقط برای واریانت‌ها هستند. توکن‌های <code>container=</code> نام‌های جدا دارند (<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ul</code>، <code>uw</code>) و عرض حداکثر تعیین می‌کنند، نه media query. جزئیات در <a href='containers.html'>کانتینر</a>.</div>
+<p>با <code>max-</code> می‌توانید برعکس عمل کنید؛ یعنی از آن عرض به <em>پایین</em> فعال شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=blue-2 max-md:bg=red-3 p=12px radius=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=blue-2 max-md:bg=red-3 p=12px radius=6px&quot;&gt;از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><p class="text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;p class=&quot;text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0&quot;&gt;اندازه‌ی من با عرض صفحه تغییر می‌کند&lt;/p&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">پنجره‌ی مرورگر را کوچک و بزرگ کنید تا اثر <code>sm</code>، <code>md</code> و <code>lg</code> را ببینید.</div>
+<h2 id="media">واریانت‌های مدیا و حالت<a class="doc-anchor" href="#media">¶</a></h2>
+<p>علاوه بر بریک‌پوینت، واریانت‌هایی برای تم تاریک، چاپ، کاهش انیمیشن،
+حالت والد/همسایه و دسترس‌پذیری داریم:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>واریانت</th><th>اثر</th></tr></thead><tbody><tr><td><code>dark:</code></td><td>فقط وقتی <code>data-theme="dark"</code> فعال باشد</td></tr><tr><td><code>light:</code></td><td>فقط وقتی <code>data-theme="light"</code> فعال باشد</td></tr><tr><td><code>print:</code></td><td>فقط هنگام چاپ صفحه</td></tr><tr><td><code>motion-reduce:</code></td><td>وقتی کاربر انیمیشن کمتر می‌خواهد</td></tr><tr><td><code>group-hover:</code></td><td>وقتی والدِ <code>.group</code> hover شود</td></tr><tr><td><code>peer-checked:</code></td><td>وقتی همسایه‌ی <code>.peer</code> انتخاب شود</td></tr><tr><td><code>rtl:</code> / <code>ltr:</code></td><td>فقط در جهت راست‌به‌چپ / چپ‌به‌راست</td></tr><tr><td><code>aria-<name>:</code></td><td>وقتی <code>aria-<name>="true"</code> باشد</td></tr><tr><td><code>data-<name>:</code></td><td>وقتی ویژگی <code>data-<name></code> وجود داشته باشد</td></tr></tbody></table></div>
+<p><code>group-hover</code>: روی والد کلاس <code>group</code> بگذارید و روی فرزند
+<code>group-hover:</code> بدهید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="group bg=slate-2 p=14px radius=8px"><div class="bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff">روی والد برو</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;group bg=slate-2 p=14px radius=8px&quot;&gt;
+  &lt;div class=&quot;bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff&quot;&gt;روی والد برو&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>peer-checked</code>: یک چک‌باکس با کلاس <code>peer</code> و یک همسایه که با
+انتخاب آن تغییر می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input type="checkbox" class="peer"><div class="bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px">با تیک زدن سبز می‌شوم</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;checkbox&quot; class=&quot;peer&quot;&gt;
+&lt;div class=&quot;bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px&quot;&gt;با تیک زدن سبز می‌شوم&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>aria-*</code> و <code>data-*</code> بر اساس ویژگی‌های HTML فعال می‌شوند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px">aria-expanded=true</div><div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px">data-active</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div aria-expanded=&quot;true&quot; class=&quot;aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px&quot;&gt;aria-expanded=true&lt;/div&gt;
+&lt;div data-active class=&quot;data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px&quot;&gt;data-active&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info"><code>dark:</code> و <code>light:</code> بر اساس <code>data-theme</code> روی <code>&lt;html&gt;</code> فعال می‌شوند. برای سوییچ دستی، صفحه‌ی <a href='theme.html'>تم روشن/تاریک</a> را ببینید.</div>
+
+<h2 id="pseudo-elements">شبه‌عناصر (before، after، placeholder)<a class="doc-anchor" href="#pseudo-elements">¶</a></h2>
+<p>این واریانت‌ها به‌جای حالت، یک شبه‌عنصر می‌سازند. <code>before</code> و
+<code>after</code> خودکار <code>content:""</code> می‌گیرند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>واریانت</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>before:</code></td><td>قبل از محتوای عنصر (::before)</td></tr><tr><td><code>after:</code></td><td>بعد از محتوای عنصر (::after)</td></tr><tr><td><code>placeholder:</code></td><td>متن راهنمای ورودی (::placeholder)</td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-2 p=10px radius=6px"><span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;span class=&quot;before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px&quot;&gt;نقطه‌ی قرمز قبل از متن&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><input type="text" class="input-text=blue-8 placeholder:text-color=slate-8" placeholder="placeholder خاکستری"></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8 placeholder:text-color=slate-8&quot; placeholder=&quot;placeholder خاکستری&quot;&gt;</code></pre>
+  </div>
+</div>
+<h2 id="stack">ترکیب واریانت‌ها<a class="doc-anchor" href="#stack">¶</a></h2>
+<p>واریانت‌ها را می‌شود روی هم گذاشت. ترتیب منطقی: بریک‌پوینت، بعد حالت:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">رنگ با اندازه‌ی صفحه و hover عوض می‌شود</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6&quot;&gt;
+  رنگ با اندازه‌ی صفحه و hover عوض می‌شود
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><a href="#" class="text=blue-8 hover:text=blue-11 focus:text=red-9">لینک با حالت‌های مختلف</a></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;a href=&quot;#&quot; class=&quot;text=blue-8 hover:text=blue-11 focus:text=red-9&quot;&gt;لینک با حالت‌های مختلف&lt;/a&gt;</code></pre>
+  </div>
+</div>
+<h2 id="responsive">مثال واکنش‌گرا<a class="doc-anchor" href="#responsive">¶</a></h2>
+<p>در موبایل هر ستون تمام‌عرض است و از <code>md</code> به بالا هر کدام نصف عرض می‌شوند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="flex=row"><div class="col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0">ستون ۱</div><div class="col=12 md:col=6 bg=green-5 p=12px radius=6px">ستون ۲</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;flex=row&quot;&gt;
+  &lt;div class=&quot;col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0&quot;&gt;ستون ۱&lt;/div&gt;
+  &lt;div class=&quot;col=12 md:col=6 bg=green-5 p=12px radius=6px&quot;&gt;ستون ۲&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+        <nav class="doc-pager"><a href="theme.html"><span class="dir">قبلی</span><span class="title">← تم روشن/تاریک</span></a><a class="next" href="examples.html"><span class="dir">بعدی</span><span class="title">مثال‌های کامل →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

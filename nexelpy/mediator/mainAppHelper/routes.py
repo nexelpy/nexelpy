@@ -1,12 +1,31 @@
 from typing import Any, Callable, Iterable
 from ..registerations.regestrationBuilder import RegistrationBuilder
 from ..registerations.url_checker import UrlChecker
+from ..registerations.return_checker import handler_returns_none
+from ..registerations.registry import RouteRegistry
+from ..registerations.decorators import nexel_error
 from ..wraper_handler import wraper_handler
 import inspect
 import sys
 from rich.console import Console
 
 console = Console()
+
+
+def warn_if_handler_returns_none(func) -> None:
+    if not handler_returns_none(func):
+        return
+
+    console.print("\n[bold red](NexelPy Route Warning)[/bold red]")
+    console.print(f"         [blue]handler:[/blue] {func.__name__}")
+    console.print(f"         [blue]module:[/blue] {func.__module__}")
+    console.print(f"         [blue]file:[/blue] {func.__code__.co_filename}")
+    console.print(f"         [blue]line:[/blue] {func.__code__.co_firstlineno}")
+    console.print(
+        "         [blue]warning:[/blue] handler has a path that returns None "
+        "(did you forget 'return x.Response()'?)"
+    )
+    console.print()
 
 def setup_routes(app, file: str) -> dict:
     """Scan the project and return {'routes': [...], 'middleware_modules': [...]}."""
@@ -15,6 +34,7 @@ def setup_routes(app, file: str) -> dict:
 def register_root_list(app, routes: list) -> None:
     """Register the scanned routes on the Starlette app."""
     for reg in routes:
+        warn_if_handler_returns_none(reg["handler"])
         app.add_route(
             reg["path"],
             wraper_handler(reg["handler"]),
@@ -51,6 +71,21 @@ def add_manual_route(
     else:
         methods = [item.upper() for item in methods]
 
+    registry = RouteRegistry()
+    existing = registry.find_by_path(full_path)
+    if existing:
+        nexel_error(
+            "Route",
+            type="DuplicateRouteError",
+            path=full_path,
+            new_module=func.__module__,
+            new_line=func.__code__.co_firstlineno,
+            old_module=existing.get("module"),
+            old_line=existing.get("line"),
+            message="Duplicate route detected")
+
+    warn_if_handler_returns_none(func)
+
     route_data = {
         "path": full_path,
         "methods": methods,
@@ -60,8 +95,10 @@ def add_manual_route(
         "line": func.__code__.co_firstlineno,
         "route": route,
         "prefix": prefix,
+        "manual": True,
     }
     app.manual_routes.append(route_data)
+    registry.register(route_data)
     app.add_route(full_path, wraper_handler(func), methods=methods)
 
     # Move static mount to the end of the route list

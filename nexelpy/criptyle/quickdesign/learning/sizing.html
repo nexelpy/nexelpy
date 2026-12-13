@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اندازه‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link is-active" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>اندازه‌ها</h1><p class="lead">عرض، ارتفاع، فونت، گردی گوشه و فاصله‌ی بین آیتم‌ها.</p>
+        
+<h2 id="box">عرض و ارتفاع<a class="doc-anchor" href="#box">¶</a></h2>
+<p>اندازه‌ها مقدار خام می‌گیرند؛ واحد را خودتان می‌نویسید.</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>w</code></td><td>width</td><td><code>w=240px</code></td></tr><tr><td><code>h</code></td><td>height</td><td><code>h=50%</code></td></tr><tr><td><code>mw</code></td><td>max-width</td><td><code>mw=48rem</code></td></tr><tr><td><code>mh</code></td><td>max-height</td><td><code>mh=90vh</code></td></tr><tr><td><code>min-w</code></td><td>min-width</td><td><code>min-w=320px</code></td></tr><tr><td><code>min-h</code></td><td>min-height</td><td><code>min-h=100vh</code></td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=sky-3 w=240px h=60px radius=6px">w=240px h=60px</div><div class="bg=violet-3 w=50% h=60px radius=6px mt=10px">w=50%</div><div class="bg=green-3 mw=320px h=60px radius=6px mt=10px">mw=320px</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=sky-3 w=240px h=60px radius=6px&quot;&gt;w=240px h=60px&lt;/div&gt;
+&lt;div class=&quot;bg=violet-3 w=50% h=60px radius=6px mt=10px&quot;&gt;w=50%&lt;/div&gt;
+&lt;div class=&quot;bg=green-3 mw=320px h=60px radius=6px mt=10px&quot;&gt;mw=320px&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p><code>min-w</code> و <code>min-h</code> کف اندازه را تعیین می‌کنند و
+<code>mh</code> سقف ارتفاع است. کادر زیر با <code>min-w=220px</code> از این
+عرض کوچک‌تر نمی‌شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=orange-3 min-w=220px min-h=70px p=10px radius=6px">min-w=220px min-h=70px</div><div class="bg=slate-3 mh=60px overflow=auto p=10px radius=6px mt=10px text-leading=1.8">mh=60px<br>خط دوم<br>خط سوم<br>خط چهارم</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=orange-3 min-w=220px min-h=70px p=10px radius=6px&quot;&gt;min-w=220px min-h=70px&lt;/div&gt;
+&lt;div class=&quot;bg=slate-3 mh=60px overflow=auto p=10px radius=6px mt=10px text-leading=1.8&quot;&gt;mh=60px&lt;br&gt;خط دوم&lt;br&gt;خط سوم&lt;br&gt;خط چهارم&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">اندازه‌ی فونت و فاصله‌ی خط حالا بخشی از کلاس‌های متن هستند: <code>text-size</code> و <code>text-leading</code>. جزئیات در <a href='text.html'>متن و تایپوگرافی</a>.</div>
+<h2 id="radius">گردی گوشه‌ها<a class="doc-anchor" href="#radius">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=teal-4 w=120px h=70px radius=0">radius=0</div><div class="bg=teal-4 w=120px h=70px radius=12px mt=10px">radius=12px</div><div class="bg=teal-4 w=120px h=70px radius=999px mt=10px">radius=999px</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=teal-4 w=120px h=70px radius=0&quot;&gt;radius=0&lt;/div&gt;
+&lt;div class=&quot;bg=teal-4 w=120px h=70px radius=12px mt=10px&quot;&gt;radius=12px&lt;/div&gt;
+&lt;div class=&quot;bg=teal-4 w=120px h=70px radius=999px mt=10px&quot;&gt;radius=999px&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>هر گوشه را هم می‌توان جدا داد: <code>radius-tl</code>، <code>radius-tr</code>،
+<code>radius-br</code> و <code>radius-bl</code>. فرم چهارمقداری با <code>|</code>
+هم پذیرفته می‌شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=orange-4 w=120px h=70px radius-tl=24px radius-br=24px">tl و br</div><div class="bg=orange-6 w=120px h=70px radius=4px|16px|4px|16px mt=10px">radius=4|16|4|16</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=orange-4 w=120px h=70px radius-tl=24px radius-br=24px&quot;&gt;tl و br&lt;/div&gt;
+&lt;div class=&quot;bg=orange-6 w=120px h=70px radius=4px|16px|4px|16px mt=10px&quot;&gt;radius=4|16|4|16&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="flex-gap">فاصله‌ی بین آیتم‌ها<a class="doc-anchor" href="#flex-gap">¶</a></h2>
+<p><code>flex-gap</code> فاصله‌ی بین فرزندان یک فلکس را تنظیم می‌کند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=flex flex-gap=16px"><div class="bg=blue-3 p=12px radius=6px">یک</div><div class="bg=blue-3 p=12px radius=6px">دو</div><div class="bg=blue-3 p=12px radius=6px">سه</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;d=flex flex-gap=16px&quot;&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;یک&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;دو&lt;/div&gt;
+  &lt;div class=&quot;bg=blue-3 p=12px radius=6px&quot;&gt;سه&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<h2 id="space">فاصله با space-x و space-y<a class="doc-anchor" href="#space">¶</a></h2>
+<p><code>flex-gap</code> فقط در فلکس/گرید کار می‌کند، اما <code>space-x</code> و
+<code>space-y</code> به هر فرزندی بعد از اولی margin می‌دهند و روی هر کانتینری
+کار می‌کنند:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="space-x=12px bg=slate-2 p=10px radius=6px"><span class="bg=green-4 p=8px radius=4px">یک</span><span class="bg=green-4 p=8px radius=4px">دو</span><span class="bg=green-4 p=8px radius=4px">سه</span></div><div class="space-y=8px bg=slate-2 p=10px radius=6px mt=8px"><div class="bg=teal-4 p=8px radius=4px">ردیف ۱</div><div class="bg=teal-4 p=8px radius=4px">ردیف ۲</div></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;space-x=12px bg=slate-2 p=10px radius=6px&quot;&gt;
+  &lt;span class=&quot;bg=green-4 p=8px radius=4px&quot;&gt;یک&lt;/span&gt;
+  &lt;span class=&quot;bg=green-4 p=8px radius=4px&quot;&gt;دو&lt;/span&gt;
+  &lt;span class=&quot;bg=green-4 p=8px radius=4px&quot;&gt;سه&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;space-y=8px bg=slate-2 p=10px radius=6px mt=8px&quot;&gt;
+  &lt;div class=&quot;bg=teal-4 p=8px radius=4px&quot;&gt;ردیف ۱&lt;/div&gt;
+  &lt;div class=&quot;bg=teal-4 p=8px radius=4px&quot;&gt;ردیف ۲&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">برای فاصله‌ی بین فرزندان فلکس/گرید، <code>flex-gap</code> ساده‌تر است. وقتی کانتینر فلکس نیست یا می‌خواهید فقط یک جهت فاصله بگیرد، <code>space-x</code> یا <code>space-y</code> را انتخاب کنید.</div>
+
+        <nav class="doc-pager"><a href="colors.html"><span class="dir">قبلی</span><span class="title">← رنگ‌ها</span></a><a class="next" href="spacing.html"><span class="dir">بعدی</span><span class="title">فاصله‌ها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تم روشن/تاریک — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link is-active" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>تم روشن/تاریک</h1><p class="lead">توکن‌های معنایی، تم روشن پیش‌فرض و تم تاریک اختیاری، با سوییچ دستی بدون جاوااسکریپت.</p>
+        
+<h2 id="tokens">توکن‌های تم<a class="doc-anchor" href="#tokens">¶</a></h2>
+<p>QuickDesign یک پالت معنایی دارد که با تغییر یک ویژگی روی <code>&lt;html&gt;</code>
+کل صفحه را روشن یا تاریک می‌کند. این نام‌ها هرجا رنگ قبول می‌شود کار می‌کنند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>توکن</th><th>معنی</th><th>روشن</th><th>تاریک</th></tr></thead><tbody><tr><td><code>bg</code></td><td>پس‌زمینه‌ی صفحه</td><td>slate-1</td><td>slate-20</td></tr><tr><td><code>fg</code></td><td>رنگ متن اصلی</td><td>slate-20</td><td>slate-1</td></tr><tr><td><code>surface</code></td><td>پس‌زمینه‌ی کارت/پنل</td><td>slate-2</td><td>slate-18</td></tr><tr><td><code>surface-2</code></td><td>لایه‌ی دوم کارت</td><td>slate-3</td><td>slate-16</td></tr><tr><td><code>muted</code></td><td>متن کم‌رنگ</td><td>slate-10</td><td>slate-11</td></tr><tr><td><code>line</code></td><td>حاشیه و جداکننده</td><td>slate-6</td><td>slate-14</td></tr><tr><td><code>primary</code></td><td>رنگ تأکیدی</td><td>blue-8</td><td>blue-10</td></tr><tr><td><code>primary-fg</code></td><td>متن روی تأکیدی</td><td>slate-1</td><td>slate-1</td></tr></tbody></table></div>
+<p>هر توکن به <code>var(--qd-NAME)</code> تبدیل می‌شود. مقادیر روشن (پیش‌فرض) روی
+<code>:root</code> تعریف می‌شوند و مقادیر تاریک فقط زیر
+<code>:root[data-theme="dark"]</code>. تنظیم تم سیستم به‌صورت خودکار اعمال
+نمی‌شود تا پیش‌فرض همیشه روشن بماند.</p>
+<p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. شکل
+<code>bg=@surface</code> هم برای سازگاری پذیرفته می‌شود.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>بدنه‌ی صفحه با <code>bg</code> و <code>fg</code> رنگ می‌گیرد و کارت‌ها با <code>surface</code> و <code>line</code>.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.div(Class=&#x27;bg=bg text-color=fg&#x27;)
+x.div(Class=&#x27;bg=surface border=line radius=12px p=16px&#x27;)</code></pre>
+  </div>
+</div>
+<h2 id="override">تغییر تم تاریک با __QEdark__<a class="doc-anchor" href="#override">¶</a></h2>
+<p>مقادیر تاریک را در هر فایل پروژه بازنویسی کنید؛ کلیدها با یا بدون پیشوند
+<code>--qd-</code> پذیرفته می‌شوند و مقدار می‌تواند کلید پالت یا رنگ خام باشد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>همین دیکشنری را می‌شود به سازنده هم داد: <code>Quickdesign(__file__, dark={...})</code>.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>__QEdark__ = {
+    &#x27;bg&#x27;: &#x27;slate-20&#x27;,
+    &#x27;surface&#x27;: &#x27;slate-18&#x27;,
+    &#x27;primary&#x27;: &#x27;violet-10&#x27;,
+}</code></pre>
+  </div>
+</div>
+<h2 id="switch">سوییچ دستی با QuickEvent<a class="doc-anchor" href="#switch">¶</a></h2>
+<p>هیچ لایه‌ی جاوااسکریپت اضافه‌ای لازم نیست؛ فقط ویژگی <code>data-theme</code>
+را روی <code>&lt;html&gt;</code> عوض کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>پیش‌فرض روشن است؛ <code>data-theme="dark"</code> آن را تاریک می‌کند و حذف ویژگی دوباره روشن می‌کند.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.button(&#x27;Dark&#x27;, click=[&#x27;setAttr&#x27;, &#x27;html&#x27;, &#x27;data-theme&#x27;, &#x27;dark&#x27;])
+x.button(&#x27;Light&#x27;, click=[&#x27;setAttr&#x27;, &#x27;html&#x27;, &#x27;data-theme&#x27;, &#x27;light&#x27;])
+x.button(&#x27;Reset&#x27;, click=[&#x27;removeAttr&#x27;, &#x27;html&#x27;, &#x27;data-theme&#x27;])</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">واریانت‌های <code>dark:</code> و <code>light:</code> بر اساس <code>data-theme</code> فعال می‌شوند. برای جزئیات صفحه‌ی <a href='variants.html'>واریانت‌ها</a> را ببینید.</div>
+
+        <nav class="doc-pager"><a href="forms.html"><span class="dir">قبلی</span><span class="title">← فرم‌ها</span></a><a class="next" href="variants.html"><span class="dir">بعدی</span><span class="title">واریانت‌ها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

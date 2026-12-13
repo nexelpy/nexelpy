@@ -19,6 +19,7 @@ def test_route_registration_success():
     assert routes[0]["path"] == "/test"
     assert routes[0]["handler"] == handler
     assert routes[0]["methods"] == ["GET"]
+    assert routes[0]["manual"] is False
 
 def test_route_with_prefix():
     @Route("/users", prefix="/api")

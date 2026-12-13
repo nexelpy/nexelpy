@@ -5,6 +5,15 @@ from nexelpy.mediator.mainAppHelper.routes import (
     register_root_list,
     add_manual_route,
 )
+from nexelpy.mediator.registerations.decorators import Route
+from nexelpy.mediator.registerations.registry import RouteRegistry
+
+
+@pytest.fixture(autouse=True)
+def clear_registry():
+    RouteRegistry().clear()
+    yield
+    RouteRegistry().clear()
 
 
 def test_setup_routes_calls_registration_builder(tmp_path):
@@ -156,6 +165,82 @@ def test_add_manual_route_records_metadata():
         assert data["module"] == handler.__module__
         assert "line" in data
         assert "file" in data
+        assert data["manual"] is True
+
+
+def test_add_manual_route_registers_in_registry():
+    app = _make_app()
+
+    async def handler():
+        return "x"
+
+    with patch("nexelpy.mediator.mainAppHelper.routes.wraper_handler") as mock_wrap:
+        mock_wrap.return_value = "wrapped"
+        add_manual_route(app, route="/registered", func=handler)
+
+    registered = RouteRegistry().find_by_path("/registered")
+    assert registered is not None
+    assert registered["handler"] is handler
+    assert registered["manual"] is True
+
+
+def test_add_manual_route_duplicate_manual_raises(capsys):
+    app = _make_app()
+
+    async def handler():
+        return "x"
+
+    with patch("nexelpy.mediator.mainAppHelper.routes.wraper_handler") as mock_wrap:
+        mock_wrap.return_value = "wrapped"
+        add_manual_route(app, route="/dup", func=handler)
+
+        with pytest.raises(SystemExit) as exc_info:
+            add_manual_route(app, route="/dup", func=handler)
+
+    assert exc_info.value.code == 1
+    captured = capsys.readouterr()
+    assert "Duplicate route detected" in captured.out
+    assert "/dup" in captured.out
+
+
+def test_add_manual_route_duplicate_auto_raises(capsys):
+    app = _make_app()
+
+    @Route("/auto-dup")
+    async def auto_handler():
+        return "x"
+
+    async def manual_handler():
+        return "x"
+
+    with pytest.raises(SystemExit) as exc_info:
+        add_manual_route(app, route="/auto-dup", func=manual_handler)
+
+    assert exc_info.value.code == 1
+    captured = capsys.readouterr()
+    assert "Duplicate route detected" in captured.out
+    assert "/auto-dup" in captured.out
+
+
+def test_route_decorator_duplicate_manual_raises(capsys):
+    app = _make_app()
+
+    async def manual_handler():
+        return "x"
+
+    with patch("nexelpy.mediator.mainAppHelper.routes.wraper_handler") as mock_wrap:
+        mock_wrap.return_value = "wrapped"
+        add_manual_route(app, route="/manual-dup", func=manual_handler)
+
+        with pytest.raises(SystemExit) as exc_info:
+            @Route("/manual-dup")
+            async def auto_handler():
+                return "x"
+
+    assert exc_info.value.code == 1
+    captured = capsys.readouterr()
+    assert "Duplicate route detected" in captured.out
+    assert "/manual-dup" in captured.out
 
 
 

@@ -24,3 +24,4 @@ from .mediator.registerations.run_decorator import Run
 # --- Criptyle (CSS/JS) ---
 from .criptyle.nextyle.nextyleBuilder import Nextyle
 from .criptyle.nexcript.nexcriptBuilder import Nexcript
+from .criptyle.quickdesign import QuickDesign

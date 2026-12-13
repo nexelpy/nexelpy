@@ -3,6 +3,14 @@ import pytest
 from unittest.mock import patch, MagicMock
 from pathlib import Path
 from nexelpy.mediator.mainAppBuilder import MainAppBuilder
+from nexelpy.mediator.registerations.registry import RouteRegistry
+
+
+@pytest.fixture(autouse=True)
+def clear_registry():
+    RouteRegistry().clear()
+    yield
+    RouteRegistry().clear()
 
 
 @pytest.fixture
@@ -12,14 +20,24 @@ def main_file(tmp_path):
     return f
 
 
+def _user_manual_routes(app):
+    return [
+        route for route in app.manual_routes
+        if not route["path"].startswith("/nexelpy/quickevent")
+    ]
+
+
+
 def _build(tmp_path, monkeypatch, **kwargs):
     monkeypatch.chdir(tmp_path)
     (tmp_path / ".nexelpy").touch()
-    # _is_parent=False so it goes through the child/prod path
+    
+    RouteRegistry().clear()
+    
     with patch.object(MainAppBuilder, "_signal_ready"):
         with patch(
             "nexelpy.mediator.mainAppBuilder.setup_routes",
-            return_value={"routes": [], "middleware_modules": []},
+            return_value={"routes": [], "middleware_modules": [], "run_modules": []},
         ):
             with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
                 return MainAppBuilder(file=str(tmp_path / "main.py"), **kwargs)
@@ -30,7 +48,7 @@ def test_basic_attributes(tmp_path, monkeypatch):
     assert app.file == str(tmp_path / "main.py")
     assert app.root_Path == str(tmp_path)
     assert app.AutoRegister_list == []
-    assert app.manual_routes == []
+    assert _user_manual_routes(app) == []
     assert app.Middleware_modules == []
 
 
@@ -85,9 +103,10 @@ def test_route_decorator_adds_manual_route(tmp_path, monkeypatch):
     async def handler():
         return "ok"
 
-    assert len(app.manual_routes) == 1
-    assert app.manual_routes[0]["path"] == "/x"
-    assert app.manual_routes[0]["methods"] == ["GET"]
+    routes = _user_manual_routes(app)
+    assert len(routes) == 1
+    assert routes[0]["path"] == "/x"
+    assert routes[0]["methods"] == ["GET"]
 
 
 def test_route_decorator_with_methods(tmp_path, monkeypatch):
@@ -97,7 +116,7 @@ def test_route_decorator_with_methods(tmp_path, monkeypatch):
     async def handler():
         return "ok"
 
-    assert app.manual_routes[0]["methods"] == ["GET", "POST"]
+    assert _user_manual_routes(app)[0]["methods"] == ["GET", "POST"]
 
 
 def test_route_decorator_with_prefix(tmp_path, monkeypatch):
@@ -107,7 +126,7 @@ def test_route_decorator_with_prefix(tmp_path, monkeypatch):
     async def handler():
         return "ok"
 
-    assert app.manual_routes[0]["path"] == "/api/users"
+    assert _user_manual_routes(app)[0]["path"] == "/api/users"
 
 
 def test_route_decorator_sync_raises(tmp_path, monkeypatch, capsys):
@@ -133,6 +152,27 @@ def test_route_decorator_returns_function(tmp_path, monkeypatch):
     assert result is handler
 
 
+def test_multiple_apps_do_not_share_registry(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".nexelpy").touch()
+
+    def make_app():
+        with patch.object(MainAppBuilder, "_signal_ready"):
+            with patch(
+                "nexelpy.mediator.mainAppBuilder.setup_routes",
+                return_value={"routes": [], "middleware_modules": [], "run_modules": []},
+            ):
+                with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
+                    return MainAppBuilder(file=str(tmp_path / "main.py"))
+
+    first = make_app()
+    second = make_app()
+
+    assert first.manual_routes[0]["path"] == "/nexelpy/quickevent/debug-mode"
+    assert second.manual_routes[0]["path"] == "/nexelpy/quickevent/debug-mode"
+    assert RouteRegistry().count() == 1
+
+
 def test_add_manual_route_method(tmp_path, monkeypatch):
     app = _build(tmp_path, monkeypatch)
 
@@ -140,8 +180,9 @@ def test_add_manual_route_method(tmp_path, monkeypatch):
         return "ok"
 
     app.add_manual_route(route="/m", methods=["POST"], func=handler)
-    assert app.manual_routes[0]["path"] == "/m"
-    assert app.manual_routes[0]["methods"] == ["POST"]
+    route = _user_manual_routes(app)[0]
+    assert route["path"] == "/m"
+    assert route["methods"] == ["POST"]
 
 
 def test_run_sets_local_and_session_flags(tmp_path, monkeypatch):

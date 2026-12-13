@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لیست‌ها — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link is-active" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>لیست‌ها</h1><p class="lead">نوع، موقعیت و تصویر نشانگر لیست‌ها.</p>
+        
+<p>کلاس‌های لیست ظاهر <code>ul</code> و <code>ol</code> را کنترل می‌کنند:
+نوع نشانگر، موقعیت آن و حتی تصویر نشانگر.</p>
+
+<h2 id="list">شورتکات list<a class="doc-anchor" href="#list">¶</a></h2>
+<p><code>list</code> یک شورتکات است و ترتیب بخش‌ها مهم نیست. QuickDesign خودش
+تشخیص می‌دهد هر بخش چیست:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>بخش</th><th>چطور تشخیص داده می‌شود</th><th>مثال</th></tr></thead><tbody><tr><td>موقعیت</td><td>مقدار <code>inside</code> یا <code>outside</code></td><td><code>list=inside</code></td></tr><tr><td>تصویر</td><td>شروع با <code>url(</code> یا داشتن <code>/</code> یا <code>.</code></td><td><code>list=star.svg</code></td></tr><tr><td>نوع</td><td>هر مقدار دیگر</td><td><code>list=disc</code></td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list=disc|inside pl=20px m=0"><li>آیتم اول</li><li>آیتم دوم</li><li>آیتم سوم</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list=disc|inside pl=20px m=0&quot;&gt;
+  &lt;li&gt;آیتم اول&lt;/li&gt;
+  &lt;li&gt;آیتم دوم&lt;/li&gt;
+  &lt;li&gt;آیتم سوم&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list=square|inside pl=20px m=0"><li>مربع</li><li>مربع</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list=square|inside pl=20px m=0&quot;&gt;
+  &lt;li&gt;مربع&lt;/li&gt;
+  &lt;li&gt;مربع&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list=decimal|inside pl=20px m=0"><li>اول</li><li>دوم</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list=decimal|inside pl=20px m=0&quot;&gt;
+  &lt;li&gt;اول&lt;/li&gt;
+  &lt;li&gt;دوم&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list=star.svg|inside pl=20px m=0"><li>نشانگر تصویری</li><li>نشانگر تصویری</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list=star.svg|inside pl=20px m=0&quot;&gt;
+  &lt;li&gt;نشانگر تصویری&lt;/li&gt;
+  &lt;li&gt;نشانگر تصویری&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="type">نوع نشانگر (list-type)<a class="doc-anchor" href="#type">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>ویژگی CSS</th><th>مثال</th></tr></thead><tbody><tr><td><code>list-type</code></td><td>list-style-type</td><td><code>list-type=square</code></td></tr></tbody></table></div>
+<p>مقدارهای پرکاربرد: <code>disc</code>، <code>circle</code>، <code>square</code>،
+<code>decimal</code>، <code>lower-roman</code>، <code>upper-alpha</code> و <code>none</code>.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-type=circle pl=20px m=0"><li>دایره</li><li>دایره</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-type=circle pl=20px m=0&quot;&gt;
+  &lt;li&gt;دایره&lt;/li&gt;
+  &lt;li&gt;دایره&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-type=lower-roman pl=20px m=0"><li>رومی</li><li>رومی</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-type=lower-roman pl=20px m=0&quot;&gt;
+  &lt;li&gt;رومی&lt;/li&gt;
+  &lt;li&gt;رومی&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-type=none pl=20px m=0"><li>بدون نشانگر</li><li>بدون نشانگر</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-type=none pl=20px m=0&quot;&gt;
+  &lt;li&gt;بدون نشانگر&lt;/li&gt;
+  &lt;li&gt;بدون نشانگر&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="position">موقعیت نشانگر (list-position)<a class="doc-anchor" href="#position">¶</a></h2>
+<p><code>outside</code> (پیش‌فرض) نشانگر را بیرون از متن می‌گذارد و
+<code>inside</code> آن را داخل کادر متن می‌آورد. تفاوت در خطوط دوم به بعد دیده می‌شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list=disc|outside pl=20px m=0" style="max-width:280px"><li>این یک آیتم طولانی است که به خط دوم می‌رود تا تفاوت موقعیت نشانگر دیده شود.</li></ul><ul class="list=disc|inside pl=20px m=0 mt=10px" style="max-width:280px"><li>این یک آیتم طولانی است که به خط دوم می‌رود تا تفاوت موقعیت نشانگر دیده شود.</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list=disc|outside pl=20px m=0&quot; style=&quot;max-width:280px&quot;&gt;
+  &lt;li&gt;این یک آیتم طولانی است که به خط دوم می‌رود تا تفاوت موقعیت نشانگر دیده شود.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ul class=&quot;list=disc|inside pl=20px m=0 mt=10px&quot; style=&quot;max-width:280px&quot;&gt;
+  &lt;li&gt;این یک آیتم طولانی است که به خط دوم می‌رود تا تفاوت موقعیت نشانگر دیده شود.&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+<p>همین کار با کلاس مستقل <code>list-position</code> هم انجام می‌شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-type=square list-position=inside pl=20px m=0"><li>مربع داخل متن</li><li>مربع داخل متن</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-type=square list-position=inside pl=20px m=0&quot;&gt;
+  &lt;li&gt;مربع داخل متن&lt;/li&gt;
+  &lt;li&gt;مربع داخل متن&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="image">تصویر نشانگر (list-img)<a class="doc-anchor" href="#image">¶</a></h2>
+<p>اگر مسیر خالی بدهید، خودکار داخل <code>url(...)</code> قرار می‌گیرد.
+مسیر نسبت به فایل CSS تولیدشده (پوشه‌ی <code>assets</code>) حساب می‌شود.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-img=star.svg pl=20px m=0"><li>ستاره</li><li>ستاره</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-img=star.svg pl=20px m=0&quot;&gt;
+  &lt;li&gt;ستاره&lt;/li&gt;
+  &lt;li&gt;ستاره&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><ul class="list-img=none pl=20px m=0"><li>بدون تصویر</li></ul></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;ul class=&quot;list-img=none pl=20px m=0&quot;&gt;
+  &lt;li&gt;بدون تصویر&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--tip">برای حذف کامل نشانگر از <code>list-type=none</code> یا <code>list=none</code> استفاده کنید.</div>
+
+        <nav class="doc-pager"><a href="text.html"><span class="dir">قبلی</span><span class="title">← متن و تایپوگرافی</span></a><a class="next" href="inheritance.html"><span class="dir">بعدی</span><span class="title">ارث‌بری →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

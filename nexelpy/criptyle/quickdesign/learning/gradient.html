@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>گرادیانت — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link is-active" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>گرادیانت</h1><p class="lead">پس‌زمینه، متن و حاشیه‌ی گرادیانی؛ خطی، شعاعی، مخروطی و تکرارشونده.</p>
+        
+<p>گرادیانت یک گذار پیوسته بین چند رنگ است. QuickDesign سه کلاس برای آن دارد:
+پس‌زمینه، متن و حاشیه. هر سه یک ساختار مشترک دارند و با پالت رنگ کار می‌کنند.</p>
+<div class="doc-callout doc-callout--info"><strong>ساختار مشترک:</strong> ابتدا نوع گرادیانت، بعد جهت، بعد رنگ‌ها. بخش‌ها را با <code>|</code> جدا کنید. برای تعیین موقعیت یک رنگ از <code>موقعیت:رنگ</code> استفاده کنید.</div>
+
+<h2 id="classes">سه کلاس گرادیانت<a class="doc-anchor" href="#classes">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>چه چیزی را رنگ می‌کند</th><th>مثال</th></tr></thead><tbody><tr><td><code>bg-gradient</code></td><td>پس‌زمینه</td><td><code>bg-gradient=linear|to-right|teal-4|teal-12</code></td></tr><tr><td><code>text-gradient</code></td><td>متن</td><td><code>text-gradient=linear|to-right|teal-4|teal-12</code></td></tr><tr><td><code>border-gradient</code></td><td>حاشیه</td><td><code>border-gradient=3px|linear|to-right|teal-4|teal-12</code></td></tr></tbody></table></div>
+
+<h2 id="syntax">ساختار مقدار<a class="doc-anchor" href="#syntax">¶</a></h2>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>نوع، جهت، و دست‌کم دو رنگ.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">SYNTAX</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>type|direction|stop:color|color|...</code></pre>
+  </div>
+</div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>بخش</th><th>مثال</th><th>توضیح</th></tr></thead><tbody><tr><td>نوع</td><td><code>linear</code> / <code>radial</code> / <code>conic</code></td><td>نوع گرادیانت</td></tr><tr><td>جهت</td><td><code>to-right</code> / <code>45deg</code> / <code>circle</code> / <code>at-center</code></td><td>هر بخش غیررنگ و غیرموقعیت، جهت است</td></tr><tr><td>رنگ</td><td><code>teal-4</code> / <code>#0d6efd</code></td><td>نام پالت یا رنگ CSS</td></tr><tr><td>موقعیت رنگ</td><td><code>0%:teal-4</code> / <code>10px:red-5</code></td><td>موقعیت:رنگ</td></tr></tbody></table></div>
+<div class="doc-callout doc-callout--warn">برای رنگ خام همیشه <code>#</code> یا <code>rgb()</code> بنویسید. کلمه‌هایی مثل <code>white</code> در پالت نیستند و به‌عنوان جهت تفسیر می‌شوند؛ به‌جای آن از <code>#fff</code> یا <code>slate-1</code> استفاده کنید.</div>
+
+<h2 id="linear">گرادیانت خطی<a class="doc-anchor" href="#linear">¶</a></h2>
+<p>ساده‌ترین حالت: یک جهت و دو رنگ.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|to-right|teal-4|teal-12 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">to-right</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|to-right|teal-4|teal-12 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>جهت‌های مختلف:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|to-bottom|blue-3|blue-12 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">to-bottom</div><div class="bg-gradient=linear|to-bottom-right|pink-3|pink-12 mt=8px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">to-bottom-right</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|to-bottom|blue-3|blue-12 h=96px radius=10px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-gradient=linear|to-bottom-right|pink-3|pink-12 h=96px radius=10px mt=8px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>با زاویه:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|45deg|orange-3|red-10 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">45deg</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|45deg|orange-3|red-10 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>بیش از دو رنگ:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|to-right|red-5|yellow-5|green-5|blue-5 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">چهار رنگ</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|to-right|red-5|yellow-5|green-5|blue-5 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>موقعیت دقیق رنگ‌ها:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|45deg|0%:teal-4|100%:teal-12 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">0% → 100%</div><div class="bg-gradient=linear|to-right|0%:red-5|50%:yellow-5|100%:blue-5 mt=8px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">سه موقعیت</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|45deg|0%:teal-4|100%:teal-12 h=96px radius=10px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-gradient=linear|to-right|0%:red-5|50%:yellow-5|100%:blue-5 h=96px radius=10px mt=8px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<p>توقف سخت (دو نیمه‌ی کاملاً جدا):</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|to-right|0%:red-5|50%:red-5|50%:blue-5|100%:blue-5 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">توقف سخت</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|to-right|0%:red-5|50%:red-5|50%:blue-5|100%:blue-5 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="radial">گرادیانت شعاعی<a class="doc-anchor" href="#radial">¶</a></h2>
+<p>از یک نقطه به بیرون پخش می‌شود. شکل و موقعیت مرکز را می‌توانید تعیین کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=radial|circle|at-center|orange-3|orange-13 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">circle</div><div class="bg-gradient=radial|ellipse|at-top|purple-3|purple-13 mt=8px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">ellipse / at-top</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=radial|circle|at-center|orange-3|orange-13 h=96px radius=10px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-gradient=radial|ellipse|at-top|purple-3|purple-13 h=96px radius=10px mt=8px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=radial|circle|at-bottom-right|sky-2|navy-14 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">at-bottom-right</div><div class="bg-gradient=radial|circle|at-center|0%:slate-1|70%:blue-8|100%:navy-16 mt=8px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">موقعیت رنگ</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=radial|circle|at-bottom-right|sky-2|navy-14 h=96px radius=10px&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;bg-gradient=radial|circle|at-center|0%:slate-1|70%:blue-8|100%:navy-16 h=96px radius=10px mt=8px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="conic">گرادیانت مخروطی<a class="doc-anchor" href="#conic">¶</a></h2>
+<p>رنگ‌ها دور یک مرکز می‌چرخند؛ برای نمودار دایره‌ای و افکت‌های چرخشی عالی است:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">from-45deg</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px radius=999px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">نمودار دایره‌ای</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px radius=999px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px radius=999px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">from-90deg</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px radius=999px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="repeat">گرادیانت تکرارشونده<a class="doc-anchor" href="#repeat">¶</a></h2>
+<p>با <code>repeat-linear</code>، <code>repeat-radial</code> و <code>repeat-conic</code>
+الگو تکرار می‌شود. برای راه‌راه‌شدن، موقعیت‌ها را دقیق بدهید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=repeat-linear|to-right|0:teal-4|10px:teal-4|10px:teal-12|20px:teal-12 h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">راه‌راه</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=repeat-linear|to-right|0:teal-4|10px:teal-4|10px:teal-12|20px:teal-12 h=96px radius=10px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px radius=999px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">حلقه‌ها</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px radius=999px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px radius=999px h=96px radius=10px flex=row-center-center text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">فطیر مخروطی</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px radius=999px&quot;&gt;&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="text">متن گرادیانی<a class="doc-anchor" href="#text">¶</a></h2>
+<p><code>text-gradient</code> گرادیانت را روی خودِ حروف می‌اندازد. متن باید
+به‌اندازه‌ی کافی بزرگ و پررنگ باشد تا دیده شود:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-1 p=18px radius=10px text-align=center"><span class="text-gradient=linear|to-right|teal-4|teal-12 text-size=44px text-weight=800">QuickDesign</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;span class=&quot;text-gradient=linear|to-right|teal-4|teal-12 text-size=44px text-weight=800&quot;&gt;QuickDesign&lt;/span&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-1 p=18px radius=10px text-align=center"><span class="text-gradient=linear|45deg|red-5|yellow-5|blue-5 text-size=44px text-weight=800">Gradient</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;span class=&quot;text-gradient=linear|45deg|red-5|yellow-5|blue-5 text-size=44px text-weight=800&quot;&gt;Gradient&lt;/span&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-1 p=18px radius=10px text-align=center"><span class="text-gradient=radial|circle|at-center|orange-3|orange-13 text-size=44px text-weight=800">Radial Text</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;span class=&quot;text-gradient=radial|circle|at-center|orange-3|orange-13 text-size=44px text-weight=800&quot;&gt;Radial Text&lt;/span&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=slate-1 p=18px radius=10px text-align=center"><span class="text-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 text-size=44px text-weight=800">Conic Text</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;span class=&quot;text-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 text-size=44px text-weight=800&quot;&gt;Conic Text&lt;/span&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="border">حاشیه‌ی گرادیانی<a class="doc-anchor" href="#border">¶</a></h2>
+<p>اول ضخامت حاشیه (اختیاری، پیش‌فرض <code>2px</code>)، بعد نوع و رنگ‌ها.
+برای گوشه‌ی گرد، <code>radius</code> بدهید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=3px|linear|to-right|teal-4|teal-12 bg=#fff radius=14px p=18px text=slate-14">کارت با حاشیه‌ی گرادیانی</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=3px|linear|to-right|teal-4|teal-12 radius=14px p=18px bg=#fff&quot;&gt;کارت با حاشیه‌ی گرادیانی&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=4px|linear|45deg|red-5|yellow-5|blue-5 bg=#fff radius=14px p=18px text=slate-14">حاشیه‌ی سه‌رنگ</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=4px|linear|45deg|red-5|yellow-5|blue-5 radius=14px p=18px bg=#fff&quot;&gt;حاشیه‌ی سه‌رنگ&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=2px|radial|circle|at-center|purple-3|purple-13 bg=#fff radius=14px p=18px text=slate-14">حاشیه‌ی شعاعی</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=2px|radial|circle|at-center|purple-3|purple-13 radius=14px p=18px bg=#fff&quot;&gt;حاشیه‌ی شعاعی&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 radius=999px p=24px bg=#fff radius=14px p=18px text=slate-14">دایره</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 radius=999px p=24px bg=#fff&quot;&gt;دایره&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=linear|to-right|teal-4|teal-12 bg=#fff radius=14px p=18px text=slate-14">بدون ضخامت (پیش‌فرض 2px)</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=linear|to-right|teal-4|teal-12 radius=14px p=18px bg=#fff&quot;&gt;بدون ضخامت (پیش‌فرض 2px)&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--warn"><code>outline-gradient</code>، <code>shadow-gradient</code> و <code>text-shadow-gradient</code> وجود ندارند، چون CSS رنگ گرادیانی برای این ویژگی‌ها ندارد. اگر حاشیه‌ی گرادیانی می‌خواهید از <code>border-gradient</code> استفاده کنید.</div>
+
+<h2 id="combine">ترکیب با بقیه‌ی کلاس‌ها<a class="doc-anchor" href="#combine">¶</a></h2>
+<p>گرادیانت را با گوشه‌ی گرد، سایه، فاصله و بقیه‌ی کلاس‌ها ترکیب کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg-gradient=linear|135deg|navy-16|navy-20 radius=14px p=24px shadow=0|10px|30px|rgba(0,0,0,0.25)"><h3 class="text=#fff text-size=22px text-weight=700 m=0 mb=8px">کارت گرادیانی</h3><p class="text=slate-4 text-size=14px m=0">پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.</p></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|135deg|navy-16|navy-20 radius=14px p=24px shadow=0|10px|30px|rgba(0,0,0,0.25)&quot;&gt;
+  &lt;h3 class=&quot;text=#fff text-size=22px text-weight=700 m=0 mb=8px&quot;&gt;کارت گرادیانی&lt;/h3&gt;
+  &lt;p class=&quot;text=slate-4 text-size=14px m=0&quot;&gt;پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><button class="bg-gradient=linear|to-right|blue-6|violet-8 text=#fff border=none px=22px py=11px radius=8px hover:bg-gradient=linear|to-right|violet-8|blue-6">دکمه‌ی گرادیانی</button></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;button class=&quot;bg-gradient=linear|to-right|blue-6|violet-8 text=#fff border=none px=22px py=11px radius=8px hover:bg-gradient=linear|to-right|violet-8|blue-6&quot;&gt;دکمه‌ی گرادیانی&lt;/button&gt;</code></pre>
+  </div>
+</div>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="border-gradient=3px|linear|45deg|teal-4|violet-8 radius=16px p=24px bg=slate-1 text-align=center"><span class="text-gradient=linear|to-right|teal-8|violet-10 text-size=34px text-weight=800">QuickDesign</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;border-gradient=3px|linear|45deg|teal-4|violet-8 radius=16px p=24px bg=slate-1 text-align=center&quot;&gt;
+  &lt;span class=&quot;text-gradient=linear|to-right|teal-8|violet-10 text-size=34px text-weight=800&quot;&gt;QuickDesign&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="tips">نکات<a class="doc-anchor" href="#tips">¶</a></h2>
+<ul>
+  <li>گرادیانت به‌دست‌کم دو رنگ نیاز دارد.</li>
+  <li>جهت‌ها با خط تیره نوشته می‌شوند و QuickDesign آن‌ها را به فاصله تبدیل می‌کند: <code>to-right</code> → <code>to right</code>.</li>
+  <li>برای موقعیت رنگ از <code>0%:teal-4</code> یا <code>10px:red-5</code> استفاده کنید.</li>
+  <li><code>text-gradient</code> در مرورگرهای مدرن کار می‌کند و به متن بزرگ‌تر بهتر می‌آید.</li>
+  <li><code>border-gradient</code> با یک شبه‌عنصر ساخته می‌شود؛ برای گوشه‌ی گرد، <code>radius</code> بدهید.</li>
+</ul>
+
+        <nav class="doc-pager"><a href="tables.html"><span class="dir">قبلی</span><span class="title">← جدول‌ها</span></a><a class="next" href="bg-image.html"><span class="dir">بعدی</span><span class="title">تصویر پس‌زمینه →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

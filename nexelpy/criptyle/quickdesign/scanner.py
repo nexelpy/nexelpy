@@ -1,0 +1,197 @@
+"""Scan a NexelPy project's Python files via AST.
+
+Collects two things from every file:
+
+* class tokens inside ``Class="..."`` literals, and
+* module-level ``__QDmacro__`` / ``__QDvar__`` tables (dict or list of dicts).
+
+The tables are auto-discovered so users of the plugin only need to declare
+them; they never have to pass them to the constructor.
+"""
+
+import ast
+from pathlib import Path
+
+from .converter import split_classes
+from .inputs import merge_tables
+
+MARKER = ".nexelpy"
+
+QD_MACRO_NAME = "__QDmacro__"
+QD_VAR_NAME = "__QDvar__"
+QD_DARK_NAME = "__QEdark__"
+
+# Always skipped, on top of any user-provided ignore list.
+DEFAULT_IGNORE = {
+    ".git",
+    "__pycache__",
+    "node_modules",
+    ".venv",
+    "venv",
+    "env",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+}
+
+
+def find_root(start) -> Path | None:
+    """Walk up from ``start`` until a ``.nexelpy`` marker is found."""
+    current = Path(start).resolve()
+    if current.is_file():
+        current = current.parent
+    while True:
+        if (current / MARKER).exists():
+            return current
+        if current == current.parent:
+            return None
+        current = current.parent
+
+
+def iter_python_files(root: Path, ignore_dirs):
+    ignore = set(ignore_dirs or ()) | DEFAULT_IGNORE
+    root = Path(root)
+    for path in sorted(root.rglob("*.py")):
+        parts = path.relative_to(root).parts[:-1]
+        if any(part in ignore for part in parts):
+            continue
+        yield path
+
+
+def _parse(source: str, filename: str):
+    try:
+        return ast.parse(source, filename=filename)
+    except SyntaxError:
+        return None
+
+
+def _class_tokens(tree):
+    literals = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        for keyword in node.keywords:
+            if keyword.arg != "Class":
+                continue
+            value = keyword.value
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                literals.append((value.lineno, value.col_offset, value.value))
+
+    found = []
+    seen = set()
+    for _line, _col, raw in sorted(literals):
+        for token in split_classes(raw):
+            if token not in seen:
+                seen.add(token)
+                found.append(token)
+    return found
+
+
+def _table_assignments(tree):
+    nodes = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id in (
+                    QD_MACRO_NAME,
+                    QD_VAR_NAME,
+                    QD_DARK_NAME,
+                ):
+                    nodes.append((node.lineno, target.id, node.value))
+        elif isinstance(node, ast.AnnAssign):
+            target = node.target
+            if (
+                isinstance(target, ast.Name)
+                and target.id in (QD_MACRO_NAME, QD_VAR_NAME, QD_DARK_NAME)
+                and node.value is not None
+            ):
+                nodes.append((node.lineno, target.id, node.value))
+
+    nodes.sort(key=lambda item: item[0])
+    macros = {}
+    variables = {}
+    dark = {}
+    for _line, name, value_node in nodes:
+        try:
+            value = ast.literal_eval(value_node)
+        except (ValueError, SyntaxError):
+            continue
+        if name == QD_MACRO_NAME:
+            target = macros
+        elif name == QD_DARK_NAME:
+            target = dark
+        else:
+            target = variables
+        try:
+            target.update(merge_tables(value, name))
+        except TypeError:
+            continue
+    return macros, variables, dark
+
+
+def scan_source(source: str, filename: str = "<unknown>"):
+    """Return ``(class_tokens, macros, variables, dark)`` for one source."""
+    tree = _parse(source, filename)
+    if tree is None:
+        return [], {}, {}, {}
+    macros, variables, dark = _table_assignments(tree)
+    return _class_tokens(tree), macros, variables, dark
+
+
+def extract_classes_from_source(source: str, filename: str = "<unknown>"):
+    """Return class tokens in source order from ``Class="..."`` literals."""
+    return scan_source(source, filename)[0]
+
+
+def extract_tables_from_source(source: str, filename: str = "<unknown>"):
+    """Return ``(macros, variables)`` declared in one source string."""
+    _tokens, macros, variables, _dark = scan_source(source, filename)
+    return macros, variables
+
+
+def _read(path: Path):
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def extract_classes_from_file(path: Path):
+    source = _read(path)
+    return [] if source is None else extract_classes_from_source(source, str(path))
+
+
+def extract_tables_from_file(path: Path):
+    source = _read(path)
+    if source is None:
+        return {}, {}
+    return extract_tables_from_source(source, str(path))
+
+
+def scan_project_with_tables(root: Path, ignore_dirs=None):
+    """Return ``(class_tokens, macros, variables, dark)`` for the project."""
+    classes = []
+    seen = set()
+    macros = {}
+    variables = {}
+    dark = {}
+    for path in iter_python_files(root, ignore_dirs):
+        source = _read(path)
+        if source is None:
+            continue
+        tokens, file_macros, file_variables, file_dark = scan_source(
+            source, str(path)
+        )
+        for token in tokens:
+            if token not in seen:
+                seen.add(token)
+                classes.append(token)
+        macros.update(file_macros)
+        variables.update(file_variables)
+        dark.update(file_dark)
+    return classes, macros, variables, dark
+
+
+def scan_project(root: Path, ignore_dirs=None):
+    """Collect every class token used across the project, in source order."""
+    return scan_project_with_tables(root, ignore_dirs)[0]

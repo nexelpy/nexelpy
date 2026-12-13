@@ -1,11 +1,13 @@
 from starlette.applications import Starlette
 from .reDirect import redirect_exception_handler, RedirectException
 from .mainAppHelper.static_verifier import StaticProductionVerifier
+from .mainAppHelper.quickEvent_debug_route import quickEventDebugRoute
 import os
 import sys
 import inspect
 from pathlib import Path
 from .registerations.run_decorator import RunRegistry
+from .registerations.registry import RouteRegistry
 from ..criptyle.nexcript.runtime_info import RuntimeInfo
 from .reloader import Reloader
 from .registerations.moduleRunHasDecorator import ModuleRunHasDecorator
@@ -26,6 +28,8 @@ console = Console()
 class MainAppBuilder(Starlette):
     def __init__(self, file=__file__, mountStatics=True, secretKey=None, ignore_watch_dirs=None):
         super().__init__(exception_handlers={RedirectException: redirect_exception_handler})
+
+        RouteRegistry().clear()
 
         # ---------- 1. core state ----------
         self.is_local = False
@@ -49,31 +53,44 @@ class MainAppBuilder(Starlette):
         self.has_node = info.has_node
         self.node_version_ok = info.node_version_ok
         self.node_version = info.node_version
+        #QuickEvent
+        self.quickEvent_debug_flag=False
+        from ..view.restApi import RestApi
+        async def quickEventDebugRoute(log_level="debug"):
+            x= RestApi(self.file)
+            return x.RESPONSE_json(dev_mode=self.quickEvent_debug_flag,log_level=log_level,qe_debug=self.quickEvent_debug_flag)
+        self.add_manual_route(prefix="/nexelpy",route="/quickevent/debug-mode",methods=["GET"],func=quickEventDebugRoute)
 
         if self._is_parent:
             print_branding(self.root_Path, self.has_node, has_secret_key=has_env_key)
         else:
-            # ---------- 4. Scan Routes and Run Hooks ----------
+            # 1. Scan Routes 
             result = setup_routes(self, self.file)
-            self.AutoRegister_list = result["routes"]
             self.Middleware_modules = result["middleware_modules"]
             run_modules = result.get("run_modules", [])
 
-            # A. Import modules with @Run decorator
+            # 2. Import modules with @Run decorator to trigger registration
             ModuleRunHasDecorator(run_modules).run()
 
-            # B. Execute Before hooks
+            # 3. Execute Before hooks
             for func in RunRegistry().get_before():
                 func()
 
-            # C. Register routes
-            register_root_list(self, self.AutoRegister_list)
+            # 4.read the routes from the registry 
+            final_routes = [
+                item for item in RouteRegistry().get_all()
+                if not item.get("manual")
+            ]
+            self.AutoRegister_list = final_routes
 
-            # D. Execute After hooks
+            # 5. Register routes
+            register_root_list(self, final_routes)
+
+            # 6. Execute After hooks
             for func in RunRegistry().get_after():
                 func()
 
-            # E. Setup Middlewares
+            # 7. Setup Middlewares
             setup_middlewares(self)
 
         # ---------- 5. Production Static Files Warning & Setup ----------
@@ -97,6 +114,7 @@ class MainAppBuilder(Starlette):
     def run(self, host="127.0.0.1", port=8000):
         self.is_local = True
         self.session_secure = False
+        self.quickEvent_debug_flag=True
         run_app(self, host=host, port=port)
 
     def add_manual_route(self, route="", prefix="", methods=None, func=None):
