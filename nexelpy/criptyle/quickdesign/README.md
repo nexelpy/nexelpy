@@ -126,9 +126,10 @@ x.div(Class="bg=surface border=line radius=12px p=16px")
 ```
 
 Each token compiles to `var(--qd-<name>)`. The generated CSS defines the light
-values on `:root`, and the dark values on both
-`@media (prefers-color-scheme: dark)` and `:root[data-theme="dark"]`. The body
-gets a default `background-color:var(--qd-bg)` and `color:var(--qd-fg)`.
+values (the default) on `:root`, and the dark values on
+`:root[data-theme="dark"]`. The OS preference is intentionally ignored so the
+default stays light until the page opts into dark. The body gets a default
+`background-color:var(--qd-bg)` and `color:var(--qd-fg)`.
 
 Override the dark values from any project file with `__QEdark__`:
 
@@ -149,11 +150,11 @@ Switching is pure attribute state, so QuickEvent is enough — no custom JS:
 ```python
 x.button("Dark", click=["setAttr", "html", "data-theme", "dark"])
 x.button("Light", click=["setAttr", "html", "data-theme", "light"])
-x.button("System", click=["removeAttr", "html", "data-theme"])
+x.button("Reset", click=["removeAttr", "html", "data-theme"])
 ```
 
-`data-theme="light"` explicitly opts out of the OS dark preference;
-removing the attribute returns to `prefers-color-scheme`.
+`data-theme="dark"` turns dark mode on and `data-theme="light"` forces light;
+removing the attribute returns to the light default.
 
 ## Quick reference
 
@@ -301,8 +302,8 @@ are parsed only up to the `=`, so a `:` inside a value (like a gradient stop
 
 | Variant | Effect |
 | :--- | :--- |
-| `dark:` | OS dark preference **and** `[data-theme="dark"]` |
-| `light:` | OS light preference **and** `[data-theme="light"]` |
+| `dark:` | `[data-theme="dark"]` only |
+| `light:` | `[data-theme="light"]` only |
 | `print:` | `@media print` |
 | `motion-reduce:` | `@media (prefers-reduced-motion: reduce)` |
 | `group-hover:` | prefix `.group:hover ` (parent hover) |
@@ -319,7 +320,7 @@ hover:bg=red-5            # .hover\:bg\=red-5:hover { ... }
 sm:bg=blue-2              # @media (min-width:640px) { ... }
 sm:hover:bg=green-8       # media query plus :hover
 max-md:bg=red-5           # @media (max-width:768px) { ... }
-dark:bg=slate-18          # OS dark preference or [data-theme="dark"]
+dark:bg=slate-18          # only under [data-theme="dark"]
 group-hover:bg=red-5      # .group:hover .group-hover\:bg\=red-5 { ... }
 peer-checked:bg=green-5   # .peer:checked ~ .peer-checked\:bg\=green-5 { ... }
 before:bg=red-5           # .before\:bg\=red-5::before { content:""; ... }
@@ -329,16 +330,13 @@ aria-expanded:bg=red-5    # ...[aria-expanded="true"] { ... }
 data-active:bg=red-5      # ...[data-active] { ... }
 ```
 
-`dark:` and `light:` are each emitted twice: once under the matching
-`@media (prefers-color-scheme: ...)` (guarded by
-`:root:not([data-theme="..."])`) and once under `:root[data-theme="..."]`.
-That means the OS preference works out of the box, and a manual switch can
-force either mode:
+`dark:` and `light:` are emitted under `:root[data-theme="..."]`, so a manual
+switch on `<html>` controls them. The OS preference is not used automatically:
 
 ```python
 x.button("Dark", click=["setAttr", "html", "data-theme", "dark"])
 x.button("Light", click=["setAttr", "html", "data-theme", "light"])
-x.button("System", click=["removeAttr", "html", "data-theme"])
+x.button("Reset", click=["removeAttr", "html", "data-theme"])
 ```
 
 The breakpoint prefixes are `sm md lg xl ul uw 2k 4k`. They are not the same
@@ -1302,13 +1300,13 @@ Example output:
 
 The package is split into small modules:
 
-- `plugin.py` — the `Quickdesign` class (orchestrator).
+- `quickdesign.py` — the `Quickdesign` class (orchestrator).
 - `paths.py` — project-root and output-path resolution.
 - `inputs.py` — merge a dict or a list of dicts.
 - `tokens/variables.py` — `@name` substitution.
 - `tokens/macros.py` — `@@name` macro table.
-- `build/renderer.py` — tokens -> ordered CSS rules (layers, macros, dedupe).
-- `build/writer.py` — write the CSS file.
+- `pipeline/renderer.py` — tokens -> ordered CSS rules (layers, macros, dedupe).
+- `pipeline/writer.py` — write the CSS file.
 - `scanner.py` — AST scan of `Class="..."` literals.
 - `maps/utilities.py` — the utility registry (word before `=`).
 - `map.py` / `converter.py` — value builders and rule assembly.

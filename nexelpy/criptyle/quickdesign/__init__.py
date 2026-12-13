@@ -3,7 +3,7 @@
 The public entry point is the :class:`Quickdesign` class.
 """
 
-from .plugin import QuickDesign, Quickdesign
+from .quickdesign import QuickDesign, Quickdesign
 
 __all__ = ["QuickDesign", "Quickdesign"]
 

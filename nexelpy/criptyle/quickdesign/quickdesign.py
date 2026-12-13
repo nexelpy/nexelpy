@@ -23,8 +23,8 @@ dark=None, ignore_dirs=None, preflight=True)``.
 
 from pathlib import Path
 
-from .build.renderer import render_tokens
-from .build.writer import write_css
+from .pipeline.renderer import render_tokens
+from .pipeline.writer import write_css
 from .inputs import merge_tables
 from .paths import resolve_output, resolve_root
 from .preflight import preflight_rules

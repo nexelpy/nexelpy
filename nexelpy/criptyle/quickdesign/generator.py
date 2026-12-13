@@ -6,7 +6,7 @@ without needing a real ``__file__``.
 
 from pathlib import Path
 
-from .plugin import Quickdesign
+from .quickdesign import Quickdesign
 
 
 def build_css(output_path="static/css/quickdesign.css", root=None, ignore_dirs=None):
