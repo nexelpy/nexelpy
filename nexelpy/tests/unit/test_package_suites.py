@@ -11,9 +11,31 @@ does not import or modify any source module; it only re-exports tests.
 """
 
 import importlib.util
+import importlib
+import pkgutil
 import sys
 import unittest
 from pathlib import Path
+
+# The ``ntg`` suite imports the package as a top-level ``ntg`` module (it works
+# when the repo root is on ``sys.path``). In CI the package is only importable
+# as ``nexelpy.ntg``, so expose it (and every submodule) as ``ntg`` before
+# loading the suites. Aliasing each submodule keeps exception classes identical
+# between ``ntg.errors`` and ``nexelpy.ntg.errors``.
+try:
+    import nexelpy.ntg as _ntg_package
+
+    sys.modules.setdefault("ntg", _ntg_package)
+    for _info in pkgutil.walk_packages(
+        _ntg_package.__path__, _ntg_package.__name__ + "."
+    ):
+        if _info.name.endswith(".__main__"):
+            continue
+        _submodule = importlib.import_module(_info.name)
+        _alias = "ntg" + _info.name[len(_ntg_package.__name__):]
+        sys.modules.setdefault(_alias, _submodule)
+except Exception:  # pragma: no cover - best effort alias
+    pass
 
 _ROOT = Path(__file__).resolve().parents[2]
 _SUITE_DIRS = (
