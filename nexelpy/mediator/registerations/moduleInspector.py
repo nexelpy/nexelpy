@@ -15,6 +15,8 @@ class ModuleInspector:
         self._route_modules = []
         self._middleware_modules = []
         self._run_modules = []
+        self._before_modules = []
+        self._after_modules = []
         
     def run(self) -> dict:
         """
@@ -22,17 +24,24 @@ class ModuleInspector:
             {
                 "route_modules": [...],
                 "middleware_modules": [...],
+                "run_modules": [...],
+                "before_modules": [...],
+                "after_modules": [...],
             }
         """
         self._route_modules = []
         self._middleware_modules = []
-        self._run_modules = [] 
+        self._run_modules = []
+        self._before_modules = []
+        self._after_modules = []
         if not self._root:
             console.print("[red]Error: root project not set.[/red]")
             return {
                 "route_modules": [],
                 "middleware_modules": [],
-                 "run_modules": [],
+                "run_modules": [],
+                "before_modules": [],
+                "after_modules": [],
             }
 
         for module_name in self._scan_python_file:
@@ -64,6 +73,8 @@ class ModuleInspector:
             found_route = False
             found_middleware = False
             found_run = False
+            found_before = False
+            found_after = False
 
             for node in ast.walk(tree):
                 if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -80,18 +91,47 @@ class ModuleInspector:
                             self._middleware_modules.append(module_name)
                             found_middleware = True
                     elif decorator_name == 'Run':
+                        when = self._run_when(dec)
+                        if when == 'after':
+                            if not found_after:
+                                self._after_modules.append(module_name)
+                                found_after = True
+                        else:
+                            if not found_before:
+                                self._before_modules.append(module_name)
+                                found_before = True
                         if not found_run:
                             self._run_modules.append(module_name)
                             found_run = True
 
-                if found_route and found_middleware and found_run:
+                if (
+                    found_route
+                    and found_middleware
+                    and found_run
+                    and found_before
+                    and found_after
+                ):
                     break
 
         return {
             "route_modules": self._route_modules,
             "middleware_modules": self._middleware_modules,
-            "run_modules": self._run_modules
+            "run_modules": self._run_modules,
+            "before_modules": self._before_modules,
+            "after_modules": self._after_modules,
         }
+
+    @staticmethod
+    def _run_when(dec) -> str:
+        """Return 'before' or 'after' for a ``@Run(...)`` decorator.
+
+        Non-literal arguments default to 'before' (the safe default).
+        """
+        if isinstance(dec, ast.Call) and dec.args:
+            arg = dec.args[0]
+            if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
+                return arg.value
+        return "before"
 
     @staticmethod
     def _extract_decorator_name(dec) -> str:

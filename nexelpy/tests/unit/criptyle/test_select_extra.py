@@ -71,13 +71,17 @@ def test_scope_selector_with_ampersand(nextyle, tmp_path):
 
 def test_multiple_media_kwargs(nextyle, tmp_path):
     with Nextyle(nextyle) as y:
-        y.select(".x").color("red", sm="blue", md="green", lg="black", ul="white")
+        y.select(".x").color("red", sm="blue", md="green", lg="black", ws="gray", ul="white", uw="orange")
     css = (tmp_path / "style.css").read_text()
-    assert "@media (min-width: 576px)" in css
+    assert "@media (min-width: 640px)" in css
     assert "color: blue;" in css
     assert "@media (min-width: 768px)" in css
     assert "color: green;" in css
-    assert "@media (min-width: 992px)" in css
+    assert "@media (min-width: 1024px)" in css
     assert "color: black;" in css
-    assert "@media (min-width: 1400px)" in css
+    assert "@media (min-width: 1280px)" in css
+    assert "color: gray;" in css
+    assert "@media (min-width: 1536px)" in css
     assert "color: white;" in css
+    assert "@media (min-width: 1920px)" in css
+    assert "color: orange;" in css

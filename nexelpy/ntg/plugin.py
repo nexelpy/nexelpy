@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import ast
 import os
-import sys
 from pathlib import Path
 
 from .api import build_source
 from .css import build_css, css_path_for, parse_colors, relative_href, write_css
 from .errors import NtgError
+from .log import log_error, log_summary
 
 DEFAULT_IGNORE = {
     ".git",
@@ -146,19 +146,24 @@ class NTG:
             except NtgError as error:
                 self.errors.append((path, error))
                 if self.verbose:
-                    print(f"ntg: error: {error}", file=sys.stderr)
+                    log_error(path, error)
                 continue
             except OSError as error:
                 self.errors.append((path, error))
                 if self.verbose:
-                    print(f"ntg: error: {path}: {error}", file=sys.stderr)
+                    log_error(path, error)
                 continue
             if written is not None:
                 self.built.append(written)
-                if self.verbose:
-                    print(f"ntg: built {written}")
             else:
                 self.unchanged.append(path.with_suffix(".py"))
+        if self.verbose:
+            log_summary(
+                total=len(self.built) + len(self.unchanged) + len(self.errors),
+                built=len(self.built),
+                unchanged=len(self.unchanged),
+                errors=len(self.errors),
+            )
         if self.strict and self.errors:
             raise self.errors[0][1]
         return self

@@ -35,12 +35,8 @@ def _build(tmp_path, monkeypatch, **kwargs):
     RouteRegistry().clear()
     
     with patch.object(MainAppBuilder, "_signal_ready"):
-        with patch(
-            "nexelpy.mediator.mainAppBuilder.setup_routes",
-            return_value={"routes": [], "middleware_modules": [], "run_modules": []},
-        ):
-            with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
-                return MainAppBuilder(file=str(tmp_path / "main.py"), **kwargs)
+        with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
+            return MainAppBuilder(file=str(tmp_path / "main.py"), **kwargs)
 
 
 def test_basic_attributes(tmp_path, monkeypatch):
@@ -80,12 +76,8 @@ def test_signal_ready_creates_file(tmp_path, monkeypatch):
     ready_path = tmp_path / "ready.marker"
     monkeypatch.setenv("NEXELPY_READY_FILE", str(ready_path))
 
-    with patch(
-        "nexelpy.mediator.mainAppBuilder.setup_routes",
-        return_value={"routes": [], "middleware_modules": []},
-    ):
-        with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
-            MainAppBuilder(file=str(tmp_path / "main.py"))
+    with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
+        MainAppBuilder(file=str(tmp_path / "main.py"))
 
     assert ready_path.exists()
 
@@ -158,12 +150,8 @@ def test_multiple_apps_do_not_share_registry(tmp_path, monkeypatch):
 
     def make_app():
         with patch.object(MainAppBuilder, "_signal_ready"):
-            with patch(
-                "nexelpy.mediator.mainAppBuilder.setup_routes",
-                return_value={"routes": [], "middleware_modules": [], "run_modules": []},
-            ):
-                with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
-                    return MainAppBuilder(file=str(tmp_path / "main.py"))
+            with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
+                return MainAppBuilder(file=str(tmp_path / "main.py"))
 
     first = make_app()
     second = make_app()
@@ -199,18 +187,14 @@ def test_run_sets_local_and_session_flags(tmp_path, monkeypatch):
 
 def test_mount_statics_false(tmp_path, monkeypatch):
     with patch.object(MainAppBuilder, "_signal_ready"):
-        with patch(
-            "nexelpy.mediator.mainAppBuilder.setup_routes",
-            return_value={"routes": [], "middleware_modules": []},
-        ):
-            with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
-                with patch("nexelpy.mediator.mainAppBuilder.setup_statics") as mock_static:
-                    MainAppBuilder(
-                        file=str(tmp_path / "main.py"),
-                        mountStatics=False,
-                    )
-                    args, kwargs = mock_static.call_args
-                    assert kwargs.get("mount_statics", args[2] if len(args) > 2 else None) is False
+        with patch("nexelpy.mediator.mainAppBuilder.setup_middlewares"):
+            with patch("nexelpy.mediator.mainAppBuilder.setup_statics") as mock_static:
+                MainAppBuilder(
+                    file=str(tmp_path / "main.py"),
+                    mountStatics=False,
+                )
+                args, kwargs = mock_static.call_args
+                assert kwargs.get("mount_statics", args[2] if len(args) > 2 else None) is False
 
 
 def test_branding_printed_in_parent_mode(tmp_path, monkeypatch):
@@ -222,3 +206,31 @@ def test_branding_printed_in_parent_mode(tmp_path, monkeypatch):
             with patch.object(MainAppBuilder, "_signal_ready"):
                 MainAppBuilder(file=str(tmp_path / "main.py"))
                 mock_branding.assert_called_once()
+
+
+def test_before_hook_route_conflict_stops_project(tmp_path, monkeypatch):
+    monkeypatch.setattr("sys.argv", ["/tmp/main.py"])
+
+    class _ConflictBuilder:
+        def __init__(self, file):
+            self.file = file
+
+        def inspect(self):
+            return {
+                "route_modules": ["shared"],
+                "middleware_modules": [],
+                "run_modules": ["shared"],
+                "before_modules": ["shared"],
+                "after_modules": [],
+            }
+
+        def register(self, inspected=None):
+            raise AssertionError("register must not run after a hook conflict")
+
+    with patch("nexelpy.mediator.mainAppBuilder.RegistrationBuilder", _ConflictBuilder):
+        with patch("nexelpy.mediator.mainAppBuilder.Reloader") as mock_reloader_cls:
+            mock_reloader_cls.is_child.return_value = True
+            with patch.object(MainAppBuilder, "_signal_ready"):
+                with pytest.raises(SystemExit) as excinfo:
+                    MainAppBuilder(file=str(tmp_path / "main.py"))
+    assert excinfo.value.code == 1

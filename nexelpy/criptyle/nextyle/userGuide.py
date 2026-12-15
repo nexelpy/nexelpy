@@ -10,7 +10,7 @@ with Nextyle(__file__, layer_order=("reset", "base", "components", "utilities"))
         .hover().background_color("yellow").color("black").padding("25px")\
         .active().color("green").checked().color("pink")
 
-    y.select("div").color("black", sm="red", md="blue", lg="green", xl="pink", ul="gray")
+    y.select("div").color("black", sm="red", md="blue", lg="green", ws="pink", ul="gray", uw="orange")
 
     # --- layer ---
     with y.layer("base"):
@@ -18,7 +18,7 @@ with Nextyle(__file__, layer_order=("reset", "base", "components", "utilities"))
 
     # --- scoping with explicit selector ---
     with y.scoping("data-scope-myscop") as scop: 
-        scop.color("black", sm="red", md="blue", lg="green", xl="pink", ul="gray")
+        scop.color("black", sm="red", md="blue", lg="green", ws="pink", ul="gray", uw="orange")
         y.select(".btn").background_color("red").color("white").padding("20px")\
             .hover().background_color("yellow").color("black").padding("25px")
 

@@ -17,8 +17,23 @@ def test_verbose_prints_built_and_errors(tmp_path, capsys):
     NTG(tmp_path / "main.py")
 
     captured = capsys.readouterr()
-    assert "ntg: built" in captured.out
-    assert "ntg: error:" in captured.err
+    assert "NexelPy NTG" in captured.out
+    assert "files with ntg" in captured.out
+    assert "nexelpy NTG Error" in captured.err
+    assert "type:" in captured.err
+    assert "message:" in captured.err
+
+
+def test_syntax_error_reports_line_and_precise_message(tmp_path, capsys):
+    (tmp_path / "page.ntg").write_text(
+        'div:(Class="x)\n', encoding="utf-8"
+    )
+
+    NTG(tmp_path / "main.py")
+
+    err = capsys.readouterr().err
+    assert "linenumber:" in err
+    assert "unterminated string" in err
 
 
 def test_strict_raises_first_error(tmp_path):

@@ -40,7 +40,7 @@
 ### مزایا
 - **تایپ‌سیف**: با IDE خودکار تکمیل می‌شود (autocomplete).
 - **Scoping خودکار**: هر فایل استایل، scope مخصوص به خود را دارد تا با فایل‌های دیگر تداخل نکند.
-- **Media Queries ساده**: با پارامترهای `sm`, `md`, `lg`, `xl`, `ul` بدون نوشتن دستی `@media`.
+- **Media Queries ساده**: با پارامترهای `sm`, `md`, `lg`, `ws`, `ul`, `uw` بدون نوشتن دستی `@media`.
 - **پشتیبانی از تمام قابلیت‌های مدرن CSS**: `@layer`, `@scope`, `@container`, `@property`, `@font-face`, `@starting-style`, `@page`, `keyframes`.
 - **بدون نیاز به build step جداگانه**: با اجرای فایل پایتون، CSS تولید می‌شود.
 
@@ -229,8 +229,9 @@ y.select(".list").pseudo("nth-child(2n+1)").background_color("#f5f5f5")
 | `sm` | `@media (min-width: 640px)` |
 | `md` | `@media (min-width: 768px)` |
 | `lg` | `@media (min-width: 1024px)` |
-| `xl` | `@media (min-width: 1280px)` |
+| `ws` | `@media (min-width: 1280px)` |
 | `ul` | `@media (min-width: 1536px)` |
+| `uw` | `@media (min-width: 1920px)` |
 
 ### استفاده درون یک انتخابگر
 

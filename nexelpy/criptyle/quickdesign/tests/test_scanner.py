@@ -84,6 +84,32 @@ class ScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(scanner.find_root(Path(tmp)))
 
+    def test_nested_qd_directory_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "main.py").write_text(
+                'x.div(Class="p=2")\n', encoding="utf-8"
+            )
+            sub = root / "sub"
+            sub.mkdir()
+            (sub / "own.py").write_text(
+                "from nexelpy import QuickDesign\n"
+                "QuickDesign(__file__)\n"
+                'x.div(Class="bg=red")\n',
+                encoding="utf-8",
+            )
+            plain = root / "plain"
+            plain.mkdir()
+            (plain / "view.py").write_text(
+                'x.div(Class="m=1")\n', encoding="utf-8"
+            )
+
+            tokens = scanner.scan_project(root)
+
+            self.assertIn("p=2", tokens)
+            self.assertIn("m=1", tokens)
+            self.assertNotIn("bg=red", tokens)
+
     def test_scan_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

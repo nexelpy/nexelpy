@@ -10,6 +10,7 @@ them; they never have to pass them to the constructor.
 """
 
 import ast
+import os
 from pathlib import Path
 
 from .converter import split_classes
@@ -20,6 +21,9 @@ MARKER = ".nexelpy"
 QD_MACRO_NAME = "__QDmacro__"
 QD_VAR_NAME = "__QDvar__"
 QD_DARK_NAME = "__QEdark__"
+
+# Call names that mark a directory as owning its own QuickDesign run.
+QD_CALL_NAMES = {"QuickDesign", "Quickdesign"}
 
 # Always skipped, on top of any user-provided ignore list.
 DEFAULT_IGNORE = {
@@ -36,7 +40,11 @@ DEFAULT_IGNORE = {
 
 
 def find_root(start) -> Path | None:
-    """Walk up from ``start`` until a ``.nexelpy`` marker is found."""
+    """Walk up from ``start`` until a ``.nexelpy`` marker is found.
+
+    Kept for backward compatibility; :func:`paths.resolve_root` no longer
+    uses it because QuickDesign scans downward from the calling file.
+    """
     current = Path(start).resolve()
     if current.is_file():
         current = current.parent
@@ -48,12 +56,49 @@ def find_root(start) -> Path | None:
         current = current.parent
 
 
-def iter_python_files(root: Path, ignore_dirs):
+def _calls_quickdesign(py_file: Path) -> bool:
+    """True if ``py_file`` contains a ``QuickDesign(...)`` call (AST, not text)."""
+    try:
+        tree = ast.parse(py_file.read_text(encoding="utf-8-sig"))
+    except (OSError, SyntaxError, UnicodeDecodeError):
+        return False
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if isinstance(func, ast.Name) and func.id in QD_CALL_NAMES:
+            return True
+        if isinstance(func, ast.Attribute) and func.attr in QD_CALL_NAMES:
+            return True
+    return False
+
+
+def _nested_qd_dirs(root: Path, ignore_dirs) -> set[Path]:
+    """Subdirectories (below ``root``) that own their own QuickDesign run."""
+    ignore = set(ignore_dirs or ()) | DEFAULT_IGNORE
+    root = Path(root).resolve()
+    nested: set[Path] = set()
+    for dirpath, dirnames, filenames in os.walk(root):
+        current = Path(dirpath).resolve()
+        dirnames[:] = [d for d in dirnames if d not in ignore]
+        if current == root:
+            continue
+        for name in filenames:
+            if name.endswith(".py") and _calls_quickdesign(current / name):
+                nested.add(current)
+                break
+    return nested
+
+
+def iter_python_files(root: Path, ignore_dirs, skip_dirs=None):
     ignore = set(ignore_dirs or ()) | DEFAULT_IGNORE
     root = Path(root)
+    skip = {Path(p).resolve() for p in (skip_dirs or ())}
     for path in sorted(root.rglob("*.py")):
         parts = path.relative_to(root).parts[:-1]
         if any(part in ignore for part in parts):
+            continue
+        if skip and any(parent in skip for parent in path.parents):
             continue
         yield path
 
@@ -175,7 +220,8 @@ def scan_project_with_tables(root: Path, ignore_dirs=None):
     macros = {}
     variables = {}
     dark = {}
-    for path in iter_python_files(root, ignore_dirs):
+    skip_dirs = _nested_qd_dirs(root, ignore_dirs)
+    for path in iter_python_files(root, ignore_dirs, skip_dirs=skip_dirs):
         source = _read(path)
         if source is None:
             continue

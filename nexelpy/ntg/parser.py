@@ -102,6 +102,63 @@ def _scan_parens(source: str, start: int):
     return None, None
 
 
+def _paren_failure(source: str, start: int):
+    """Explain why the group starting at ``source[start] == '('`` is unbalanced.
+
+    Returns ``(reason, column)`` where ``column`` is 1-based. The reason is a
+    short human description such as an unterminated string or a missing ')'.
+    """
+    depth = 0
+    index = start
+    total = len(source)
+    while index < total:
+        char = source[index]
+        if char in ("'", '"'):
+            quote_at = index
+            if source[index:index + 3] == char * 3:
+                end = source.find(char * 3, index + 3)
+                if end == -1:
+                    return (
+                        f"unterminated triple-quoted string "
+                        f"(missing closing {char * 3})",
+                        quote_at + 1,
+                    )
+                index = end + 3
+                continue
+            index += 1
+            closed = False
+            while index < total:
+                if source[index] == "\\":
+                    index += 2
+                    continue
+                if source[index] == char:
+                    index += 1
+                    closed = True
+                    break
+                index += 1
+            if not closed:
+                return (
+                    f"unterminated string (missing closing {char})",
+                    quote_at + 1,
+                )
+            continue
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return ("malformed attribute group", start + 1)
+        index += 1
+    return ("unclosed '(' — missing ')'", start + 1)
+
+
+def _raise_paren_error(source, start, context, path, line):
+    reason, column = _paren_failure(source, start)
+    raise NtgSyntaxError(
+        f"{reason} in {context}", path=path, line=line, column=column
+    )
+
+
 def split_params(text: str) -> list[str]:
     """Split a parameter/argument list on top-level commas."""
     parts: list[str] = []
@@ -176,9 +233,7 @@ def parse_tag_line(source: str, path=None, line=None):
     if position < len(source) and source[position] == "(":
         inner, end = _scan_parens(source, position)
         if inner is None:
-            raise NtgSyntaxError(
-                "unclosed '(' in attribute list", path=path, line=line
-            )
+            _raise_paren_error(source, position, "attribute list", path, line)
         return _tail(source, name, lang, inner, end, forced_colon=False)
 
     # Shape 2: name:(...)
@@ -189,9 +244,7 @@ def parse_tag_line(source: str, path=None, line=None):
     if position < len(source) and source[position] == "(":
         inner, end = _scan_parens(source, position)
         if inner is None:
-            raise NtgSyntaxError(
-                "unclosed '(' in attribute list", path=path, line=line
-            )
+            _raise_paren_error(source, position, "attribute list", path, line)
         return _tail(source, name, lang, inner, end, forced_colon=True)
 
     # Shape 2 without attributes: the rest of the line is the text.
@@ -230,9 +283,7 @@ def parse_widget_line(source: str, path=None, line=None) -> WidgetCall | None:
     if position < len(source) and source[position] == "(":
         inner, end = _scan_parens(source, position)
         if inner is None:
-            raise NtgSyntaxError(
-                "unclosed '(' in widget call", path=path, line=line
-            )
+            _raise_paren_error(source, position, "widget call", path, line)
         attrs = inner
         position = end
 
@@ -440,10 +491,8 @@ class Parser:
             end += 1
 
         if inner is None:
-            raise NtgSyntaxError(
-                "unclosed '(' in plugin parameters",
-                path=self.path,
-                line=start + 1,
+            _raise_paren_error(
+                source, paren, "plugin parameters", self.path, start + 1
             )
 
         if source[offset:].strip():
@@ -477,10 +526,9 @@ class Parser:
             )
         inner, end = _scan_parens(stripped, match.end() - 1)
         if inner is None:
-            raise NtgSyntaxError(
-                "unclosed '(' in function definition",
-                path=self.path,
-                line=line_number,
+            _raise_paren_error(
+                stripped, match.end() - 1, "function definition",
+                self.path, line_number,
             )
         tail = stripped[end:].strip()
         if not tail.startswith(":"):

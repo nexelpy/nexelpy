@@ -1,9 +1,8 @@
-"""Resolve the project root and the CSS output path."""
+"""Resolve the scan root and the CSS output path."""
 
 import os
 from pathlib import Path
 
-from .scanner import find_root
 from .settings import DEFAULT_OUTPUT_NAME
 
 
@@ -18,9 +17,12 @@ def coerce_path(value) -> Path:
 
 
 def resolve_root(file) -> Path:
-    """Project root: nearest ``.nexelpy`` marker, else the file's directory."""
-    path = Path(file).resolve()
-    return find_root(path) or path.parent
+    """Scan root: the directory of ``file`` (no ``.nexelpy`` dependency).
+
+    QuickDesign only ever looks downward from the file that calls it, so a
+    nested QuickDesign run in a subdirectory can own its own subtree.
+    """
+    return Path(file).resolve().parent
 
 
 def resolve_output(file, export_path) -> Path:

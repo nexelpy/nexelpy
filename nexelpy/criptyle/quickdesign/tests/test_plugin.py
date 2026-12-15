@@ -87,6 +87,16 @@ class MacroTests(unittest.TestCase):
 
 
 class OutputTests(unittest.TestCase):
+    def test_root_is_file_directory_not_nexelpy(self):
+        root = Path(tempfile.mkdtemp())
+        (root / ".nexelpy").write_text("")
+        deep = root / "a" / "b"
+        deep.mkdir(parents=True)
+        view = deep / "view.py"
+        view.write_text('x.div(Class="p=2")\n', encoding="utf-8")
+        q = Quickdesign(view)
+        self.assertEqual(q.root, deep)
+
     def test_default_output_next_to_file(self):
         root, view = make_project('x.div(Class="p=2")\n')
         q = Quickdesign(view)

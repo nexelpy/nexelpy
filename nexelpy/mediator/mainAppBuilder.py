@@ -8,18 +8,19 @@ import inspect
 from pathlib import Path
 from .registerations.run_decorator import RunRegistry
 from .registerations.registry import RouteRegistry
+from .registerations.regestrationBuilder import RegistrationBuilder
 from ..criptyle.nexcript.runtime_info import RuntimeInfo
 from .reloader import Reloader
-from .registerations.moduleRunHasDecorator import ModuleRunHasDecorator
 from .mainAppHelper import (
     print_branding,
-    setup_routes,
     register_root_list,
     add_manual_route,
     setup_middlewares,
     setup_statics,
     run_app,
-    resolve_secret_key
+    resolve_secret_key,
+    HookRunner,
+    HookConflictError,
 )
 from rich.console import Console
 
@@ -64,33 +65,44 @@ class MainAppBuilder(Starlette):
         if self._is_parent:
             print_branding(self.root_Path, self.has_node, has_secret_key=has_env_key)
         else:
-            # 1. Scan Routes 
-            result = setup_routes(self, self.file)
-            self.Middleware_modules = result["middleware_modules"]
-            run_modules = result.get("run_modules", [])
+            # 1. Scan + inspect once, without importing any user module.
+            RunRegistry().clear()
+            builder = RegistrationBuilder(self.file)
+            inspected = builder.inspect()
+            self.Middleware_modules = inspected["middleware_modules"]
 
-            # 2. Import modules with @Run decorator to trigger registration
-            ModuleRunHasDecorator(run_modules).run()
+            # 2. Run @Run("before") hooks before routes are registered.
+            hooks = HookRunner(
+                before_modules=inspected.get("before_modules", []),
+                after_modules=inspected.get("after_modules", []),
+                route_modules=inspected.get("route_modules", []),
+                middleware_modules=inspected.get("middleware_modules", []),
+            )
+            try:
+                hooks.run_before()
+            except HookConflictError as error:
+                console.print("\n[bold red](NexelPy Hook Error)[/bold red]")
+                console.print(f"         [blue]error:[/blue] {error}")
+                console.print()
+                sys.exit(1)
 
-            # 3. Execute Before hooks
-            for func in RunRegistry().get_before():
-                func()
+            # 3. Import route/middleware modules → @Route registers itself.
+            registered = builder.register(inspected)
 
-            # 4.read the routes from the registry 
+            # 4. Read the routes from the registry.
             final_routes = [
-                item for item in RouteRegistry().get_all()
+                item for item in registered["routes"]
                 if not item.get("manual")
             ]
             self.AutoRegister_list = final_routes
 
-            # 5. Register routes
+            # 5. Register routes on the Starlette app.
             register_root_list(self, final_routes)
 
-            # 6. Execute After hooks
-            for func in RunRegistry().get_after():
-                func()
+            # 6. Execute @Run("after") hooks.
+            hooks.run_after()
 
-            # 7. Setup Middlewares
+            # 7. Setup Middlewares.
             setup_middlewares(self)
 
         # ---------- 5. Production Static Files Warning & Setup ----------

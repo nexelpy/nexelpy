@@ -157,7 +157,7 @@ def test_raw_css_media_kwargs(nextyle, tmp_path):
     with Nextyle(nextyle) as y:
         y.raw_css(sm=".x { color: blue; }")
     css = _css(tmp_path)
-    assert "@media (min-width: 576px)" in css
+    assert "@media (min-width: 640px)" in css
     assert ".x { color: blue; }" in css
 
 
@@ -194,6 +194,17 @@ def test_custom_media_query(nextyle, tmp_path):
     css = _css(tmp_path)
     assert "@media (min-width: 1920px)" in css
     assert "color: blue;" in css
+
+
+def test_default_media_queries_match_quick_design():
+    assert Nextyle.DEFAULT_MEDIA_QUERIES == {
+        "sm": "@media (min-width: 640px)",
+        "md": "@media (min-width: 768px)",
+        "lg": "@media (min-width: 1024px)",
+        "ws": "@media (min-width: 1280px)",
+        "ul": "@media (min-width: 1536px)",
+        "uw": "@media (min-width: 1920px)",
+    }
 
 
 def test_src_for_font_face(nextyle, tmp_path):
