@@ -19,8 +19,19 @@ def rule(token):
 class ContainerAndSpacingTests(unittest.TestCase):
     def test_container(self):
         out = rule("container=lg")
-        self.assertIn("max-width:960px", out)
+        self.assertIn("max-width:1024px", out)
         self.assertIn("margin-left:auto", out)
+
+    def test_container_scale_matches_breakpoints(self):
+        for token, width in (
+            ("sm", "640px"),
+            ("md", "768px"),
+            ("lg", "1024px"),
+            ("ws", "1280px"),
+            ("ul", "1536px"),
+            ("uw", "1920px"),
+        ):
+            self.assertIn(f"max-width:{width}", rule(f"container={token}"))
 
     def test_divide_and_space_between_children(self):
         self.assertIn("> * + *", rule("divide=slate-6"))

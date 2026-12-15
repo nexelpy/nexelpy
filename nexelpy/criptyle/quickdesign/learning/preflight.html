@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>پیش‌فرض‌ها و ریست — آموزش QuickDesign</title>
+  <meta name="description" content="آموزش فارسی و مبتدی QuickDesign، سیستم کلاس‌نویسی برای NexelPy.">
+  <link rel="stylesheet" href="assets/docs.css">
+  <link rel="stylesheet" href="assets/quickdesign.css">
+</head>
+<body>
+  <header class="doc-navbar">
+    <button class="doc-menu-btn" data-menu-toggle aria-label="منو" aria-expanded="false">☰</button>
+    <a class="doc-brand" href="index.html">
+      <span class="doc-logo">QD</span>
+      <span>QuickDesign</span>
+      <span class="doc-version">v1.0</span>
+    </a>
+    <nav class="doc-nav-links"><a href="getting-started.html">شروع</a><a href="syntax.html">مستندات</a><a href="examples.html">مثال‌ها</a></nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" data-sidebar>
+      <div class="doc-side-group"><div class="doc-side-title">شروع</div><a class="doc-side-link" href="index.html">خانه</a><a class="doc-side-link" href="getting-started.html">شروع سریع</a></div><div class="doc-side-group"><div class="doc-side-title">مبانی</div><a class="doc-side-link" href="syntax.html">ساختار کلاس</a><a class="doc-side-link" href="reference.html">مرجع سینتکس</a><a class="doc-side-link is-active" href="preflight.html">پیش‌فرض‌ها و ریست</a><a class="doc-side-link" href="macros.html">متغیرها و ماکروها</a><a class="doc-side-link" href="colors.html">رنگ‌ها</a><a class="doc-side-link" href="sizing.html">اندازه‌ها</a><a class="doc-side-link" href="spacing.html">فاصله‌ها</a><a class="doc-side-link" href="text.html">متن و تایپوگرافی</a><a class="doc-side-link" href="lists.html">لیست‌ها</a><a class="doc-side-link" href="inheritance.html">ارث‌بری</a></div><div class="doc-side-group"><div class="doc-side-title">ظاهر</div><a class="doc-side-link" href="borders.html">حاشیه و خط دور</a><a class="doc-side-link" href="shadows.html">سایه</a><a class="doc-side-link" href="dividers.html">جداکننده و رینگ</a><a class="doc-side-link" href="tables.html">جدول‌ها</a><a class="doc-side-link" href="gradient.html">گرادیانت</a><a class="doc-side-link" href="bg-image.html">تصویر پس‌زمینه</a><a class="doc-side-link" href="filters.html">فیلترها</a><a class="doc-side-link" href="transforms.html">تبدیل‌ها</a><a class="doc-side-link" href="interaction.html">تعامل و شفافیت</a><a class="doc-side-link" href="containers.html">کانتینر</a></div><div class="doc-side-group"><div class="doc-side-title">چیدمان</div><a class="doc-side-link" href="layout.html">جای‌گذاری و لایه‌ها</a><a class="doc-side-link" href="flex.html">فلکس</a><a class="doc-side-link" href="flex-properties.html">ویژگی‌های فلکس</a><a class="doc-side-link" href="grid.html">گرید</a><a class="doc-side-link" href="display.html">نمایش</a></div><div class="doc-side-group"><div class="doc-side-title">کامپوننت‌ها</div><a class="doc-side-link" href="buttons.html">دکمه‌ها</a><a class="doc-side-link" href="forms.html">فرم‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">پیشرفته</div><a class="doc-side-link" href="theme.html">تم روشن/تاریک</a><a class="doc-side-link" href="variants.html">واریانت‌ها</a></div><div class="doc-side-group"><div class="doc-side-title">بیشتر</div><a class="doc-side-link" href="examples.html">مثال‌های کامل</a></div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-content" data-content>
+        <h1>پیش‌فرض‌ها و ریست</h1><p class="lead">ریست پایه، مقیاس تایپوگرافی استاندارد و نحوه‌ی خاموش‌کردن آن.</p>
+        
+<p>QuickDesign پیش از هر کلاسی یک «ریست» کوچک می‌نویسد تا رفتار مرورگرها
+یکدست شود و کلاس‌های شما قابل پیش‌بینی بمانند. این ریست به‌طور پیش‌فرض روشن
+است و با <code>preflight=False</code> خاموش می‌شود.</p>
+
+<h2 id="what">ریست چه کار می‌کند؟<a class="doc-anchor" href="#what">¶</a></h2>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>قاعده</th><th>اثر</th></tr></thead><tbody><tr><td><code>box-sizing:border-box</code></td><td>عرض و ارتفاع شامل padding و border می‌شوند.</td></tr><tr><td><code>margin:0; padding:0</code></td><td>حاشیه و فاصله‌ی پیش‌فرض همه‌ی عناصر صفر می‌شود.</td></tr><tr><td><code>a { color:inherit; text-decoration:none }</code></td><td>لینک‌ها رنگ متن را می‌گیرند و زیرخط ندارند.</td></tr><tr><td><code>ul, ol { list-style:none }</code></td><td>نشانگر لیست حذف می‌شود.</td></tr><tr><td><code>img, svg, video, canvas</code></td><td>بلوکی و واکنش‌گرا می‌شوند.</td></tr><tr><td><code>button, input, select, textarea</code></td><td>فونت و رنگ را از والد می‌گیرند.</td></tr><tr><td><code>table</code></td><td>حاشیه‌ها جمع و فاصله‌ی سلول صفر می‌شود.</td></tr><tr><td><code>[hidden]</code></td><td>همیشه پنهان می‌شود.</td></tr></tbody></table></div>
+
+<h2 id="type">مقیاس تایپوگرافی پیش‌فرض<a class="doc-anchor" href="#type">¶</a></h2>
+<p>چون ریست حاشیه‌ها را صفر می‌کند، اندازه و وزن سرتیترها هم به‌صورت استاندارد
+تعریف شده‌اند تا از <code>h1</code> تا <code>p</code> هم‌اندازه نشوند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>عنصر</th><th>اندازه</th><th>وزن</th></tr></thead><tbody><tr><td><code>h1</code></td><td>2rem</td><td>700</td></tr><tr><td><code>h2</code></td><td>1.5rem</td><td>700</td></tr><tr><td><code>h3</code></td><td>1.25rem</td><td>700</td></tr><tr><td><code>h4</code></td><td>1.125rem</td><td>700</td></tr><tr><td><code>h5</code></td><td>1rem</td><td>700</td></tr><tr><td><code>h6</code></td><td>0.875rem</td><td>700</td></tr><tr><td><code>p</code></td><td>ارثی</td><td>خط با <code>line-height:1.6</code></td></tr><tr><td><code>small</code> / <code>strong</code></td><td>0.875em / ارثی</td><td>— / 700</td></tr></tbody></table></div>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><h1 style='margin:0'>عنوان اصلی</h1><h2 style='margin:0'>زیرعنوان</h2><p style='margin:0'>متن بدنه با ارتفاع خط خوانا.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.h1(&#x27;عنوان اصلی&#x27;)
+x.h2(&#x27;زیرعنوان&#x27;)
+x.p(&#x27;متن بدنه با ارتفاع خط خوانا.&#x27;)</code></pre>
+  </div>
+</div>
+
+<h2 id="disable">خاموش‌کردن ریست<a class="doc-anchor" href="#disable">¶</a></h2>
+<p>اگر خودتان یک ریست کامل دارید، آن را خاموش کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>دیگر هیچ قاعده‌ی ریستی نوشته نمی‌شود؛ فقط کلاس‌های استفاده‌شده.</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>Quickdesign(__file__, preflight=False)</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">تم پیش‌فرض همیشه روشن است. برای تاریک‌کردن، <code>data-theme="dark"</code> را روی <code>&lt;html&gt;</code> بگذارید؛ صفحه‌ی <a href='theme.html'>تم</a> را ببینید.</div>
+
+        <nav class="doc-pager"><a href="reference.html"><span class="dir">قبلی</span><span class="title">← مرجع سینتکس</span></a><a class="next" href="macros.html"><span class="dir">بعدی</span><span class="title">متغیرها و ماکروها →</span></a></nav>
+      </article>
+      <nav class="doc-toc" data-toc aria-label="در این صفحه"></nav>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    آموزش QuickDesign — ساخته‌شده برای NexelPy. این سایت استاتیک است و با
+    <code>python3 learning/build.py</code> بازسازی می‌شود.
+  </footer>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

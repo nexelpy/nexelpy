@@ -68,6 +68,16 @@ SHADOW_DEFAULT_OFFSETS = "0 4px"
 SHADOW_DEFAULT_BLUR = "8px"
 SHADOW_DEFAULT_COLOR = "rgba(0,0,0,0.15)"
 
+# Separator for comma-list properties (box-shadow, text-shadow, ...). ``|`` is
+# already the intra-shadow field separator and ``,`` collides with rgb()/rgba()
+# and url() values, so ``;`` joins several shadow layers into one declaration.
+MULTI_SEP = ";"
+
+
+def _split_multi(value: str):
+    """Split a value into comma-list layers (``a;b`` -> ``["a", "b"]``)."""
+    return [part.strip() for part in value.split(MULTI_SEP) if part.strip()]
+
 
 def is_length(value: str) -> bool:
     return bool(LENGTH_RE.match(value))
@@ -81,12 +91,13 @@ def _length_px(value: str) -> str:
 
 
 def shadow_body(value: str) -> str:
-    """Build a box-shadow from a color, a single length, or a compact list.
+    """Build a box-shadow from a color, a length, or a compact list.
 
     * A color -> colored default shadow.
     * A single length -> that value is the **Y offset** (``0 <value> 8px``).
     * A ``|``-separated list -> ``x|y|blur|spread|color``; the color may be a
       palette key such as ``orange-13``.
+    * Several ``;``-separated layers -> a comma-separated multi-shadow.
     """
     return _shadow_body(value, "box-shadow")
 
@@ -95,26 +106,47 @@ def text_shadow_body(value: str) -> str:
     return _shadow_body(value, "text-shadow")
 
 
-def _shadow_body(value: str, prop: str) -> str:
+def _shadow_value(value: str):
+    """Render one shadow layer (without the ``prop:`` prefix)."""
     value = value.strip()
     if value == "none":
-        return f"{prop}:none;"
+        return "none"
     if "|" in value:
-        return _shadow_compact(value, prop)
+        return _shadow_compact_value(value)
     if is_color(value):
         return (
-            f"{prop}:{SHADOW_DEFAULT_OFFSETS} {SHADOW_DEFAULT_BLUR} "
-            f"{resolve_color(value)};"
+            f"{SHADOW_DEFAULT_OFFSETS} {SHADOW_DEFAULT_BLUR} "
+            f"{resolve_color(value)}"
         )
     if is_length(value):
         return (
-            f"{prop}:0 {_length_px(value)} {SHADOW_DEFAULT_BLUR} "
-            f"{SHADOW_DEFAULT_COLOR};"
+            f"0 {_length_px(value)} {SHADOW_DEFAULT_BLUR} "
+            f"{SHADOW_DEFAULT_COLOR}"
         )
-    return f"{prop}:{value.replace('-', ' ')};"
+    return value.replace("-", " ")
 
 
-def _shadow_compact(value: str, prop: str = "box-shadow"):
+def _shadow_body(value: str, prop: str):
+    """Build a (possibly multi-layer) box-shadow/text-shadow declaration.
+
+    Layers are joined with ``;`` -> ``box-shadow: layer1, layer2`` so a
+    neomorphism-style double shadow fits in a single class::
+
+        shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
+    """
+    layers = _split_multi(value)
+    if not layers:
+        return None
+    values = []
+    for layer in layers:
+        rendered = _shadow_value(layer)
+        if rendered is None:
+            return None
+        values.append(rendered)
+    return f"{prop}:{', '.join(values)};"
+
+
+def _shadow_compact_value(value: str):
     """Parse ``x|y|blur|spread|color`` (any tail may be omitted)."""
     parts = [part.strip() for part in value.split("|") if part.strip()]
     if not parts:
@@ -129,7 +161,7 @@ def _shadow_compact(value: str, prop: str = "box-shadow"):
         body = f"{body} {color}".strip()
     if not body:
         return None
-    return f"{prop}:{body};"
+    return body
 
 
 BORDER_STYLES = {
@@ -486,8 +518,22 @@ def gradient_value(value: str):
     return f"{function}({', '.join(args)})"
 
 
+def gradient_list_value(value: str):
+    """One or more ``;``-separated gradients joined into a comma list."""
+    layers = _split_multi(value)
+    if not layers:
+        return None
+    rendered = []
+    for layer in layers:
+        gradient = gradient_value(layer)
+        if gradient is None:
+            return None
+        rendered.append(gradient)
+    return ", ".join(rendered)
+
+
 def text_gradient_body(value: str):
-    gradient = gradient_value(value)
+    gradient = gradient_list_value(value)
     if gradient is None:
         return None
     return (
@@ -631,6 +677,18 @@ BG_LAYER_DECLS = (
 
 
 def bg_img_url_body(value: str) -> str:
+    images = _split_multi(value)
+    if len(images) > 1:
+        urls = ", ".join(_url_value(image) for image in images)
+        clips = ", ".join(
+            ["border-area"] + ["border-box"] * (len(images) + 1)
+        )
+        return (
+            f"--qd-image:{urls};"
+            f"background-image:var(--qd-border, none), {urls}, "
+            "var(--qd-gradient, none);"
+            f"-webkit-background-clip:{clips};background-clip:{clips};"
+        )
     image = _url_value(value)
     return f"--qd-image:{image};" + BG_LAYER_DECLS
 

@@ -98,6 +98,51 @@ class BodyDispatchTests(unittest.TestCase):
         self.assertEqual(rule("bg-gradient=linear"), "")
 
 
+class MultiValueTests(unittest.TestCase):
+    def test_multi_box_shadow(self):
+        out = rule("shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff")
+        self.assertIn(
+            "box-shadow:7px 7px 14px 0 #c6cbd0, -7px -7px 14px 0 #ffffff",
+            out,
+        )
+
+    def test_multi_text_shadow(self):
+        out = rule("text-shadow=1px|1px|2px|0|red-5;2px|2px|3px|0|blue-5")
+        self.assertIn("text-shadow:", out)
+        self.assertIn(",", out.split("text-shadow:", 1)[1])
+
+    def test_multi_shadow_with_palette(self):
+        out = rule("shadow=2px|2px|4px|0|slate-20;-2px|-2px|4px|0|slate-1")
+        self.assertIn("box-shadow:", out)
+        self.assertIn("2px 2px 4px 0", out)
+        self.assertIn("-2px -2px 4px 0", out)
+
+    def test_multi_bg_gradient_layers(self):
+        out = rule("bg-gradient=linear|red-5|blue-5;radial|teal-4|teal-12")
+        self.assertIn("--qd-gradient:linear-gradient(", out)
+        self.assertIn("radial-gradient(", out)
+        # Two gradient layers -> border + image + 2 gradient clips.
+        self.assertIn(
+            "background-clip:border-area, border-box, border-box, border-box",
+            out,
+        )
+
+    def test_multi_font_family(self):
+        self.assertIn("font-family:Arial, serif", rule("text-font=Arial;serif"))
+
+    def test_multi_bg_image(self):
+        out = rule("bg-img=/a.png;/b.png")
+        self.assertIn("--qd-image:url(/a.png), url(/b.png)", out)
+        self.assertIn(
+            "background-clip:border-area, border-box, border-box, border-box",
+            out,
+        )
+
+    def test_single_shadow_still_works(self):
+        self.assertIn("box-shadow:0 4px 8px", rule("shadow=red-5"))
+        self.assertIn("box-shadow:none", rule("shadow=none"))
+
+
 class BuildRuleGuardTests(unittest.TestCase):
     def test_missing_equals(self):
         self.assertEqual(rule("noclass"), "")

@@ -43,7 +43,9 @@ By default a small reset is written before every other rule:
 - list markers removed (`ul, ol`)
 - images/media made block-level and responsive
 - form controls inherit font/color; buttons have no default chrome
-- tables collapse borders; headings inherit size/weight
+- tables collapse borders
+- a readable type scale: `h1` 2rem down to `h6` 0.875rem, headings bold,
+  paragraphs at `line-height:1.6`, `small`/`strong`/`b` normalized
 
 This fixes the classic `w=100%` overflow caused by default `ul` padding, and
 lets flex/grid containers shrink correctly. Disable it when you already ship
@@ -181,7 +183,7 @@ removing the attribute returns to the light default.
 | Layout & box | `pos` `z` `overflow` `overflow-x` `overflow-y` `inset` `inset-x` `inset-y` `visible` `aspect` `float` `clear` `clip` `blend` `isolate` `object` `object-pos` |
 | Dividers & rings | `divide` `divide-x` `divide-y` `ring` `ring-width` `ring-color` |
 | Tables | `table-layout` `border-collapse` `border-spacing` `caption-side` `empty-cells` |
-| Breakpoints | `sm:` `md:` `lg:` `xl:` `ul:` `uw:` `2k:` `4k:` and `max-*:` |
+| Breakpoints | `sm:` `md:` `lg:` `ws:` `ul:` `uw:` and `max-*:` (legacy `xl:` `2k:` `4k:`) |
 | States | `hover:` `focus:` `active:` `visited:` `disabled:` `checked:` `focus-visible:` `focus-within:` `first:` `last:` |
 | Variants | `dark:` `light:` `print:` `motion-reduce:` `group-hover:` `peer-checked:` `before:` `after:` `placeholder:` `rtl:` `ltr:` `aria-*:` `data-*:` |
 
@@ -290,13 +292,14 @@ are parsed only up to the `=`, so a `:` inside a value (like a gradient stop
 
 | Prefix | Min width | Prefix | Min width |
 | :--- | :--- | :--- | :--- |
-| `sm` | 640px | `ul` | 1140px |
-| `md` | 768px | `uw` | 1320px |
-| `lg` | 1024px | `2k` | 1920px |
-| `xl` | 1280px | `4k` | 2560px |
+| `sm` | 640px | `ws` | 1280px |
+| `md` | 768px | `ul` | 1536px |
+| `lg` | 1024px | `uw` | 1920px |
+
+Legacy aliases still work: `xl` (1280px), `2k` (1920px), `4k` (2560px).
 
 **Max-width:** any breakpoint as `max-<name>`, e.g. `max-sm:` `max-md:`
-`max-2k:` → `@media (max-width:...)`.
+`max-uw:` → `@media (max-width:...)`.
 
 **Media / state variants:**
 
@@ -339,10 +342,10 @@ x.button("Light", click=["setAttr", "html", "data-theme", "light"])
 x.button("Reset", click=["removeAttr", "html", "data-theme"])
 ```
 
-The breakpoint prefixes are `sm md lg xl ul uw 2k 4k`. They are not the same
-as the `sm md lg ul uw` size tokens used by `container=` (see Container below),
-even though the names overlap. A prefix wraps the rule in a media query; a
-`container=` token sets a width.
+The breakpoint prefixes are `sm md lg ws ul uw`. They use the same names and
+widths as the `container=` tokens (see Container below): a prefix wraps the rule
+in a media query, while a `container=` token sets a max-width. Legacy aliases
+`xl` (1280px), `2k` (1920px) and `4k` (2560px) are still accepted.
 
 ## Color utilities
 
@@ -535,6 +538,19 @@ accepted for backward compatibility, but it cannot hold palette names because a
 dash means space. Bare numbers in the compact list are given a `px` unit
 (`-4` -> `-4px`); `0` stays unitless.
 
+Several shadows on one element use `;` as the layer separator (a comma would
+clash with `rgb()`/`rgba()` and `|` is already the field separator). Each layer
+is parsed like a single shadow and the layers are joined with a comma in the
+output:
+
+```
+shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
+# box-shadow: 7px 7px 14px 0 #c6cbd0, -7px -7px 14px 0 #ffffff
+```
+
+The same `;` separator works for `text-shadow` and for `bg-gradient`
+(multiple gradients stack as background layers).
+
 CSS has no longhands for `box-shadow`, so QuickDesign exposes component
 utilities that set one custom property each and re-emit the same composed
 shadow. Because every rule writes the same `box-shadow` value, the class order
@@ -560,17 +576,18 @@ shorthand writes `box-shadow` directly and wins over the composed value.
 
 ## Container
 
-`container=value` builds a centered container. The named tokens `sm md lg ul uw`
-are max-width sizes, not breakpoints.
+`container=value` builds a centered container. The named tokens `sm md lg ws ul
+uw` are max-width sizes that match the breakpoint names and widths.
 
 | Value | Result |
 | :--- | :--- |
 | `container=100%` | `width:100%`, no cap, centered |
-| `container=sm` | `max-width:540px` |
-| `container=md` | `max-width:720px` |
-| `container=lg` | `max-width:960px` |
-| `container=ul` | `max-width:1140px` |
-| `container=uw` | `max-width:1320px` |
+| `container=sm` | `max-width:640px` |
+| `container=md` | `max-width:768px` |
+| `container=lg` | `max-width:1024px` |
+| `container=ws` | `max-width:1280px` |
+| `container=ul` | `max-width:1536px` |
+| `container=uw` | `max-width:1920px` |
 | `container=800px` | `max-width:800px` (raw value also works) |
 
 Every container is centered with `margin-left:auto; margin-right:auto`.
@@ -579,9 +596,9 @@ To get a mobile-sized container only at large screens, use a breakpoint prefix
 before the container token:
 
 ```
-lg:container=sm   # @media (min-width:1024px){ .lg\:container\=sm { max-width:540px ... } }
+lg:container=sm   # @media (min-width:1024px){ .lg\:container\=sm { max-width:640px ... } }
 md:container=uw   # a wide container on tablets and up
-container=100% md:container=lg   # full width, capped at 960px from md up
+container=100% md:container=lg   # full width, capped at 1024px from md up
 ```
 
 ## Columns
@@ -1292,7 +1309,7 @@ Example output:
 .flex\=col-start-start{display:flex;flex-direction:column;flex:0 0 auto;width:auto;max-width:none;min-width:0;box-sizing:border-box;justify-content:flex-start;align-items:flex-start;}
 .radius\=10px{border-radius:10px;}
 .shadow\=0-2px-8px-rgba(0,0,0,0.15){box-shadow:0 2px 8px rgba(0,0,0,0.15);}
-@media (min-width:768px){.md\:container\=lg{width:100%;max-width:960px;margin-left:auto;margin-right:auto;}}
+@media (min-width:768px){.md\:container\=lg{width:100%;max-width:1024px;margin-left:auto;margin-right:auto;}}
 @media (min-width:640px){.sm\:text-size\=40px{font-size:40px;}}
 ```
 

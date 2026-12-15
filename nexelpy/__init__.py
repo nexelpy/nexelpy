@@ -25,3 +25,6 @@ from .mediator.registerations.run_decorator import Run
 from .criptyle.nextyle.nextyleBuilder import Nextyle
 from .criptyle.nexcript.nexcriptBuilder import Nexcript
 from .criptyle.quickdesign import QuickDesign
+
+#nexel typography
+from .ntg import NTG

@@ -61,6 +61,22 @@ class VariantTests(unittest.TestCase):
         self.assertIn("@media (max-width:768px)", rule("max-md:bg=red-5"))
         self.assertIn("@media (min-width:1920px)", rule("2k:bg=red-5"))
 
+    def test_breakpoint_scale(self):
+        for token, width in (
+            ("sm", 640),
+            ("md", 768),
+            ("lg", 1024),
+            ("ws", 1280),
+            ("ul", 1536),
+            ("uw", 1920),
+        ):
+            self.assertIn(
+                f"@media (min-width:{width}px)", rule(f"{token}:bg=red-5")
+            )
+            self.assertIn(
+                f"@media (max-width:{width}px)", rule(f"max-{token}:bg=red-5")
+            )
+
     def test_media_states(self):
         self.assertIn(':root[data-theme="dark"]', rule("dark:bg=slate-18"))
         self.assertIn("@media print", rule("print:bg=red-5"))

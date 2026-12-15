@@ -29,7 +29,7 @@ from .map import (
     flex_short_body,
     flex_wrap_body,
     filter_body,
-    gradient_value,
+    gradient_list_value,
     inset_axis_body,
     inset_body,
     input_body,
@@ -95,8 +95,10 @@ MEDIA_MIN = {
     "sm": 640,
     "md": 768,
     "lg": 1024,
-    "ul": 1140,
-    "uw": 1320,
+    "ws": 1280,
+    "ul": 1536,
+    "uw": 1920,
+    # Legacy aliases kept so older classes keep working.
     "xl": 1280,
     "2k": 1920,
     "4k": 2560,
@@ -279,6 +281,9 @@ def resolve_body(utility: str, value: str):
             return "background-color:transparent;"
         return f"{spec[1]}:{resolve_color(value)};"
     if kind == "size":
+        if spec[1] == "font-family" and ";" in value:
+            families = [part.strip() for part in value.split(";") if part.strip()]
+            return f"font-family:{', '.join(families)};"
         if "|" in value:
             value = value.replace("|", " ")
         return f"{spec[1]}:{size_value(spec[1], value)};"
@@ -341,10 +346,24 @@ def resolve_body(utility: str, value: str):
     if kind == "placeholder":
         return placeholder_body(value)
     if kind == "gradient":
-        gradient = gradient_value(value)
+        gradient = gradient_list_value(value)
         if gradient is None:
             return None
         if utility == "bg-gradient":
+            if ";" in value:
+                count = len([p for p in value.split(";") if p.strip()])
+                clips = ", ".join(
+                    ["border-area", "border-box"] + ["border-box"] * count
+                )
+                images = (
+                    f"var(--qd-border, none), var(--qd-image, none), {gradient}"
+                )
+                return (
+                    f"--qd-gradient:{gradient};"
+                    f"background-image:{images};"
+                    f"-webkit-background-clip:{clips};"
+                    f"background-clip:{clips};"
+                )
             return f"--qd-gradient:{gradient};" + BG_LAYER_DECLS
         return f"{spec[1]}:{gradient};"
     if kind == "text-gradient":

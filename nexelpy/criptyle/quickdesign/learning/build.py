@@ -23,6 +23,11 @@ sys.path.insert(0, str(REPO))
 from quickdesign.converter import generate_css  # noqa: E402
 from quickdesign.maps.colors import COLORS, HUES  # noqa: E402
 from quickdesign.maps.utilities import UTILITIES  # noqa: E402
+from quickdesign.theme import (  # noqa: E402
+    DEFAULT_DARK,
+    DEFAULT_LIGHT,
+    resolve_color,
+)
 
 
 # --------------------------------------------------------------------------
@@ -120,6 +125,8 @@ NAV = [
     ("مبانی", [
         ("syntax", "ساختار کلاس"),
         ("reference", "مرجع سینتکس"),
+        ("preflight", "پیش‌فرض‌ها و ریست"),
+        ("macros", "متغیرها و ماکروها"),
         ("colors", "رنگ‌ها"),
         ("sizing", "اندازه‌ها"),
         ("spacing", "فاصله‌ها"),
@@ -313,6 +320,169 @@ def page_getting_started():
         "title": "شروع سریع",
         "heading": "شروع سریع",
         "lead": "در چند دقیقه QuickDesign را راه بیندازید و اولین صفحه‌تان را بسازید.",
+        "content": body,
+    }
+
+
+# --------------------------------------------------------------------------
+# Page: defaults / preflight
+# --------------------------------------------------------------------------
+def page_preflight():
+    body = f"""
+<p>QuickDesign پیش از هر کلاسی یک «ریست» کوچک می‌نویسد تا رفتار مرورگرها
+یکدست شود و کلاس‌های شما قابل پیش‌بینی بمانند. این ریست به‌طور پیش‌فرض روشن
+است و با <code>preflight=False</code> خاموش می‌شود.</p>
+
+{h2("what", "ریست چه کار می‌کند؟")}
+{table(
+    ["قاعده", "اثر"],
+    [
+        [c("box-sizing:border-box"), "عرض و ارتفاع شامل padding و border می‌شوند."],
+        [c("margin:0; padding:0"), "حاشیه و فاصله‌ی پیش‌فرض همه‌ی عناصر صفر می‌شود."],
+        [c("a { color:inherit; text-decoration:none }"), "لینک‌ها رنگ متن را می‌گیرند و زیرخط ندارند."],
+        [c("ul, ol { list-style:none }"), "نشانگر لیست حذف می‌شود."],
+        [c("img, svg, video, canvas"), "بلوکی و واکنش‌گرا می‌شوند."],
+        [c("button, input, select, textarea"), "فونت و رنگ را از والد می‌گیرند."],
+        [c("table"), "حاشیه‌ها جمع و فاصله‌ی سلول صفر می‌شود."],
+        [c("[hidden]"), "همیشه پنهان می‌شود."],
+    ],
+)}
+
+{h2("type", "مقیاس تایپوگرافی پیش‌فرض")}
+<p>چون ریست حاشیه‌ها را صفر می‌کند، اندازه و وزن سرتیترها هم به‌صورت استاندارد
+تعریف شده‌اند تا از <code>h1</code> تا <code>p</code> هم‌اندازه نشوند:</p>
+{table(
+    ["عنصر", "اندازه", "وزن"],
+    [
+        [c("h1"), "2rem", "700"],
+        [c("h2"), "1.5rem", "700"],
+        [c("h3"), "1.25rem", "700"],
+        [c("h4"), "1.125rem", "700"],
+        [c("h5"), "1rem", "700"],
+        [c("h6"), "0.875rem", "700"],
+        [c("p"), "ارثی", "خط با <code>line-height:1.6</code>"],
+        [c("small") + " / " + c("strong"), "0.875em / ارثی", "— / 700"],
+    ],
+)}
+{ex(
+    "x.h1('عنوان اصلی')\n"
+    "x.h2('زیرعنوان')\n"
+    "x.p('متن بدنه با ارتفاع خط خوانا.')",
+    "<h1 style='margin:0'>عنوان اصلی</h1>"
+    "<h2 style='margin:0'>زیرعنوان</h2>"
+    "<p style='margin:0'>متن بدنه با ارتفاع خط خوانا.</p>",
+    lang="PYTHON",
+    plain=True,
+)}
+
+{h2("disable", "خاموش‌کردن ریست")}
+<p>اگر خودتان یک ریست کامل دارید، آن را خاموش کنید:</p>
+{ex(
+    "Quickdesign(__file__, preflight=False)",
+    "<p style='margin:0;color:#495057'>دیگر هیچ قاعده‌ی ریستی نوشته نمی‌شود؛ فقط کلاس‌های استفاده‌شده.</p>",
+    lang="PYTHON",
+    plain=True,
+)}
+{callout("info", "تم پیش‌فرض همیشه روشن است. برای تاریک‌کردن، <code>data-theme=\"dark\"</code> را روی <code>&lt;html&gt;</code> بگذارید؛ صفحه‌ی <a href='theme.html'>تم</a> را ببینید.")}
+"""
+    return {
+        "slug": "preflight",
+        "title": "پیش‌فرض‌ها و ریست",
+        "heading": "پیش‌فرض‌ها و ریست",
+        "lead": "ریست پایه، مقیاس تایپوگرافی استاندارد و نحوه‌ی خاموش‌کردن آن.",
+        "content": body,
+    }
+
+
+# --------------------------------------------------------------------------
+# Page: variables & macros
+# --------------------------------------------------------------------------
+def page_macros():
+    body = f"""
+<p>متغیرها و ماکروها به شما اجازه می‌دهند مقادیر و بسته‌های کلاس را یک‌بار
+تعریف و همه‌جا استفاده کنید. هر دو در هر فایل پروژه با نام‌های ویژه
+<code>__QDvar__</code> و <code>__QDmacro__</code> تعریف می‌شوند و خودکار
+کشف می‌شوند.</p>
+
+{h2("vars", "متغیرها با @name")}
+<p>متغیر در زمان ساخت داخل <em>مقدار</em> کلاس جایگزین می‌شود (نه به‌صورت
+متغیر CSS). نام کلاس در HTML دست‌نخورده می‌ماند:</p>
+{ex(
+    "__QDvar__ = {'@color1': '#fff', '@size1': '27px'}\n\n"
+    "x.h1('سلام', Class='text=@color1')\n"
+    "x.div(Class='p=@size1')",
+    "<h1 style='margin:0;color:#fff;background:#263447;padding:8px;border-radius:8px'>سلام</h1>",
+    lang="PYTHON",
+    plain=True,
+)}
+<p>متغیرها می‌توانند به متغیر دیگر ارجاع دهند. متغیر تعریف‌نشده باعث می‌شود آن
+کلاس نادیده گرفته شود تا <code>@name</code> خام به CSS نشت نکند.</p>
+
+{h2("macros", "ماکروها با @@name")}
+<p>ماکرو یک بسته‌ی نام‌دار از چند کلاس است که به یک کلاس CSS تبدیل می‌شود.
+می‌تواند متغیر و حتی ماکروی دیگر را صدا بزند:</p>
+{ex(
+    "__QDmacro__ = {\n"
+    "    '@@btn': 'bg=red-4 text=red-20 hover:bg=red-6 p=12px radius=8px',\n"
+    "}\n\n"
+    "x.button('برو', Class='@@btn')\n"
+    "x.div(Class='p=2 @@btn m=1')   # کلاس‌های اضافه کنار ماکرو آزادند",
+    "<button style='background:#f79898;color:#7a1f1f;padding:12px;border-radius:8px;border:0'>برو</button>",
+    lang="PYTHON",
+    plain=True,
+)}
+<p>خروجی <code>@@btn</code> یک قاعده‌ی <code>.@@btn{{...}}</code> است (و برای
+واریانت‌ها مثل <code>.@@btn:hover{{...}}</code>). همه‌چیز داخل ماکرو در لایه‌ی
+پایه نوشته می‌شود، پس کلاس‌های عادی مثل <code>p=2</code> روی آن را بازنویسی
+می‌کنند.</p>
+
+{h2("dark", "تم تاریک با __QEdark__")}
+<p>مقادیر تم تاریک را می‌توانید در هر فایل بازنویسی کنید؛ کلیدها با یا بدون
+پیشوند <code>--qd-</code> پذیرفته می‌شوند:</p>
+{ex(
+    "__QEdark__ = {\n"
+    "    'surface': 'slate-18',\n"
+    "    'primary': 'violet-10',\n"
+    "}",
+    "<p style='margin:0;color:#495057'>فقط وقتی <code>data-theme=\"dark\"</code> فعال باشد اعمال می‌شود.</p>",
+    lang="PYTHON",
+    plain=True,
+)}
+
+{h2("ctor", "پارامترهای سازنده")}
+<p>همه‌چیز را می‌شود مستقیم به سازنده هم داد؛ آرگومان‌های صریح بر مقادیر
+کشف‌شده اولویت دارند:</p>
+{table(
+    ["پارامتر", "کار"],
+    [
+        [c("file"), "فایل ورودی؛ معمولاً <code>__file__</code>."],
+        [c("export_path"), "مسیر خروجی CSS (پیش‌فرض: کنار فایل)."],
+        [c("macros"), "دیکشنری یا لیست دیکشنری ماکروها."],
+        [c("variables"), "دیکشنری یا لیست دیکشنری متغیرها."],
+        [c("dark"), "بازنویسی مقادیر تم تاریک."],
+        [c("ignore_dirs"), "پوشه‌هایی که هنگام اسکن نادیده گرفته می‌شوند."],
+        [c("preflight"), "نوشتن ریست پایه (پیش‌فرض <code>True</code>)."],
+    ],
+)}
+{ex(
+    "Quickdesign(\n"
+    "    __file__,\n"
+    "    macros={'@@card': 'bg=surface border=line radius=12px p=16px'},\n"
+    "    variables={'@gap': '16px'},\n"
+    "    dark={'surface': 'slate-18'},\n"
+    "    preflight=True,\n"
+    ")",
+    "<p style='margin:0;color:#495057'>همین دیکشنری‌ها را می‌توان به‌جای سازنده در فایل پروژه هم گذاشت.</p>",
+    lang="PYTHON",
+    plain=True,
+)}
+{callout("tip", "برای مرور سریع همه‌ی شکل‌های نوشتن، صفحه‌ی <a href='reference.html'>مرجع سینتکس</a> را ببینید.")}
+"""
+    return {
+        "slug": "macros",
+        "title": "متغیرها و ماکروها",
+        "heading": "متغیرها و ماکروها",
+        "lead": "تعریف متغیر، ساخت ماکرو، بازنویسی تم تاریک و پارامترهای سازنده.",
         "content": body,
     }
 
@@ -1200,6 +1370,19 @@ def page_shadows():
     '<div class="bg=#fff shadow=2px|2px|6px|2px|rgb(0,0,0) p=16px radius=8px mt=16px">سایه‌ی پررنگ</div>'
     '<div class="bg=#fff shadow=5px|4px|16px|1px|orange-13 p=16px radius=8px mt=16px">سایه‌ی نارنجی</div>',
 )}
+{h2("multi", "چند سایه‌ی هم‌زمان")}
+<p>CSS اجازه می‌دهد چند سایه را با کاما روی یک عنصر بگذارید. چون <code>|</code>
+درون یک سایه فیلدها را جدا می‌کند و <code>,</code> با <code>rgb()</code> قاطی
+می‌شود، QuickDesign لایه‌ها را با <code>;</code> از هم جدا می‌کند و خودش آن‌ها
+را با کاما در خروجی می‌نویسد. این همان الگوی نئومورفیسم است: یک سایه‌ی تیره
+پایین‌راست و یک هایلایت روشن بالا‌چپ:</p>
+{ex(
+    '<div class="bg=#e0e5ec radius=16px p=24px text=#263447"\n'
+    '     shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
+    '<div class="bg=#e0e5ec radius=16px p=24px text=#263447 '
+    'shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
+)}
+{callout("tip", "همین شکل برای <code>text-shadow</code> هم کار می‌کند و برای <code>bg-gradient</code> چند لایه‌ی گرادیانت می‌سازد.")}
 {h2("parts", "اجزای سایه")}
 <p>CSS برای <code>box-shadow</code> و <code>text-shadow</code> longhand ندارد؛
 QuickDesign هر جزء را جدا می‌دهد و همان سایه‌ی ترکیبی را دوباره می‌نویسد.
@@ -2231,29 +2414,30 @@ def page_containers():
     ["مقدار", "عرض بیشینه"],
     [
         [c("container=100%"), "بدون محدودیت (تمام عرض)"],
-        [c("container=sm"), "540px"],
-        [c("container=md"), "720px"],
-        [c("container=lg"), "960px"],
-        [c("container=ul"), "1140px"],
-        [c("container=uw"), "1320px"],
+        [c("container=sm"), "640px"],
+        [c("container=md"), "768px"],
+        [c("container=lg"), "1024px"],
+        [c("container=ws"), "1280px"],
+        [c("container=ul"), "1536px"],
+        [c("container=uw"), "1920px"],
         [c("container=800px"), "هر مقدار خام دیگر"],
     ],
 )}
 {ex(
-    '<div class="container=sm bg=blue-2 p=10px mb=8px">container=sm (540px)</div>\n'
-    '<div class="container=md bg=blue-3 p=10px mb=8px">container=md (720px)</div>\n'
-    '<div class="container=lg bg=blue-4 p=10px">container=lg (960px)</div>',
-    '<div class="container=sm bg=blue-2 p=10px mb=8px">container=sm (540px)</div>'
-    '<div class="container=md bg=blue-3 p=10px mb=8px">container=md (720px)</div>'
-    '<div class="container=lg bg=blue-4 p=10px">container=lg (960px)</div>',
+    '<div class="container=sm bg=blue-2 p=10px mb=8px">container=sm (640px)</div>\n'
+    '<div class="container=md bg=blue-3 p=10px mb=8px">container=md (768px)</div>\n'
+    '<div class="container=lg bg=blue-4 p=10px">container=lg (1024px)</div>',
+    '<div class="container=sm bg=blue-2 p=10px mb=8px">container=sm (640px)</div>'
+    '<div class="container=md bg=blue-3 p=10px mb=8px">container=md (768px)</div>'
+    '<div class="container=lg bg=blue-4 p=10px">container=lg (1024px)</div>',
 )}
-{callout("info", "این نام‌ها اندازه‌ی عرض <code>container</code> هستند. بریک‌پوینت‌ها (که برخی از همین نام‌ها را هم دارند) در صفحه‌ی <a href='variants.html'>واریانت‌ها</a> آمده‌اند.")}
+{callout("info", "این نام‌ها همان نام و عرض بریک‌پوینت‌ها هستند؛ پس <code>container=lg</code> دقیقاً از عرض ۱۰۲۴px به بالا معنا پیدا می‌کند. جزئیات بریک‌پوینت‌ها در صفحه‌ی <a href='variants.html'>واریانت‌ها</a>.")}
 {h2("responsive", "کانتینر واکنش‌گرا")}
 <p>می‌توانید کانتینر را فقط از یک اندازه‌ی صفحه به بالا محدود کنید. مثلاً تمام‌عرض باشد
 و از <code>md</code> به بالا حداکثر ۹۶۰ پیکسل:</p>
 {ex(
-    '<div class="container=100% md:container=lg bg=teal-2 p=12px">تمام عرض، از md به بالا 960px</div>',
-    '<div class="container=100% md:container=lg bg=teal-2 p=12px">تمام عرض، از md به بالا 960px</div>',
+    '<div class="container=100% md:container=lg bg=teal-2 p=12px">تمام عرض، از md به بالا 1024px</div>',
+    '<div class="container=100% md:container=lg bg=teal-2 p=12px">تمام عرض، از md به بالا 1024px</div>',
 )}
 {h2("usage", "استفاده‌ی معمول")}
 <p>معمولاً یک کانتینر دور کل محتوای صفحه می‌گذارید و داخلش بخش‌ها را می‌چینید:</p>
@@ -3759,14 +3943,14 @@ def page_variants():
         [c("sm:"), "640px"],
         [c("md:"), "768px"],
         [c("lg:"), "1024px"],
-        [c("xl:"), "1280px"],
-        [c("ul:"), "1140px"],
-        [c("uw:"), "1320px"],
-        [c("2k:"), "1920px"],
-        [c("4k:"), "2560px"],
+        [c("ws:"), "1280px"],
+        [c("ul:"), "1536px"],
+        [c("uw:"), "1920px"],
     ],
 )}
-{callout("info", "این پیشوندها فقط برای واریانت‌ها هستند. توکن‌های <code>container=</code> نام‌های جدا دارند (<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ul</code>، <code>uw</code>) و عرض حداکثر تعیین می‌کنند، نه media query. جزئیات در <a href='containers.html'>کانتینر</a>.")}
+<p>نام‌های قدیمی <code>xl:</code> (1280px)، <code>2k:</code> (1920px) و
+<code>4k:</code> (2560px) هنوز به‌عنوان نام مستعار کار می‌کنند.</p>
+{callout("info", "این پیشوندها همان نام و عرض توکن‌های <code>container=</code> هستند (<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ws</code>، <code>ul</code>، <code>uw</code>). پیشوند، قاعده را در media query می‌گذارد؛ توکن container عرض حداکثر تعیین می‌کند. جزئیات در <a href='containers.html'>کانتینر</a>.")}
 <p>با <code>max-</code> می‌توانید برعکس عمل کنید؛ یعنی از آن عرض به <em>پایین</em> فعال شود:</p>
 {ex(
     '<div class="bg=blue-2 max-md:bg=red-3 p=12px radius=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div>',
@@ -3884,10 +4068,43 @@ def page_variants():
 # Page: theme
 # --------------------------------------------------------------------------
 def page_theme():
+    def card(theme_class, label):
+        return (
+            f'<div class="{theme_class} w=calc(50%_-_8px) bg=bg text-color=fg '
+            'border=1px|solid|line radius=12px p=16px">'
+            f'<p class="text-color=muted m=0 mb=10px text-size=13px text-weight=600">{label}</p>'
+            '<div class="bg=surface border=1px|solid|line radius=10px p=14px">'
+            '<p class="text-color=fg m=0 text-weight=700 text-size=15px">کارت نمونه</p>'
+            '<p class="text-color=muted m=0 mt=6px text-size=13px">متن کم‌رنگ روی سطح</p>'
+            "</div>"
+            '<button class="bg=primary text-color=primary-fg border=0 radius=8px '
+            'p=8px|14px mt=12px text-size=14px">دکمه</button>'
+            "</div>"
+        )
+
+    demo = (
+        '<div class="flex=row gap=16px w=100%">'
+        + card("qd-theme-light", "تم روشن")
+        + card("qd-theme-dark", "تم تاریک")
+        + "</div>"
+    )
+
     body = f"""
-{h2("tokens", "توکن‌های تم")}
-<p>QuickDesign یک پالت معنایی دارد که با تغییر یک ویژگی روی <code>&lt;html&gt;</code>
-کل صفحه را روشن یا تاریک می‌کند. این نام‌ها هرجا رنگ قبول می‌شود کار می‌کنند:</p>
+{h2("idea", "ایده‌ی اصلی در یک جمله")}
+<p>تم روشن/تاریک یعنی یک صفحه با دو ظاهر. نکته‌ی کلیدی این است که ما رنگ را
+<strong>مستقیم نمی‌نویسیم</strong>؛ به‌جایش <strong>نقش</strong> آن رنگ را
+می‌نویسیم. مثل این است که روی جعبه بنویسیم «رنگ پس‌زمینه‌ی کارت» و داخل جعبه
+دو رنگ بگذاریم: یکی برای روز، یکی برای شب.</p>
+
+{h2("problem", "چرا رنگ مستقیم مشکل است؟")}
+<p>اگر بنویسی <code>bg=#ffffff</code>، این سفید در تم تاریک هم سفید می‌ماند و
+چشم را اذیت می‌کند. برای اینکه درست شود باید برای هر رنگ دو نسخه داشته باشی و
+همه‌ی کلاس‌ها را دوباره بنویسی. این کار هم زیاد است هم خطاپذیر.</p>
+
+{h2("token", "راه‌حل: توکن (برچسب رنگ)")}
+<p>یک <strong>توکن</strong> فقط یک اسم است که دو مقدار دارد: یکی برای تم روشن،
+یکی برای تم تاریک. تو فقط اسم را می‌نویسی و QuickDesign خودش می‌داند الان کدام
+مقدار را بگذارد:</p>
 {table(
     ["توکن", "معنی", "روشن", "تاریک"],
     [
@@ -3901,25 +4118,66 @@ def page_theme():
         [c("primary-fg"), "متن روی تأکیدی", "slate-1", "slate-1"],
     ],
 )}
-<p>هر توکن به <code>var(--qd-NAME)</code> تبدیل می‌شود. مقادیر روشن (پیش‌فرض) روی
-<code>:root</code> تعریف می‌شوند و مقادیر تاریک فقط زیر
-<code>:root[data-theme="dark"]</code>. تنظیم تم سیستم به‌صورت خودکار اعمال
-نمی‌شود تا پیش‌فرض همیشه روشن بماند.</p>
 <p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. شکل
-<code>bg=@surface</code> هم برای سازگاری پذیرفته می‌شود.</p>
+<code>bg=@surface</code> هم برای سازگاری پذیرفته می‌شود. پشت صحنه هر توکن به
+یک متغیر CSS مثل <code>var(--qd-surface)</code> تبدیل می‌شود؛ لازم نیست خودت
+با آن متغیرها کار کنی.</p>
+
+{h2("example", "همان کلاس، دو نتیجه")}
+<p>دو کارت زیر <strong>کلاس کاملاً یکسان</strong> دارند. فقط ظرفی که داخلش
+هستند تم متفاوتی دارد. ببین چطور رنگ‌ها خودشان عوض می‌شوند:</p>
 {ex(
-    "x.div(Class='bg=bg text-color=fg')\n"
-    "x.div(Class='bg=surface border=line radius=12px p=16px')",
-    "<p style='margin:0;color:#495057'>بدنه‌ی صفحه با <code>bg</code> و <code>fg</code> رنگ می‌گیرد و کارت‌ها با <code>surface</code> و <code>line</code>.</p>",
+    "x.div(Class='bg=surface text-color=fg border=1px|solid|line radius=10px p=14px')\n"
+    "x.button(Class='bg=primary text-color=primary-fg')",
+    demo,
     lang="PYTHON",
     plain=True,
 )}
+{callout("info", "در پروژه‌ی واقعی این دو کارت هم‌زمان نیستند؛ کل صفحه یک‌بار روشن و یک‌بار تاریک می‌شود. اینجا کنار هم گذاشتیم تا تفاوت را راحت ببینی.")}
+
+{h2("elements", "کدام المنت‌ها مقدار متفاوت می‌گیرند؟")}
+<p>هر المنت با نقش خودش رنگ می‌گیرد؛ همان کلاس، دو مقدار:</p>
+{table(
+    ["المنت", "کلاس", "در تم روشن", "در تم تاریک"],
+    [
+        ["بدنه‌ی صفحه", c("bg=bg"), "slate-1 (روشن)", "slate-20 (تیره)"],
+        ["متن اصلی", c("text-color=fg"), "slate-20 (تیره)", "slate-1 (روشن)"],
+        ["کارت / پنل", c("bg=surface"), "slate-2", "slate-18"],
+        ["لایه‌ی دوم کارت", c("bg=surface-2"), "slate-3", "slate-16"],
+        ["متن کم‌رنگ", c("text-color=muted"), "slate-10", "slate-11"],
+        ["حاشیه", c("border=1px|solid|line"), "slate-6", "slate-14"],
+        ["دکمه‌ی تأکیدی", c("bg=primary text-color=primary-fg"), "blue-8 / slate-1", "blue-10 / slate-1"],
+    ],
+)}
+
+{h2("switch", "چطور تم را عوض کنیم؟")}
+<p>تم فقط به یک ویژگی روی تگ <code>&lt;html&gt;</code> نگاه می‌کند:
+<code>data-theme</code>. اگر این ویژگی نباشد، تم <strong>روشن</strong> است.
+اگر <code>data-theme="dark"</code> باشد، تم <strong>تاریک</strong> می‌شود.
+برای دکمه‌ی سوییچ لازم نیست جاوااسکریپت بنویسی؛ با QuickEvent فقط همین ویژگی
+را عوض می‌کنی:</p>
+{ex(
+    "x.button('تاریک', click=['setAttr', 'html', 'data-theme', 'dark'])\n"
+    "x.button('روشن', click=['setAttr', 'html', 'data-theme', 'light'])\n"
+    "x.button('حذف تم', click=['removeAttr', 'html', 'data-theme'])",
+    "<p style='margin:0;color:#495057'><code>setAttr</code> ویژگی را می‌گذارد و <code>removeAttr</code> آن را برمی‌دارد؛ بعد از حذف، دوباره روشن می‌شود.</p>",
+    lang="PYTHON",
+    plain=True,
+)}
+<p>یعنی دکمه فقط می‌گوید «روی <code>html</code> بنویس <code>data-theme=dark</code>».
+تمام توکن‌ها خودشان به مقدار تاریک سوییچ می‌کنند.</p>
+
+{h2("default", "پیش‌فرض روشن است، نه تم سیستم")}
+<p>QuickDesign عمداً تنظیم تم سیستم‌عامل را نادیده می‌گیرد. یعنی حتی اگر گوشی
+کاربر در حالت تاریک باشد، صفحه روشن شروع می‌شود تا خودت کنترل کامل داشته باشی
+و ظاهر پیش‌فرض همه‌جا یکسان باشد.</p>
+
 {h2("override", "تغییر تم تاریک با __QEdark__")}
-<p>مقادیر تاریک را در هر فایل پروژه بازنویسی کنید؛ کلیدها با یا بدون پیشوند
-<code>--qd-</code> پذیرفته می‌شوند و مقدار می‌تواند کلید پالت یا رنگ خام باشد:</p>
+<p>اگر رنگ پیش‌فرض تاریک را دوست نداشتی، در هر فایل پروژه بازنویسی کن؛ کلیدها
+با یا بدون پیشوند <code>--qd-</code> پذیرفته می‌شوند و مقدار می‌تواند کلید پالت
+یا رنگ خام باشد:</p>
 {ex(
     "__QEdark__ = {\n"
-    "    'bg': 'slate-20',\n"
     "    'surface': 'slate-18',\n"
     "    'primary': 'violet-10',\n"
     "}",
@@ -3927,24 +4185,23 @@ def page_theme():
     lang="PYTHON",
     plain=True,
 )}
-{h2("switch", "سوییچ دستی با QuickEvent")}
-<p>هیچ لایه‌ی جاوااسکریپت اضافه‌ای لازم نیست؛ فقط ویژگی <code>data-theme</code>
-را روی <code>&lt;html&gt;</code> عوض کنید:</p>
+
+{h2("variant", "استثنا برای یک المنت با dark: و light:")}
+<p>گاهی فقط یک المنت باید در تم تاریک فرق کند. با پیشوند <code>dark:</code> یا
+<code>light:</code> همان کلاس را فقط در آن تم اعمال کن:</p>
 {ex(
-    "x.button('Dark', click=['setAttr', 'html', 'data-theme', 'dark'])\n"
-    "x.button('Light', click=['setAttr', 'html', 'data-theme', 'light'])\n"
-    "x.button('Reset', click=['removeAttr', 'html', 'data-theme'])",
-    "<p style='margin:0;color:#495057'>پیش‌فرض روشن است؛ <code>data-theme=\"dark\"</code> آن را تاریک می‌کند و حذف ویژگی دوباره روشن می‌کند.</p>",
+    "x.div(Class='bg=blue-3 dark:bg=teal-16 text-color=fg p=16px radius=8px')",
+    "<p style='margin:0;color:#495057'>در تم روشن آبی است؛ در تم تاریک سبزآبی می‌شود. <code>light:</code> هم برعکسش کار می‌کند.</p>",
     lang="PYTHON",
     plain=True,
 )}
-{callout("info", "واریانت‌های <code>dark:</code> و <code>light:</code> بر اساس <code>data-theme</code> فعال می‌شوند. برای جزئیات صفحه‌ی <a href='variants.html'>واریانت‌ها</a> را ببینید.")}
+{callout("tip", "خلاصه: به‌جای رنگ ثابت، نقش بنویس (<code>surface</code>، <code>fg</code>، <code>line</code>، ...)، تم را با <code>data-theme</code> عوض کن، و برای استثناها از <code>dark:</code> و <code>light:</code> استفاده کن. جزئیات واریانت‌ها در صفحه‌ی <a href='variants.html'>واریانت‌ها</a>.")}
 """
     return {
         "slug": "theme",
         "title": "تم روشن/تاریک",
         "heading": "تم روشن/تاریک",
-        "lead": "توکن‌های معنایی، تم روشن پیش‌فرض و تم تاریک اختیاری، با سوییچ دستی بدون جاوااسکریپت.",
+        "lead": "به زبان ساده: چطور با نوشتن نقش رنگ به‌جای رنگ، یک صفحه را روشن و تاریک می‌کنیم.",
         "content": body,
     }
 
@@ -4019,6 +4276,7 @@ def page_reference():
         [c("outline-width= / outline-style= / outline-color="), "اجزای مستقل خط دور."],
         [c("outline-offset=4px"), "فاصله‌ی خط دور از کادر."],
         [c("shadow=0|2px|8px|rgba(0,0,0,.15)"), "سایه‌ی کامل با ترتیب CSS."],
+        [c("shadow=a;b"), "چند سایه با <code>;</code>؛ هر بخش یک لایه‌ی مستقل (کاما در خروجی)."],
         [c("shadow-x= / shadow-y= / shadow-blur= / shadow-spread= / shadow-color="), "اجزای مستقل سایه."],
         [c("text-shadow= / text-shadow-x/y/blur/color="), "سایه‌ی متن و همه‌ی اجزای آن."],
         [c("ring=2px|blue-5"), "حلقه‌ی رنگی با box-shadow."],
@@ -4088,9 +4346,11 @@ def page_reference():
     ["سینتکس", "توضیح"],
     [
         [c("bg-gradient=linear|135deg|teal-4|blue-8"), "گرادیانت پس‌زمینه."],
+        [c("bg-gradient=a;b"), "چند گرادیانت با <code>;</code>؛ لایه‌ها روی هم می‌نشینند."],
         [c("text-gradient=linear|teal-4|blue-8"), "گرادیانت روی متن."],
         [c("border-gradient=2px|linear|teal-4|blue-8"), "گرادیانت روی حاشیه."],
         [c("bg-img= / bg-img-url= / bg-img-size= / bg-img-pos="), "شورت‌هند تصویر پس‌زمینه و اجزای آدرس/اندازه/موقعیت."],
+        [c("bg-img=a;b"), "چند تصویر پس‌زمینه با <code>;</code>؛ لایه‌ها روی هم می‌نشینند."],
         [c("bg-img-repeat= / bg-img-attach= / bg-img-clip= / bg-origin="), "تکرار، اتصال، برش و مبدأ تصویر."],
         [c("filter=blur-4px") + " / " + c("backdrop-filter="), "فیلتر عنصر یا پس‌زمینه‌ی آن."],
         [c("rotate= / scale= / translate= / skew="), "تبدیل‌های دو‌بعدی."],
@@ -4119,9 +4379,9 @@ def page_reference():
         [c("hover: / focus: / active: / visited:"), "حالت‌های تعامل."],
         [c("disabled: / checked: / focus-visible: / focus-within:"), "حالت‌های فرم و فوکوس."],
         [c("first: / last:"), "اولین یا آخرین فرزند."],
-        [c("sm: md: lg: xl: ul: uw: 2k: 4k:"), "بریک‌پوینت از آن عرض به بالا."],
-        [c("max-sm: … max-4k:"), "بریک‌پوینت از آن عرض به پایین."],
-        [c("dark: / light:"), "حالت تاریک/روشن سیستم یا data-theme متناظر."],
+        [c("sm: md: lg: ws: ul: uw:"), "بریک‌پوینت از آن عرض به بالا (xl/2k/4k نام مستعار قدیمی)."],
+        [c("max-sm: … max-uw:"), "بریک‌پوینت از آن عرض به پایین."],
+        [c("dark: / light:"), "فقط زیر <code>data-theme=\"dark\"</code> یا <code>\"light\"</code> روی <code>&lt;html&gt;</code>."],
         [c("print: / motion-reduce:"), "چاپ یا کاهش انیمیشن."],
         [c("group-hover: / peer-checked:"), "حالت والد یا همسایه."],
         [c("rtl: / ltr:"), "جهت راست‌به‌چپ یا چپ‌به‌راست."],
@@ -4277,6 +4537,8 @@ PAGES = {
         page_getting_started(),
         page_syntax(),
         page_reference(),
+        page_preflight(),
+        page_macros(),
         page_colors(),
         page_sizing(),
         page_spacing(),
@@ -4427,6 +4689,29 @@ def _is_component(token):
     )
 
 
+def theme_demo_css():
+    """Scoped light/dark token blocks so the docs can show both side by side.
+
+    In a real app the tokens live on ``:root`` and ``:root[data-theme]``; here
+    we scope the same values to two wrapper classes (``.qd-theme-light`` /
+    ``.qd-theme-dark``) so a single page can display both themes at once.
+    """
+
+    def block(selector, values, scheme):
+        decls = "".join(
+            f"--qd-{name}:{resolve_color(str(value))};"
+            for name, value in values.items()
+        )
+        return f"{selector}{{{decls}color-scheme:{scheme};}}"
+
+    return "\n".join(
+        [
+            block(".qd-theme-light", DEFAULT_LIGHT, "light"),
+            block(".qd-theme-dark", DEFAULT_DARK, "dark"),
+        ]
+    )
+
+
 def main():
     rendered = {}
     for slug, page in PAGES.items():
@@ -4439,7 +4724,8 @@ def main():
     rules = generate_css(tokens)
     header = "/* Generated by QuickDesign for the learning site. Do not edit. */\n"
     (HERE / "assets" / "quickdesign.css").write_text(
-        header + "\n".join(rules) + "\n", encoding="utf-8"
+        header + "\n".join(rules) + "\n" + theme_demo_css() + "\n",
+        encoding="utf-8",
     )
 
     print(f"[learning] wrote {len(rendered)} pages")

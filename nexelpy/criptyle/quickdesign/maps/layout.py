@@ -9,11 +9,12 @@ positions the **Y** axis.
 """
 
 CONTAINERS = {
-    "sm": "540px",
-    "md": "720px",
-    "lg": "960px",
-    "ul": "1140px",
-    "uw": "1320px",
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "ws": "1280px",
+    "ul": "1536px",
+    "uw": "1920px",
 }
 
 CONTAINER_FULL = "100%"
