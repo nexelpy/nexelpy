@@ -63,7 +63,7 @@ class Reloader:
         self,
         entry_file: str,
         watch_dir: Optional[str] = None,
-        exts: Sequence[str] = (".py",),
+        exts: Sequence[str] = (".py", ".ntg"),
         ignore_dirs: Sequence[str] = (
             "__pycache__", ".git", ".idea", ".venv", "venv", "env",
             "node_modules", ".pytest_cache", ".mypy_cache",

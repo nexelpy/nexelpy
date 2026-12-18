@@ -9,6 +9,7 @@ from .statics import setup_statics, nexelStaticFiles
 from .runner import run_app, UvicornAccessFilter
 from .secretKey import resolve_secret_key
 from .hooks import HookRunner, HookConflictError
+from .sitemap import SiteMap, collect_sitemap_entries
 __all__ = [
     "print_branding",
     "setup_routes",
@@ -21,4 +22,6 @@ __all__ = [
     "UvicornAccessFilter",
     "HookRunner",
     "HookConflictError",
+    "SiteMap",
+    "collect_sitemap_entries",
 ]

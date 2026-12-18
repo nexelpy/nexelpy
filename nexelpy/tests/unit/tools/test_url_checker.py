@@ -25,3 +25,18 @@ def test_url_double_slash():
     ok, msg = UrlChecker.check("//users", "")
     assert ok is False
     assert "double slash" in msg
+
+def test_url_valid_with_list_prefix():
+    ok, path = UrlChecker.check("/index", ["/docs", "/fa"])
+    assert ok is True
+    assert path == "/docs/fa/index"
+
+def test_url_list_prefix_invalid_item():
+    ok, msg = UrlChecker.check("/index", ["/docs", 123])
+    assert ok is False
+    assert "prefix items must be strings" in msg
+
+def test_url_prefix_wrong_type():
+    ok, msg = UrlChecker.check("/index", 123)
+    assert ok is False
+    assert "prefix must be a string or a list of strings" in msg

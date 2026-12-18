@@ -19,10 +19,13 @@ class RouteRegistry:
     def clear(self) -> None:
         self._routes.clear()
 
-    def find_by_path(self, path: str) -> Optional[Dict[str, Any]]:
+    def find_by_path(self, path: str, protocol: Optional[str] = None) -> Optional[Dict[str, Any]]:
         for item in self._routes:
-            if item.get("path") == path:
-                return item
+            if item.get("path") != path:
+                continue
+            if protocol is not None and item.get("protocol", "http") != protocol:
+                continue
+            return item
         return None
 
     def count(self) -> int:

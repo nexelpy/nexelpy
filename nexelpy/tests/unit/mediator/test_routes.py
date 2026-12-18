@@ -131,6 +131,36 @@ def test_add_manual_route_with_prefix():
         assert app.manual_routes[-1]["prefix"] == "/api"
 
 
+def test_add_manual_route_with_list_prefix():
+    app = _make_app()
+
+    async def handler():
+        return "x"
+
+    with patch("nexelpy.mediator.mainAppHelper.routes.wraper_handler") as mock_wrap:
+        mock_wrap.return_value = "wrapped"
+        add_manual_route(app, route="/index", prefix=["/docs", "/fa"], func=handler)
+        assert app.manual_routes[-1]["path"] == "/docs/fa/index"
+        assert app.manual_routes[-1]["prefix"] == "/docs/fa"
+
+
+def test_add_manual_route_with_sitemap():
+    app = _make_app()
+
+    async def handler():
+        return "x"
+
+    with patch("nexelpy.mediator.mainAppHelper.routes.wraper_handler") as mock_wrap:
+        mock_wrap.return_value = "wrapped"
+        add_manual_route(
+            app,
+            route="/about",
+            func=handler,
+            sitemap={"lastmod": "2026-12-17"},
+        )
+        assert app.manual_routes[-1]["sitemap"] == {"lastmod": "2026-12-17"}
+
+
 def test_add_manual_route_moves_static_to_end():
     from starlette.routing import Mount
 

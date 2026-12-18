@@ -18,15 +18,18 @@ def test_reloader_init(temp_project):
     assert reloader.entry_file == temp_project.resolve()
     assert "__pycache__" in reloader.ignore_dirs
     assert ".py" in reloader.exts
+    assert ".ntg" in reloader.exts
 
 def test_reloader_should_include(temp_project):
     reloader = Reloader(entry_file=str(temp_project))
     
     py_file = temp_project.parent / "test.py"
+    ntg_file = temp_project.parent / "test.ntg"
     txt_file = temp_project.parent / "test.txt"
     pyc_file = temp_project.parent / "__pycache__" / "test.pyc"
     
     assert reloader._should_include(py_file) is True
+    assert reloader._should_include(ntg_file) is True
     assert reloader._should_include(txt_file) is False
     assert reloader._should_include(pyc_file) is False
 

@@ -11,6 +11,8 @@ from .view.pluginBuilder import PluginBuilder as Plugin
 from .view.vapi import Vapi
 from .view.restApi import RestApi
 from .view.htmlBuilder import HTMLBuilder
+from .view.webSocket import WebSocket
+from .view.vsocket import Vsocket
 
 # --- Core Utilities & Managers ---
 from .mediator.cookiesManager import CookiesManager

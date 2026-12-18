@@ -72,6 +72,16 @@ def test_ignore_watch_dirs_explicit(tmp_path, monkeypatch):
     assert app.ignore_watch_dirs == ["build", "dist"]
 
 
+def test_domain_param(tmp_path, monkeypatch):
+    app = _build(tmp_path, monkeypatch, domain="https://example.com")
+    assert app.domain == "https://example.com"
+
+
+def test_no_sitemap_file_without_sitemap_routes(tmp_path, monkeypatch):
+    _build(tmp_path, monkeypatch, domain="https://example.com")
+    assert not (tmp_path / "sitemap.xml").exists()
+
+
 def test_signal_ready_creates_file(tmp_path, monkeypatch):
     ready_path = tmp_path / "ready.marker"
     monkeypatch.setenv("NEXELPY_READY_FILE", str(ready_path))
@@ -121,6 +131,30 @@ def test_route_decorator_with_prefix(tmp_path, monkeypatch):
     assert _user_manual_routes(app)[0]["path"] == "/api/users"
 
 
+def test_route_decorator_with_list_prefix(tmp_path, monkeypatch):
+    app = _build(tmp_path, monkeypatch)
+
+    @app.route("/index", prefix=["/docs", "/fa"])
+    async def handler():
+        return "ok"
+
+    assert _user_manual_routes(app)[0]["path"] == "/docs/fa/index"
+
+
+def test_route_decorator_sitemap_creates_file(tmp_path, monkeypatch):
+    app = _build(tmp_path, monkeypatch, domain="https://example.com")
+
+    @app.route("/about", sitemap={"lastmod": "2026-12-17"})
+    async def handler():
+        return "ok"
+
+    sitemap_file = tmp_path / "sitemap.xml"
+    assert sitemap_file.exists()
+    xml = sitemap_file.read_text(encoding="utf-8")
+    assert "<loc>https://example.com/about</loc>" in xml
+    assert "<lastmod>2026-12-17</lastmod>" in xml
+
+
 def test_route_decorator_sync_raises(tmp_path, monkeypatch, capsys):
     app = _build(tmp_path, monkeypatch)
 
@@ -156,9 +190,11 @@ def test_multiple_apps_do_not_share_registry(tmp_path, monkeypatch):
     first = make_app()
     second = make_app()
 
-    assert first.manual_routes[0]["path"] == "/nexelpy/quickevent/debug-mode"
-    assert second.manual_routes[0]["path"] == "/nexelpy/quickevent/debug-mode"
-    assert RouteRegistry().count() == 1
+    assert "/nexelpy/quickevent/debug-mode" in [route.path for route in first.routes]
+    assert "/nexelpy/quickevent/debug-mode" in [route.path for route in second.routes]
+    assert first.manual_routes == []
+    assert second.manual_routes == []
+    assert RouteRegistry().count() == 0
 
 
 def test_add_manual_route_method(tmp_path, monkeypatch):

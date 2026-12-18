@@ -1,6 +1,6 @@
 from datetime import datetime
 from typing import Literal
-from .request_proxy.request_object import get_request
+from .request_proxy.request_object import get_connection
 
 class CookiesManager:
     def __init__(self):
@@ -39,7 +39,7 @@ class CookiesManager:
     def delete_Cookie(self, *keys: str) -> None:
         if not keys:
             try:
-                request = get_request()
+                request = get_connection()
                 keys = tuple(request.cookies.keys())
             except RuntimeError:
                 keys = ()

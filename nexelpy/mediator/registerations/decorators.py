@@ -6,6 +6,8 @@ from typing import Callable, Iterable, Any
 from rich.console import Console
 from .registry import RouteRegistry
 from .url_checker import UrlChecker
+from .sitemap_checker import normalize_sitemap
+from .route_protocol import protocol_for_methods, validate_methods
 
 console = Console()
 registry = RouteRegistry()
@@ -23,7 +25,12 @@ def nexel_error(source: str, **info: Any) -> None:
     sys.exit(1)
 
 
-def Route(route: str = "/", methods: Iterable[str] | None = ["GET"], prefix: str | None = ""):
+def Route(
+    route: str = "/",
+    methods: Iterable[str] | None = ["GET"],
+    prefix: str | Iterable[str] | None = "",
+    sitemap: bool | dict[str, str] = False,
+):
     
     def decorator(func: Callable) -> Callable:
         module = func.__module__
@@ -62,7 +69,32 @@ def Route(route: str = "/", methods: Iterable[str] | None = ["GET"], prefix: str
 
         # --------------------------------------------------
         # --------------------------------------------------
-        existing = registry.find_by_path(full_path)
+        ok_methods, methods_result = validate_methods(methods)
+        if not ok_methods:
+            nexel_error(
+                "Route",
+                type="InvalidMethodsError",
+                module=module,
+                line=line,
+                handler=func.__name__,
+                methods=methods,
+                message=methods_result)
+
+        normalized_methods = methods_result
+        protocol = protocol_for_methods(normalized_methods)
+
+        ok_sitemap, sitemap_value, sitemap_error = normalize_sitemap(sitemap)
+        if not ok_sitemap:
+            nexel_error(
+                "Route",
+                type="InvalidSitemapError",
+                module=module,
+                line=line,
+                handler=func.__name__,
+                sitemap=sitemap,
+                message=sitemap_error)
+
+        existing = registry.find_by_path(full_path, protocol=protocol)
         if existing:
             nexel_error(
                 "Route",
@@ -78,12 +110,14 @@ def Route(route: str = "/", methods: Iterable[str] | None = ["GET"], prefix: str
         # --------------------------------------------------
         registry.register({
             "path": full_path,
-            "methods": list(methods) if methods else ["GET"],
+            "methods": normalized_methods,
+            "protocol": protocol,
             "handler": func,
             "module": module,
             "line": line,
             "route": route or "",
-            "prefix": prefix or "",
+            "prefix": UrlChecker.normalize_prefix(prefix),
+            "sitemap": sitemap_value,
             "manual": False,})
         return func
 

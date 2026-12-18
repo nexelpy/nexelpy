@@ -9,6 +9,7 @@ from pathlib import Path
 from .registerations.run_decorator import RunRegistry
 from .registerations.registry import RouteRegistry
 from .registerations.regestrationBuilder import RegistrationBuilder
+from .websocket.connections import WebSocketConnections
 from ..criptyle.nexcript.runtime_info import RuntimeInfo
 from .reloader import Reloader
 from .mainAppHelper import (
@@ -21,13 +22,22 @@ from .mainAppHelper import (
     resolve_secret_key,
     HookRunner,
     HookConflictError,
+    SiteMap,
+    collect_sitemap_entries,
 )
 from rich.console import Console
 
 console = Console()
 
 class MainAppBuilder(Starlette):
-    def __init__(self, file=__file__, mountStatics=True, secretKey=None, ignore_watch_dirs=None):
+    def __init__(
+        self,
+        file=__file__,
+        mountStatics=True,
+        secretKey=None,
+        ignore_watch_dirs=None,
+        domain=None,
+    ):
         super().__init__(exception_handlers={RedirectException: redirect_exception_handler})
 
         RouteRegistry().clear()
@@ -40,7 +50,10 @@ class MainAppBuilder(Starlette):
         self.AutoRegister_list: list[dict] = []
         self.Middleware_modules: list[str] = []
         self.manual_routes: list[dict] = []
+        self.websocket_connections = WebSocketConnections()
         self.ignore_watch_dirs = ignore_watch_dirs or []
+        self.domain = domain or ""
+        self.sitemap_entries: list[dict] = []
 
         # ---------- 2. Detect parent vs child ----------
         is_direct_run = sys.argv[0].endswith(".py")
@@ -54,13 +67,10 @@ class MainAppBuilder(Starlette):
         self.has_node = info.has_node
         self.node_version_ok = info.node_version_ok
         self.node_version = info.node_version
+        
         #QuickEvent
         self.quickEvent_debug_flag=False
-        from ..view.restApi import RestApi
-        async def quickEventDebugRoute(log_level="debug"):
-            x= RestApi(self.file)
-            return x.RESPONSE_json(dev_mode=self.quickEvent_debug_flag,log_level=log_level,qe_debug=self.quickEvent_debug_flag)
-        self.add_manual_route(prefix="/nexelpy",route="/quickevent/debug-mode",methods=["GET"],func=quickEventDebugRoute)
+        quickEventDebugRoute(self)
 
         if self._is_parent:
             print_branding(self.root_Path, self.has_node, has_secret_key=has_env_key)
@@ -112,7 +122,18 @@ class MainAppBuilder(Starlette):
             is_direct_run=is_direct_run, 
             is_parent=self._is_parent
         )
+        self._write_sitemap()
         self._signal_ready()
+
+    def _write_sitemap(self) -> None:
+        entries = collect_sitemap_entries(self.AutoRegister_list + self.manual_routes)
+        self.sitemap_entries = entries
+        if entries:
+            SiteMap(
+                entries,
+                domain=self.domain,
+                output_file=Path(self.root_Path) / "sitemap.xml",
+            ).write()
 
     def _signal_ready(self) -> None:
         path = os.getenv("NEXELPY_READY_FILE")
@@ -129,10 +150,17 @@ class MainAppBuilder(Starlette):
         self.quickEvent_debug_flag=True
         run_app(self, host=host, port=port)
 
-    def add_manual_route(self, route="", prefix="", methods=None, func=None):
-        return add_manual_route(self, route=route, prefix=prefix, methods=methods, func=func)
+    def add_manual_route(self, route="", prefix="", methods=None, func=None, sitemap=False):
+        return add_manual_route(
+            self,
+            route=route,
+            prefix=prefix,
+            methods=methods,
+            func=func,
+            sitemap=sitemap,
+        )
 
-    def route(self, route="", methods=["GET"], prefix=""):
+    def route(self, route="", methods=["GET"], prefix="", sitemap=False):
         def decorator(func):
             if not inspect.iscoroutinefunction(func):
                 console.print("\n[bold red](NexelPy Route Error)[/bold red]")
@@ -141,6 +169,12 @@ class MainAppBuilder(Starlette):
                 console.print()
                 sys.exit(1)
             
-            self.add_manual_route(route=route, prefix=prefix, methods=methods, func=func)
+            self.add_manual_route(
+                route=route,
+                prefix=prefix,
+                methods=methods,
+                func=func,
+                sitemap=sitemap,
+            )
             return func
         return decorator

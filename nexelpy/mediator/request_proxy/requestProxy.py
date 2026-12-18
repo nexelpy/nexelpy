@@ -1,13 +1,13 @@
 from starlette.requests import Request as R
 from typing import  Optional
 from starlette.datastructures import URL, QueryParams, Headers, Address
-from .request_object import get_request
+from .request_object import get_connection
 
 
 class RequestProxy:
 
     def _get_original_request(self) -> R:
-        return get_request()
+        return get_connection()
 
     @property
     def _scope(self):
