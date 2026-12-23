@@ -37,24 +37,24 @@
   <li><code>inherit=...</code> → مقدار ویژگی را <code>inherit</code> می‌کند؛ یعنی «همان مقدار والد».</li>
   <li><code>no-inherit=...</code> → مقدار ویژگی را <code>initial</code> می‌کند؛ یعنی «مقدار پیش‌فرض CSS».</li>
 </ul>
-<div class="doc-callout doc-callout--info">مقدار این دو کلاس، <strong>نام ویژگی‌های QuickDesign</strong> است، نه نام ویژگی CSS. مثلاً <code>text-color</code>، <code>bg</code>، <code>m</code>، <code>shadow</code> و <code>border</code>. QuickDesign خودش نام ویژگی CSS هرکدام را پیدا می‌کند.</div>
+<div class="doc-callout doc-callout--info">مقدار این دو کلاس، <strong>نام ویژگی‌های QuickDesign</strong> است، نه نام ویژگی CSS. مثلاً <code>t-color</code>، <code>bg</code>، <code>m</code>، <code>sh</code> و <code>border</code>. QuickDesign خودش نام ویژگی CSS هرکدام را پیدا می‌کند.</div>
 <h2 id="table">فهرست<a class="doc-anchor" href="#table">¶</a></h2>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>inherit=*</code> یا <code>inherit=all</code></td><td><code>all:inherit</code></td></tr><tr><td><code>no-inherit=*</code> یا <code>no-inherit=all</code></td><td><code>all:initial</code></td></tr><tr><td><code>inherit=text-color|bg|m|shadow|border</code></td><td>همان ویژگی‌ها با مقدار <code>inherit</code></td></tr><tr><td><code>no-inherit=bg|m</code></td><td>همان ویژگی‌ها با مقدار <code>initial</code></td></tr></tbody></table></div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>inherit=*</code> یا <code>inherit=all</code></td><td><code>all:inherit</code></td></tr><tr><td><code>no-inherit=*</code> یا <code>no-inherit=all</code></td><td><code>all:initial</code></td></tr><tr><td><code>inherit=t-color|bg|m|sh|border</code></td><td>همان ویژگی‌ها با مقدار <code>inherit</code></td></tr><tr><td><code>no-inherit=bg|m</code></td><td>همان ویژگی‌ها با مقدار <code>initial</code></td></tr></tbody></table></div>
 <h2 id="named">حالت فهرستی (پیشنهادی)<a class="doc-anchor" href="#named">¶</a></h2>
 <p>چند نام را با <code>|</code> جدا کنید تا فقط همان ویژگی‌ها ارث‌بری کنند.
 در مثال زیر رنگ متن از والد به فرزند می‌رسد:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="text=blue-12 text-size=20px bg=blue-1 p=14px radius=8px"><p class="m=0">این متن رنگ والد را دارد (ارث‌بری طبیعی).</p><p class="m=0 text=red-10 inherit=text-color">این یکی با inherit=text-color هم رنگ والد را می‌گیرد.</p><p class="m=0 text=red-10">این یکی بدون inherit قرمز می‌ماند.</p></div></div>
+  <div class="doc-example-preview"><div class="t=blue-12 t-size=20px bg=blue-1 p=14px br=8px"><p class="m=0">این متن رنگ والد را دارد (ارث‌بری طبیعی).</p><p class="m=0 t=red-10 inherit=t-color">این یکی با inherit=t-color هم رنگ والد را می‌گیرد.</p><p class="m=0 t=red-10">این یکی بدون inherit قرمز می‌ماند.</p></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;text=blue-12 text-size=20px bg=blue-1 p=14px radius=8px&quot;&gt;
+    <pre><code>&lt;div class=&quot;t=blue-12 t-size=20px bg=blue-1 p=14px br=8px&quot;&gt;
   &lt;p class=&quot;m=0&quot;&gt;این متن رنگ والد را دارد (ارث‌بری طبیعی).&lt;/p&gt;
-  &lt;p class=&quot;m=0 text=red-10 inherit=text-color&quot;&gt;این یکی با inherit=text-color هم رنگ والد را می‌گیرد.&lt;/p&gt;
-  &lt;p class=&quot;m=0 text=red-10&quot;&gt;این یکی بدون inherit قرمز می‌ماند.&lt;/p&gt;
+  &lt;p class=&quot;m=0 t=red-10 inherit=t-color&quot;&gt;این یکی با inherit=t-color هم رنگ والد را می‌گیرد.&lt;/p&gt;
+  &lt;p class=&quot;m=0 t=red-10&quot;&gt;این یکی بدون inherit قرمز می‌ماند.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
@@ -62,14 +62,14 @@
 با <code>inherit=bg</code> فرزند همان پس‌زمینه‌ی والد را می‌گیرد:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=teal-4 p=14px radius=8px"><div class="inherit=bg p=10px radius=6px">پس‌زمینه‌ی ارث‌بری‌شده</div></div></div>
+  <div class="doc-example-preview"><div class="bg=teal-4 p=14px br=8px"><div class="inherit=bg p=10px br=6px">پس‌زمینه‌ی ارث‌بری‌شده</div></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=teal-4 p=14px radius=8px&quot;&gt;
-  &lt;div class=&quot;inherit=bg p=10px radius=6px&quot;&gt;پس‌زمینه‌ی ارث‌بری‌شده&lt;/div&gt;
+    <pre><code>&lt;div class=&quot;bg=teal-4 p=14px br=8px&quot;&gt;
+  &lt;div class=&quot;inherit=bg p=10px br=6px&quot;&gt;پس‌زمینه‌ی ارث‌بری‌شده&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
@@ -78,29 +78,29 @@
 ویژگی به‌طور طبیعی ارث می‌رسید، دیگر ارث نمی‌رسد:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="text=blue-12 text-size=20px bg=slate-2 p=14px radius=8px"><p class="m=0">رنگ آبی از والد.</p><p class="m=0 no-inherit=text-color">این متن با no-inherit=text-color به مشکی پیش‌فرض برمی‌گردد.</p></div></div>
+  <div class="doc-example-preview"><div class="t=blue-12 t-size=20px bg=slate-2 p=14px br=8px"><p class="m=0">رنگ آبی از والد.</p><p class="m=0 no-inherit=t-color">این متن با no-inherit=t-color به مشکی پیش‌فرض برمی‌گردد.</p></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;text=blue-12 text-size=20px bg=slate-2 p=14px radius=8px&quot;&gt;
+    <pre><code>&lt;div class=&quot;t=blue-12 t-size=20px bg=slate-2 p=14px br=8px&quot;&gt;
   &lt;p class=&quot;m=0&quot;&gt;رنگ آبی از والد.&lt;/p&gt;
-  &lt;p class=&quot;m=0 no-inherit=text-color&quot;&gt;این متن با no-inherit=text-color به مشکی پیش‌فرض برمی‌گردد.&lt;/p&gt;
+  &lt;p class=&quot;m=0 no-inherit=t-color&quot;&gt;این متن با no-inherit=t-color به مشکی پیش‌فرض برمی‌گردد.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
 <p>همین کار برای پس‌زمینه و فاصله هم ممکن است:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=orange-2 p=14px radius=8px"><div class="bg=red-5 no-inherit=bg p=10px radius=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div></div></div>
+  <div class="doc-example-preview"><div class="bg=orange-2 p=14px br=8px"><div class="bg=red-5 no-inherit=bg p=10px br=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=orange-2 p=14px radius=8px&quot;&gt;
-  &lt;div class=&quot;bg=red-5 no-inherit=bg p=10px radius=6px&quot;&gt;no-inherit=bg پس‌زمینه را شفاف می‌کند&lt;/div&gt;
+    <pre><code>&lt;div class=&quot;bg=orange-2 p=14px br=8px&quot;&gt;
+  &lt;div class=&quot;bg=red-5 no-inherit=bg p=10px br=6px&quot;&gt;no-inherit=bg پس‌زمینه را شفاف می‌کند&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
@@ -110,13 +110,13 @@
 ویژگی‌ها اثر می‌گذارد:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="text=purple-12 text-size=22px bg=purple-1 p=14px radius=8px"><span class="inherit=*">inherit=* همه‌چیز را از والد می‌گیرد</span></div></div>
+  <div class="doc-example-preview"><div class="t=purple-12 t-size=22px bg=purple-1 p=14px br=8px"><span class="inherit=*">inherit=* همه‌چیز را از والد می‌گیرد</span></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;text=purple-12 text-size=22px bg=purple-1 p=14px radius=8px&quot;&gt;
+    <pre><code>&lt;div class=&quot;t=purple-12 t-size=22px bg=purple-1 p=14px br=8px&quot;&gt;
   &lt;span class=&quot;inherit=*&quot;&gt;inherit=* همه‌چیز را از والد می‌گیرد&lt;/span&gt;
 &lt;/div&gt;</code></pre>
   </div>
@@ -124,14 +124,14 @@
 <div class="doc-callout doc-callout--warn"><strong>احتیاط:</strong> <code>no-inherit=*</code> معادل <code>all:initial</code> است و <code>display</code> و بقیه‌ی ویژگی‌ها را هم بازنشانی می‌کند. اگر فقط می‌خواهید چند ویژگی را برگردانید، از حالت فهرستی مثل <code>no-inherit=bg|m</code> استفاده کنید.</div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="text=green-12 bg=green-1 p=14px radius=8px"><span class="text=green-12 bg=green-3 p=6px radius=4px no-inherit=*">no-inherit=*</span></div></div>
+  <div class="doc-example-preview"><div class="t=green-12 bg=green-1 p=14px br=8px"><span class="t=green-12 bg=green-3 p=6px br=4px no-inherit=*">no-inherit=*</span></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;text=green-12 bg=green-1 p=14px radius=8px&quot;&gt;
-  &lt;span class=&quot;text=green-12 bg=green-3 p=6px radius=4px no-inherit=*&quot;&gt;no-inherit=*&lt;/span&gt;
+    <pre><code>&lt;div class=&quot;t=green-12 bg=green-1 p=14px br=8px&quot;&gt;
+  &lt;span class=&quot;t=green-12 bg=green-3 p=6px br=4px no-inherit=*&quot;&gt;no-inherit=*&lt;/span&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>

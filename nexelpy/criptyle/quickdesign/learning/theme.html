@@ -44,31 +44,30 @@
 یکی برای تم تاریک. تو فقط اسم را می‌نویسی و QuickDesign خودش می‌داند الان کدام
 مقدار را بگذارد:</p>
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>توکن</th><th>معنی</th><th>روشن</th><th>تاریک</th></tr></thead><tbody><tr><td><code>bg</code></td><td>پس‌زمینه‌ی صفحه</td><td>slate-1</td><td>slate-20</td></tr><tr><td><code>fg</code></td><td>رنگ متن اصلی</td><td>slate-20</td><td>slate-1</td></tr><tr><td><code>surface</code></td><td>پس‌زمینه‌ی کارت/پنل</td><td>slate-2</td><td>slate-18</td></tr><tr><td><code>surface-2</code></td><td>لایه‌ی دوم کارت</td><td>slate-3</td><td>slate-16</td></tr><tr><td><code>muted</code></td><td>متن کم‌رنگ</td><td>slate-10</td><td>slate-11</td></tr><tr><td><code>line</code></td><td>حاشیه و جداکننده</td><td>slate-6</td><td>slate-14</td></tr><tr><td><code>primary</code></td><td>رنگ تأکیدی</td><td>blue-8</td><td>blue-10</td></tr><tr><td><code>primary-fg</code></td><td>متن روی تأکیدی</td><td>slate-1</td><td>slate-1</td></tr></tbody></table></div>
-<p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. شکل
-<code>bg=@surface</code> هم برای سازگاری پذیرفته می‌شود. پشت صحنه هر توکن به
-یک متغیر CSS مثل <code>var(--qd-surface)</code> تبدیل می‌شود؛ لازم نیست خودت
-با آن متغیرها کار کنی.</p>
+<p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. پشت صحنه
+هر توکن به یک متغیر CSS مثل <code>var(--qd-surface)</code> تبدیل می‌شود؛ لازم
+نیست خودت با آن متغیرها کار کنی.</p>
 
 <h2 id="example">همان کلاس، دو نتیجه<a class="doc-anchor" href="#example">¶</a></h2>
 <p>دو کارت زیر <strong>کلاس کاملاً یکسان</strong> دارند. فقط ظرفی که داخلش
 هستند تم متفاوتی دارد. ببین چطور رنگ‌ها خودشان عوض می‌شوند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview is-plain"><div class="flex=row gap=16px w=100%"><div class="qd-theme-light w=calc(50%_-_8px) bg=bg text-color=fg border=1px|solid|line radius=12px p=16px"><p class="text-color=muted m=0 mb=10px text-size=13px text-weight=600">تم روشن</p><div class="bg=surface border=1px|solid|line radius=10px p=14px"><p class="text-color=fg m=0 text-weight=700 text-size=15px">کارت نمونه</p><p class="text-color=muted m=0 mt=6px text-size=13px">متن کم‌رنگ روی سطح</p></div><button class="bg=primary text-color=primary-fg border=0 radius=8px p=8px|14px mt=12px text-size=14px">دکمه</button></div><div class="qd-theme-dark w=calc(50%_-_8px) bg=bg text-color=fg border=1px|solid|line radius=12px p=16px"><p class="text-color=muted m=0 mb=10px text-size=13px text-weight=600">تم تاریک</p><div class="bg=surface border=1px|solid|line radius=10px p=14px"><p class="text-color=fg m=0 text-weight=700 text-size=15px">کارت نمونه</p><p class="text-color=muted m=0 mt=6px text-size=13px">متن کم‌رنگ روی سطح</p></div><button class="bg=primary text-color=primary-fg border=0 radius=8px p=8px|14px mt=12px text-size=14px">دکمه</button></div></div></div>
+  <div class="doc-example-preview is-plain"><div class="flex=row gap=16px w=100%"><div class="qd-theme-light w=calc(50%_-_8px) bg=bg t-color=fg border=1px|solid|line br=12px p=16px"><p class="t-color=muted m=0 mb=10px t-size=13px t-weight=600">تم روشن</p><div class="bg=surface border=1px|solid|line br=10px p=14px"><p class="t-color=fg m=0 t-weight=700 t-size=15px">کارت نمونه</p><p class="t-color=muted m=0 mt=6px t-size=13px">متن کم‌رنگ روی سطح</p></div><button class="bg=primary t-color=primary-fg border=0 br=8px p=8px|14px mt=12px t-size=14px">دکمه</button></div><div class="qd-theme-dark w=calc(50%_-_8px) bg=bg t-color=fg border=1px|solid|line br=12px p=16px"><p class="t-color=muted m=0 mb=10px t-size=13px t-weight=600">تم تاریک</p><div class="bg=surface border=1px|solid|line br=10px p=14px"><p class="t-color=fg m=0 t-weight=700 t-size=15px">کارت نمونه</p><p class="t-color=muted m=0 mt=6px t-size=13px">متن کم‌رنگ روی سطح</p></div><button class="bg=primary t-color=primary-fg border=0 br=8px p=8px|14px mt=12px t-size=14px">دکمه</button></div></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">PYTHON</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>x.div(Class=&#x27;bg=surface text-color=fg border=1px|solid|line radius=10px p=14px&#x27;)
-x.button(Class=&#x27;bg=primary text-color=primary-fg&#x27;)</code></pre>
+    <pre><code>x.div(Class=&#x27;bg=surface t-color=fg border=1px|solid|line br=10px p=14px&#x27;)
+x.button(Class=&#x27;bg=primary t-color=primary-fg&#x27;)</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--info">در پروژه‌ی واقعی این دو کارت هم‌زمان نیستند؛ کل صفحه یک‌بار روشن و یک‌بار تاریک می‌شود. اینجا کنار هم گذاشتیم تا تفاوت را راحت ببینی.</div>
 
 <h2 id="elements">کدام المنت‌ها مقدار متفاوت می‌گیرند؟<a class="doc-anchor" href="#elements">¶</a></h2>
 <p>هر المنت با نقش خودش رنگ می‌گیرد؛ همان کلاس، دو مقدار:</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>المنت</th><th>کلاس</th><th>در تم روشن</th><th>در تم تاریک</th></tr></thead><tbody><tr><td>بدنه‌ی صفحه</td><td><code>bg=bg</code></td><td>slate-1 (روشن)</td><td>slate-20 (تیره)</td></tr><tr><td>متن اصلی</td><td><code>text-color=fg</code></td><td>slate-20 (تیره)</td><td>slate-1 (روشن)</td></tr><tr><td>کارت / پنل</td><td><code>bg=surface</code></td><td>slate-2</td><td>slate-18</td></tr><tr><td>لایه‌ی دوم کارت</td><td><code>bg=surface-2</code></td><td>slate-3</td><td>slate-16</td></tr><tr><td>متن کم‌رنگ</td><td><code>text-color=muted</code></td><td>slate-10</td><td>slate-11</td></tr><tr><td>حاشیه</td><td><code>border=1px|solid|line</code></td><td>slate-6</td><td>slate-14</td></tr><tr><td>دکمه‌ی تأکیدی</td><td><code>bg=primary text-color=primary-fg</code></td><td>blue-8 / slate-1</td><td>blue-10 / slate-1</td></tr></tbody></table></div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>المنت</th><th>کلاس</th><th>در تم روشن</th><th>در تم تاریک</th></tr></thead><tbody><tr><td>بدنه‌ی صفحه</td><td><code>bg=bg</code></td><td>slate-1 (روشن)</td><td>slate-20 (تیره)</td></tr><tr><td>متن اصلی</td><td><code>t-color=fg</code></td><td>slate-20 (تیره)</td><td>slate-1 (روشن)</td></tr><tr><td>کارت / پنل</td><td><code>bg=surface</code></td><td>slate-2</td><td>slate-18</td></tr><tr><td>لایه‌ی دوم کارت</td><td><code>bg=surface-2</code></td><td>slate-3</td><td>slate-16</td></tr><tr><td>متن کم‌رنگ</td><td><code>t-color=muted</code></td><td>slate-10</td><td>slate-11</td></tr><tr><td>حاشیه</td><td><code>border=1px|solid|line</code></td><td>slate-6</td><td>slate-14</td></tr><tr><td>دکمه‌ی تأکیدی</td><td><code>bg=primary t-color=primary-fg</code></td><td>blue-8 / slate-1</td><td>blue-10 / slate-1</td></tr></tbody></table></div>
 
 <h2 id="switch">چطور تم را عوض کنیم؟<a class="doc-anchor" href="#switch">¶</a></h2>
 <p>تم فقط به یک ویژگی روی تگ <code>&lt;html&gt;</code> نگاه می‌کند:
@@ -127,7 +126,7 @@ x.button(&#x27;حذف تم&#x27;, click=[&#x27;removeAttr&#x27;, &#x27;html&#x27
       <span class="doc-code-lang">PYTHON</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>x.div(Class=&#x27;bg=blue-3 dark:bg=teal-16 text-color=fg p=16px radius=8px&#x27;)</code></pre>
+    <pre><code>x.div(Class=&#x27;bg=blue-3 dark:bg=teal-16 t-color=fg p=16px br=8px&#x27;)</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--tip">خلاصه: به‌جای رنگ ثابت، نقش بنویس (<code>surface</code>، <code>fg</code>، <code>line</code>، ...)، تم را با <code>data-theme</code> عوض کن، و برای استثناها از <code>dark:</code> و <code>light:</code> استفاده کن. جزئیات واریانت‌ها در صفحه‌ی <a href='variants.html'>واریانت‌ها</a>.</div>

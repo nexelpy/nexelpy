@@ -35,17 +35,18 @@ def build_ntg():
 
 ورودی دکوریتور ران رو روی before تنظیم کنید تا قبل از ریجستر شدن رووت ها پلاگین ایجاد شود و قابل استفاده باشد.
 
-خروجی هر فایل، یک تابع `async` هم‌نام با فایل است. مثلاً `indexNTG.ntg`
-می‌شود `async def indexNTG():`.
+خروجی هر فایل یک تابع هم‌نام با فایل است. اگر هدر ننویسی، پیش‌فرض **ویجت**
+است: `indexNTG.ntg` می‌شود `def indexNTG(view):`. برای ساخت پلاگین، خط اول
+را `Plugin(...)` بگذار تا `async def indexNTG(...):` تولید شود.
 
 ---
 
 ## ۳) ساختار یک فایل `.ntg`
 
 ```
-Plugin:(lang)
+Plugin(lang)
 
-section:(Class="p=2rem")
+section(Class="p=2rem")
     h1:"سلام"
     p:"این یک پاراگراف است"
 ```
@@ -70,17 +71,19 @@ async def indexNTG(lang):
 شکل تگ:
 
 ```
-name:(attrs): text
+name(attrs){search}: text
 ```
 
 - `name` نام تگ است (مثل `div`, `p`, `h1`).
 - `(attrs)` اختیاری است و **عیناً** کپی می‌شود؛ هیچ تحلیلی روی آن انجام نمی‌شود.
+- `{search}` اختیاری است و اطلاعات جستجو را نگه می‌دارد.
 - `: text` اختیاری است (متن تگ).
+- شکل قدیمی `name:(attrs)` هنوز پذیرفته می‌شود.
 
 مثال:
 
 ```
-div:(Class="flex=col", id="main"): hello
+div(Class="flex=col", id="main"): hello
 ```
 
 خروجی:
@@ -157,7 +160,7 @@ x.p(f"a {{b}} {c}")
 `with x.tag(...):` تبدیل می‌شود:
 
 ```
-div:(Class="box")
+div(Class="box")
     h2: title
     p: body
 ```
@@ -199,9 +202,49 @@ with x.ul():
 اگر `ul` را صریح بنویسی (مثلاً برای اتریبیوت)، دیگر دوباره پیچیده نمی‌شود:
 
 ```
-ul:(Class="list")
+ul(Class="list")
     li: one
 ```
+
+---
+
+## ۷.۵) جدول (`table`)
+
+داخل `table`، تگ هدر با نام `th` یا `head` و تگ بدنه با نام `tb` یا `body`
+از شورت‌هند جداکنندهٔ `|` استفاده می‌کنند. هر `|` یک سلول را جدا می‌کند و
+`|` انتهای ردیف نادیده گرفته می‌شود. هدر به `thead > tr > th` و هر خط بدنه
+به `tbody > tr > td` تبدیل می‌شود.
+
+```
+table:
+    th:"id | name | age"
+    tb:"""
+        1 | alex | 23 |
+        2 | sara | 34 |
+    """
+```
+
+```python
+with x.table():
+    with x.thead():
+        with x.tr():
+            x.th("id")
+            x.th("name")
+            x.th("age")
+    with x.tbody():
+        with x.tr():
+            x.td("1")
+            x.td("alex")
+            x.td("23")
+        with x.tr():
+            x.td("2")
+            x.td("sara")
+            x.td("34")
+```
+
+داخل جدول `head` و `body` معادل `th` و `tb` هستند. بیرون جدول،
+`th`، `head`، `tb` و `body` تگ‌های معمولی می‌مانند. سلول‌ها می‌توانند
+`{...}` داشته باشند و سلول خالی وسط (`a | | c`) حفظ می‌شود.
 
 ---
 
@@ -223,7 +266,7 @@ x.p("hello")
 
 ## ۹) پایتون خام
 
-هر خطی که تگ، کامنت، `def` یا `callFunc` نباشد، **بدون تغییر** داخل بدنهٔ
+هر خطی که تگ، کامنت یا `def` نباشد، **بدون تغییر** داخل بدنهٔ
 پلاگین کپی می‌شود. ایندنت هم مثل پایتون والد می‌سازد:
 
 ```
@@ -280,7 +323,7 @@ pre:
 مثال:
 
 ```
-pre:(Class="bg=slate-19 p=1rem")
+pre(Class="bg=slate-19 p=1rem")
     code/py:"""
         def f(x):
             return x + 1
@@ -300,7 +343,7 @@ pre:(Class="bg=slate-19 p=1rem")
 
 ```
 def some_tag(a, b):
-    div:(Class="card")
+    div(Class="card")
         h1:"{a}"
         p:"{b}"
 ```
@@ -310,7 +353,7 @@ def some_tag(a, b):
 
 ```
 section:
-    callFunc:some_tag(a="عنوان", b="متن")
+    some_tag(a="عنوان", b="متن")
 ```
 
 خروجی:
@@ -333,8 +376,67 @@ async def indexNTG():
 - خط `def` عیناً کپی می‌شود و فقط `__nexel__` به آرگومان‌ها اضافه می‌شود.
 - ویجت‌ها بالای تابع `async` قرار می‌گیرند.
 - ویجت می‌تواند ویجت دیگری را صدا بزند.
-- فراخوانی بدون آرگومان: `callFunc:some_tag`.
+- فراخوانی بدون آرگومان: `some_tag()`.
 - پارامترهای ویجت و پارامترهای پلاگین از یک جنس‌اند (هر دو ورودی تابع).
+
+### برگرداندن المنت از ویجت
+
+ویجت می‌تواند به المنت‌ها نام بدهد و آن‌ها را برگرداند. برای این کار تگ را
+با `NAME=tag(attrs)` به یک نام نسبت بده و در انتها نام‌ها را `return` کن:
+
+```
+def ntg_widg():
+    h1: "this is h1"
+    DIV=div(Class="card", id="mydiv")
+    span: "this is span not in #mydiv"
+    DIV2=div(Class="card", id="mydiv2")
+    return DIV, DIV2
+```
+
+ویجت را با یک بلوک صدا بزن و از نام‌های برگشتی به‌عنوان ارجاع به المنت
+استفاده کن. خطی مثل `DIV:` همان المنت را باز می‌کند تا فرزندانش به آن اضافه
+شوند:
+
+```
+ntg_widg():
+    DIV:
+        p: "this is p with #mydiv parent"
+    DIV2:
+        p: "this is p with #mydiv parent2"
+```
+
+خروجی:
+
+```python
+def ntg_widg(__nexel__):
+    __nexel__.h1("this is h1")
+    DIV = __nexel__.div(Class="card", id="mydiv")
+    __nexel__.span("this is span not in #mydiv")
+    DIV2 = __nexel__.div(Class="card", id="mydiv2")
+    return DIV, DIV2
+
+def page(view):
+    x = view
+    DIV, DIV2 = ntg_widg(__nexel__=x)
+    with DIV:
+        x.p("this is p with #mydiv parent")
+    with DIV2:
+        x.p("this is p with #mydiv parent2")
+    return x
+```
+
+ویجت المنت‌ها را در همان جایی که صدا زده شده در صفحه قرار می‌دهد. بلوک‌های
+`with DIV:` بعداً فرزندان را به همان آبجکت المنت اضافه می‌کنند؛ بنابراین
+فرزندان داخل `div` اصلی خودشان می‌مانند و به انتهای صفحه منتقل نمی‌شوند.
+
+- یک المنت: `return DIV`؛ چند المنت: `return DIV, DIV2`.
+- اگر helper یک المنت برگرداند، فرزندان مستقیم داخل بلوک فراخوانی
+  خودکار داخل همان المنت قرار می‌گیرند.
+- نام برگشتی را می‌توان داخل بلوک فراخوانی ویجت به‌صورت `DIV:` استفاده کرد.
+- `NAME=tag(...)` در بدنهٔ عادی هم کار می‌کند؛ اگر فرزند داشته باشد خروجی
+  از `with ... as NAME:` استفاده می‌کند.
+- فراخوانی helper مثل پایتون پرانتز می‌خواهد: `ntg_widg():` نه `ntg_widg:`.
+- فراخوانی بدون فرزند با `ntg_widg()` و با فرزند با `ntg_widg():` است.
 
 ---
 
@@ -345,14 +447,14 @@ async def indexNTG():
 
 ```
 def coding(someCode):
-    pre:(Class="bg=slate-19 p=1rem")
+    pre(Class="bg=slate-19 p=1rem")
         code:"{someCode}"
 
 section:
-    callFunc:coding(someCode/py="""print(1)""")
-    callFunc:coding(someCode/html="""<div class="x">hi</div>""")
-    callFunc:coding(someCode/css=""".box { color: #fff; }""")
-    callFunc:coding(someCode/js="""const x = 42;""")
+    coding(someCode/py="""print(1)""")
+    coding(someCode/html="""<div class="x">hi</div>""")
+    coding(someCode/css=""".box { color: #fff; }""")
+    coding(someCode/js="""const x = 42;""")
 ```
 
 خروجی (نمونه):
@@ -372,12 +474,47 @@ coding(someCode="<span class=\"ntg-keyword\">print</span>...", __nexel__=x)
 
 ---
 
-## ۱۴) پارامترهای پلاگین
+## ۱۴) پلاگین یا ویجت
 
-اولین خطِ غیرخالی می‌تواند ورودی‌های پلاگین را تعریف کند:
+اولین خطِ غیرخالی می‌تواند با `Plugin(...)` یا `Widget(...)` شروع شود. اگر چیزی
+ننویسی، پیش‌فرض **ویجت** است.
+
+| هدر | تابع تولیدشده | رفتار |
+| :--- | :--- | :--- |
+| `Widget(...)` یا بدون هدر | `def name(view, ...):` | روی آبجکت `View` که به‌عنوان اولین ورودی می‌گیرد رندر می‌کند؛ نه `Plugin` می‌سازد و نه `RESPONSE()` پردازش می‌کند. |
+| `Plugin(...)` | `async def name(...):` | `x = Plugin(__file__)` می‌سازد و `x.RESPONSE()` برمی‌گرداند. |
 
 ```
-Plugin:(lang, username="alex")
+Widget(lang)
+section:
+    p: "سلام {lang}"
+```
+
+```python
+def indexNTG(view, lang):
+    x = view
+    with x.section():
+        x.p(f"سلام {lang}")
+    return x
+```
+
+در یک ویو، آبجکت ویو را به‌عنوان اولین ورودی بده:
+
+```python
+@Route("/")
+async def home():
+    x = View(__file__)
+    indexNTG(x, lang="en")
+    return x.RESPONSE()
+```
+
+ورودی `view` خودکار اضافه می‌شود؛ پس در `Widget(...)` پارامتری به نام
+`view` تعریف نکن. بقیهٔ ورودی‌ها بعد از آن عیناً قرار می‌گیرند.
+
+برای پلاگین، ورودی‌ها را این‌طور تعریف کن:
+
+```
+Plugin(lang, username="alex")
 
 section:
     h2:"سلام"
@@ -392,8 +529,17 @@ async def indexNTG(lang, username="alex"):
 ```
 
 - مقدار پیش‌فرض، type hint، `*args` و `**kwargs` مجاز است.
-- برای پلاگین بدون ورودی: `Plugin:()`.
+- برای پلاگین بدون ورودی: `Plugin()`.
+- برای ویجت بدون ورودی: `Widget()` (یا هدر را ننویس).
 - پارامترها با پارسر پایتون اعتبارسنجی می‌شوند.
+- خط اختیاری `@cache` قبل از هدر، دکوریتور `functools.cache` پایتون را
+  به تابع تولیدشده اضافه می‌کند و آن را import می‌کند:
+
+  ```
+  @cache
+  Widget()
+  Search("/doc")
+  ```
 
 > چون نکسل‌پای هندلر را بدون آرگومان صدا می‌زند، تابعی که پارامتر اجباری
 > دارد باید از یک ویو دیگر صدا زده شود (`await indexNTG(lang=...)`)؛ اگر
@@ -432,7 +578,86 @@ NTG(
 
 ---
 
-## ۱۶) اسکن پروژه و کلاس `NTG`
+## ۱۶) ایندکس جستجو
+
+برای ساخت ایندکس جستجو، آدرس صفحه را یک بار با `Search("/doc")` اعلام کن و
+روی هر تگی که می‌خواهی قابل‌جستجو باشد، بعد از اتریبیوت‌ها و قبل از کولن،
+یک `{...}` جستجو بگذار:
+
+```
+Search("/doc")
+
+section(Class="bg=red"){keyword:"nexel nexelpy view plugin"}:
+    h2:"this is h1"
+
+section(Class="bg=blue"){tags:"*"}:
+    h2:"this is content"
+
+section(Class="bg=green"){keyword:"mixed", tags:"h2 h3 p"}:
+    h2:"فقط متن h2 و h3 و p خودکار جمع می‌شود"
+```
+
+- `Search("/doc")` یک دایرکتیو زمان‌کامپایل است و در HTML رندر نمی‌شود.
+- `keyword:"one two"` عبارت‌های دستی را اضافه می‌کند.
+- `tags:"h2 h3 p"` فقط متن ثابت این تگ‌های فرزند را جمع می‌کند.
+- `tags:"*"` متن ثابت همهٔ تگ‌ها را جمع می‌کند.
+- `tags:"section"` روی یک `section` همهٔ متن داخلش را جمع می‌کند.
+- `{keyword:"...", tags:"..."}` حالت `mixed` می‌سازد.
+- `keyword`/`keywords` و `tag`/`tags` قبول می‌شوند.
+- بعد از metadata جستجو می‌توان متن معمولی تگ را هم نوشت:
+  `h1(id="hh"){keyword:"this is h1"}:"this is h1"`.
+- شکل کوتاه لیستی `[one, two]` و مقدار لیستی مثل `tags:["h2", "h3"]`
+  هنوز برای سازگاری پذیرفته می‌شوند.
+- اگر المنت `id` داشته باشد، همان استفاده می‌شود؛ وگرنه NTG یک توکن پایهٔ
+  کوتاه و قطعی از آدرس صفحه و نام فایل می‌سازد و برای هر المنت تولیدشده
+  `-1`، `-2`، `-3`، ... به آن اضافه می‌کند و در تگ تزریق می‌کند.
+
+شکل قدیمی و کوچک `search:"/doc"` هم هنوز پذیرفته می‌شود.
+
+خروجی در فایل `ntg_search.py` کنار رانر `NTG(__file__)` ذخیره می‌شود:
+
+```python
+SEARCH_INDEX = {
+    "/doc": [
+        {
+            "id": "daea4s-1",
+            "href": "/doc#daea4s-1",
+            "tag": "section",
+            "source": "manual",
+            "terms": ["nexel", "nexelpy"],
+        },
+    ]
+}
+```
+
+در اپ:
+
+```python
+from ntg_search import SEARCH_INDEX
+```
+
+این قابلیت داخل `def` هم کار می‌کند. برای ساخت یک سکشن قابل‌استفاده با
+استایل ثابت و محتوای زمان‌اجرا:
+
+```
+def info_box(title, body):
+    section(Class="bg=red"){keyword:"info box"}:
+        h2:"{title}"
+        p:"{body}"
+
+info_box("Title", "Body"):
+```
+
+عبارت‌های جستجو در زمان بیلد ثابت‌اند. جمع‌آوری با `tags` فقط متن ثابت را
+می‌بیند و مقدار داینامیک مثل `{title}` را رد می‌کند؛ برای محتوای داینامیک
+از `keyword` دستی و/یا `id` مشخص استفاده کن. شناسه‌های خودکار داخل helper
+با یک شمارندهٔ صفحه‌ای (`_ntg_id`) ساخته می‌شوند؛ پس اگر یک helper چند بار
+در یک صفحه صدا زده شود، شناسه‌ها خودکار یکتا می‌شوند (`<base>-1`،
+`<base>-2`، ...).
+
+---
+
+## ۱۷) اسکن پروژه و کلاس `NTG`
 
 ```python
 NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
@@ -448,7 +673,7 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 
 ---
 
-## ۱۷) خطاهای رایج
+## ۱۸) خطاهای رایج
 
 | خطا | علت |
 |---|---|
@@ -457,13 +682,13 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 | `unclosed '(' in widget call` | پرانتز فراخوانی ویجت بسته نشده. |
 | `unindent does not match any outer indentation level` | ایندنت با هیچ سطح والدی جور نیست. |
 | `unexpected indent` | زیر تگی که نمی‌تواند والد باشد، ایندنت داده شده. |
-| `invalid plugin parameters: ...` | پارامترهای `Plugin:(...)` پایتونِ نامعتبرند. |
+| `invalid plugin parameters: ...` | پارامترهای `Plugin(...)` پایتونِ نامعتبرند. |
 | `code argument must be a valid string literal ...` | مقدار آرگومان کد رشتهٔ ثابت نیست (یا کوتیشن تودرتو دارد). |
 | `cannot highlight a runtime placeholder at build time` | داخل بدنه `code/<lang>:{param}` نوشته شده. |
 
 ---
 
-## ۱۸) چه چیزهایی پشتیبانی نمی‌شود / محدودیت‌ها
+## ۱۹) چه چیزهایی پشتیبانی نمی‌شود / محدودیت‌ها
 
 - برای هر قابلیت فقط **یک** شکل نوشتن وجود دارد؛ شکل‌های جایگزین را استفاده نکن.
 - متن سادهٔ تگ **چندخطی نیست**؛ برای چندخطی از سه‌کوتیشن استفاده کن.
@@ -477,14 +702,16 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 
 ---
 
-## ۱۹) مرجع سریع
+## ۲۰) مرجع سریع
 
 ```
-Plugin:(lang, x=1)          # ورودی‌های پلاگین
+@cache                      # اختیاری: کش کردن تابع تولیدشده
+Plugin(lang, x=1)           # ورودی‌های پلاگین
+Search("/doc")              # آدرس جستجوی صفحه
 
 # کامنت
 
-div:(Class="box")           # تگ با اتریبیوت، فرزند دارد
+div(Class="box")            # تگ با اتریبیوت، فرزند دارد
     h1:"عنوان"              # متن نقل‌قولی
     p: متن ساده            # متن سادهٔ تک‌خطی
     br:                    # تگ بدون فرزند
@@ -496,11 +723,11 @@ pre:
         print(1)
 
 def card(title):           # ویجت
-    div:(Class="card")
+    div(Class="card")
         h1:"{title}"
 
-callFunc:card(title="x")   # فراخوانی ویجت
-callFunc:coding(code/js="""const x = 1;""")   # آرگومان کد با زبان
+card(title="x")   # فراخوانی ویجت
+coding(code/js="""const x = 1;""")   # آرگومان کد با زبان
 
 number = 5                 # پایتون خام
 if number > 0:

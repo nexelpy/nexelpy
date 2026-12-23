@@ -38,17 +38,19 @@ turns each `<name>.ntg` into `<name>.py` next to it.
 Set the `Run` decorator input to `before` so the plugin is created before
 routes are registered and is usable.
 
-The output of each file is an `async` function named after the file. For
-example, `indexNTG.ntg` becomes `async def indexNTG():`.
+The output of each file is a function named after the file. If you write no
+header, the default is a **widget**: `indexNTG.ntg` becomes
+`def indexNTG(view):`. To generate a plugin, start the file with
+`Plugin(...)` to get `async def indexNTG(...):`.
 
 ---
 
 ## 3) Structure of a `.ntg` file
 
 ```
-Plugin:(lang)
+Plugin(lang)
 
-section:(Class="p=2rem")
+section(Class="p=2rem")
     h1:"hello"
     p:"this is a paragraph"
 ```
@@ -73,17 +75,19 @@ async def indexNTG(lang):
 Tag shape:
 
 ```
-name:(attrs): text
+name(attrs){search}: text
 ```
 
 - `name` is the tag name (e.g. `div`, `p`, `h1`).
 - `(attrs)` is optional and copied **verbatim**; nothing inside is analysed.
+- `{search}` is optional search metadata (see the search section).
 - `: text` is optional (the tag text).
+- The legacy `name:(attrs)` shape is still accepted.
 
 Example:
 
 ```
-div:(Class="flex=col", id="main"): hello
+div(Class="flex=col", id="main"): hello
 ```
 
 Output:
@@ -161,7 +165,7 @@ Indentation is Python-like and determines the parent. A tag with children
 becomes `with x.tag(...):`:
 
 ```
-div:(Class="box")
+div(Class="box")
     h2: title
     p: body
 ```
@@ -204,9 +208,49 @@ If you write `ul` explicitly (e.g. to give it attributes), it is not wrapped
 again:
 
 ```
-ul:(Class="list")
+ul(Class="list")
     li: one
 ```
+
+---
+
+## 7.5) Tables (`table`)
+
+Inside `table`, a header tag named `th` or `head` and a body tag named `tb`
+or `body` use a pipe-separated shorthand. Each `|` separates a cell, and a
+trailing `|` at the end of a row is ignored. The header becomes
+`thead > tr > th`, and each body line becomes `tbody > tr > td`.
+
+```
+table:
+    th:"id | name | age"
+    tb:"""
+        1 | alex | 23 |
+        2 | sara | 34 |
+    """
+```
+
+```python
+with x.table():
+    with x.thead():
+        with x.tr():
+            x.th("id")
+            x.th("name")
+            x.th("age")
+    with x.tbody():
+        with x.tr():
+            x.td("1")
+            x.td("alex")
+            x.td("23")
+        with x.tr():
+            x.td("2")
+            x.td("sara")
+            x.td("34")
+```
+
+`head` and `body` are aliases for `th` and `tb` inside a table. Outside a
+table, `th`, `head`, `tb`, and `body` remain ordinary tags. Cells support
+`{...}` interpolation, and an empty middle cell (`a | | c`) is preserved.
 
 ---
 
@@ -228,7 +272,7 @@ x.p("hello")
 
 ## 9) Raw Python
 
-Any line that is not a tag, comment, `def`, or `callFunc` is copied
+Any line that is not a tag, comment, or `def` is copied
 **unchanged** into the plugin body. Indentation nests it like Python:
 
 ```
@@ -285,7 +329,7 @@ Use `code/<lang>` to highlight a block. Supported languages:
 Example:
 
 ```
-pre:(Class="bg=slate-19 p=1rem")
+pre(Class="bg=slate-19 p=1rem")
     code/py:"""
         def f(x):
             return x + 1
@@ -306,7 +350,7 @@ A widget is defined with `def` at column zero, and its body is a tag tree:
 
 ```
 def some_tag(a, b):
-    div:(Class="card")
+    div(Class="card")
         h1:"{a}"
         p:"{b}"
 ```
@@ -319,7 +363,7 @@ to the top during compilation.
 
 ```
 section:
-    callFunc:some_tag(a="title", b="text")
+    some_tag(a="title", b="text")
 ```
 
 Output:
@@ -343,9 +387,69 @@ Notes:
   arguments.
 - Widgets are placed above the `async` function.
 - A widget can call another widget.
-- Calling with no arguments: `callFunc:some_tag`.
+- Calling with no arguments: `some_tag()`.
 - Widget parameters and plugin parameters are the same kind of thing (both
   are function inputs).
+
+### Returning elements from helpers
+
+A helper can give names to elements and return them. Assign a tag with
+`NAME=tag(attrs)` and return the names:
+
+```
+def ntg_widg():
+    h1: "this is h1"
+    DIV=div(Class="card", id="mydiv")
+    span: "this is span not in #mydiv"
+    DIV2=div(Class="card", id="mydiv2")
+    return DIV, DIV2
+```
+
+Call the helper with a block and use the returned names as element
+references. A reference line such as `DIV:` opens that exact element, so its
+children are appended to it:
+
+```
+ntg_widg():
+    DIV:
+        p: "this is p with #mydiv parent"
+    DIV2:
+        p: "this is p with #mydiv parent2"
+```
+
+Output:
+
+```python
+def ntg_widg(__nexel__):
+    __nexel__.h1("this is h1")
+    DIV = __nexel__.div(Class="card", id="mydiv")
+    __nexel__.span("this is span not in #mydiv")
+    DIV2 = __nexel__.div(Class="card", id="mydiv2")
+    return DIV, DIV2
+
+def page(view):
+    x = view
+    DIV, DIV2 = ntg_widg(__nexel__=x)
+    with DIV:
+        x.p("this is p with #mydiv parent")
+    with DIV2:
+        x.p("this is p with #mydiv parent2")
+    return x
+```
+
+The helper inserts the elements where it is called. The later `with DIV:`
+blocks attach children to those same element objects, so the children stay
+inside their original `div` instead of moving to the end of the page.
+
+- One element: `return DIV`; several elements: `return DIV, DIV2`.
+- When a helper returns one element, direct children inside its call block are
+  attached to that returned element automatically.
+- A returned name may be used as a reference (`DIV:`) inside the helper call
+  block.
+- `NAME=tag(...)` also works in a normal file or helper body; when it has
+  children, the generated code uses `with ... as NAME:`.
+- Helper calls use Python-style parentheses: `ntg_widg():`, not `ntg_widg:`.
+- Calling with no children uses `ntg_widg()`; adding children uses `ntg_widg():`.
 
 ---
 
@@ -356,14 +460,14 @@ definition. This way one widget works for all languages:
 
 ```
 def coding(someCode):
-    pre:(Class="bg=slate-19 p=1rem")
+    pre(Class="bg=slate-19 p=1rem")
         code:"{someCode}"
 
 section:
-    callFunc:coding(someCode/py="""print(1)""")
-    callFunc:coding(someCode/html="""<div class="x">hi</div>""")
-    callFunc:coding(someCode/css=""".box { color: #fff; }""")
-    callFunc:coding(someCode/js="""const x = 42;""")
+    coding(someCode/py="""print(1)""")
+    coding(someCode/html="""<div class="x">hi</div>""")
+    coding(someCode/css=""".box { color: #fff; }""")
+    coding(someCode/js="""const x = 42;""")
 ```
 
 Output (example):
@@ -384,12 +488,49 @@ Notes:
 
 ---
 
-## 14) Plugin parameters
+## 14) Plugin or Widget
 
-The first non-blank line can declare the plugin inputs:
+The first non-blank line can start with `Plugin(...)` or `Widget(...)`. If nothing is
+written, **widget** is the default.
+
+| Header | Generated function | Behaviour |
+| :--- | :--- | :--- |
+| `Widget(...)` or no header | `def name(view, ...):` | Renders into the `View` object passed as the first argument. No `Plugin` instance and no `RESPONSE()` processing. |
+| `Plugin(...)` | `async def name(...):` | Creates `x = Plugin(__file__)` and returns `x.RESPONSE()`. |
 
 ```
-Plugin:(lang, username="alex")
+Widget(lang)
+section:
+    p: "Hello {lang}"
+```
+
+becomes:
+
+```python
+def indexNTG(view, lang):
+    x = view
+    with x.section():
+        x.p(f"Hello {lang}")
+    return x
+```
+
+Call it from a view by passing the view object as the first argument:
+
+```python
+@Route("/")
+async def home():
+    x = View(__file__)
+    indexNTG(x, lang="en")
+    return x.RESPONSE()
+```
+
+The `view` parameter is added automatically; do not declare a parameter named
+`view` in `Widget(...)`. All other parameters are copied verbatim after it.
+
+For a plugin, declare the inputs like this:
+
+```
+Plugin(lang, username="alex")
 
 section:
     h2:"hello"
@@ -404,8 +545,17 @@ async def indexNTG(lang, username="alex"):
 ```
 
 - Defaults, type hints, `*args` and `**kwargs` are allowed.
-- For a plugin with no inputs: `Plugin:()`.
+- For a plugin with no inputs: `Plugin()`.
+- For a widget with no inputs: `Widget()` (or omit the header).
 - Parameters are validated with Python's parser.
+- An optional `@cache` line before the header adds Python's
+  `functools.cache` decorator to the generated function and imports it:
+
+  ```
+  @cache
+  Widget()
+  Search("/doc")
+  ```
 
 > Because nexelpy calls the handler with no arguments, a function with a
 > required parameter must be called from another view
@@ -445,7 +595,86 @@ Default theme classes:
 
 ---
 
-## 16) Project scanning and the `NTG` class
+## 16) Search index
+
+Declare the page URL once with `Search("/doc")`, then put a search spec in
+`{...}` right after the tag's attributes and before the colon:
+
+```
+Search("/doc")
+
+section(Class="bg=red"){keyword:"nexel nexelpy view plugin"}:
+    h2:"this is h1"
+
+section(Class="bg=blue"){tags:"*"}:
+    h2:"this is content"
+
+section(Class="bg=green"){keyword:"mixed", tags:"h2 h3 p"}:
+    h2:"Only h2, h3, and p text is auto-collected"
+```
+
+- `Search("/doc")` is a compile-time directive and is not rendered as HTML.
+- `keyword:"one two"` adds manual search terms.
+- `tags:"h2 h3 p"` collects static text only from those descendant tags.
+- `tags:"*"` collects static text from every tag.
+- `tags:"section"` on a `section` collects all static text inside it.
+- `{keyword:"...", tags:"..."}` combines both (`source: "mixed"`).
+- `keyword`/`keywords` and `tag`/`tags` are accepted.
+- Search metadata can be followed by normal tag text:
+  `h1(id="hh"){keyword:"this is h1"}:"this is h1"`.
+- The bare list shorthand `[one, two]` and list values such as
+  `tags:["h2", "h3"]` are still accepted for compatibility.
+- If the element has an `id`, that ID is used. Otherwise NTG builds a short
+  deterministic base token from the page URL and file name, then appends
+  `-1`, `-2`, `-3`, ... for each generated element and injects it into the
+  tag.
+
+The legacy lowercase form `search:"/doc"` is still accepted.
+
+The build writes `ntg_search.py` next to the `NTG(__file__)` runner:
+
+```python
+SEARCH_INDEX = {
+    "/doc": [
+        {
+            "id": "daea4s-1",
+            "href": "/doc#daea4s-1",
+            "tag": "section",
+            "source": "manual",
+            "terms": ["nexel", "nexelpy"],
+        },
+    ]
+}
+```
+
+Use it in the app:
+
+```python
+from ntg_search import SEARCH_INDEX
+```
+
+Search annotations also work inside helper `def` blocks. For a reusable
+section with a fixed style and runtime content:
+
+```
+def info_box(title, body):
+    section(Class="bg=red"){keyword:"info box"}:
+        h2:"{title}"
+        p:"{body}"
+
+info_box("Title", "Body"):
+```
+
+Search terms are fixed at build time. `tags` auto-collection only sees
+static text and skips dynamic values such as `{title}`; for dynamic content
+use manual `keyword` and/or an explicit `id`. Auto-generated IDs inside a
+helper use a per-page counter (`_ntg_id`), so calling the same helper
+multiple times on one page yields distinct IDs (`<base>-1`, `<base>-2`, ...)
+automatically.
+
+---
+
+## 17) Project scanning and the `NTG` class
 
 ```python
 NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
@@ -462,7 +691,7 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 
 ---
 
-## 17) Common errors
+## 18) Common errors
 
 | Error | Cause |
 |---|---|
@@ -471,13 +700,13 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 | `unclosed '(' in widget call` | A widget call parenthesis is not closed. |
 | `unindent does not match any outer indentation level` | Indentation does not match any parent level. |
 | `unexpected indent` | Indented under a tag that cannot be a parent. |
-| `invalid plugin parameters: ...` | The `Plugin:(...)` parameters are invalid Python. |
+| `invalid plugin parameters: ...` | The `Plugin(...)` parameters are invalid Python. |
 | `code argument must be a valid string literal ...` | The code argument value is not a fixed string (or has nested quotes). |
 | `cannot highlight a runtime placeholder at build time` | `code/<lang>:{param}` is written inside the body. |
 
 ---
 
-## 18) What is not supported / limitations
+## 19) What is not supported / limitations
 
 - There is only **one** way to write each feature; do not use alternative
   forms.
@@ -495,14 +724,16 @@ NTG(file, ignore_dirs=None, strict=False, verbose=True, colors=None)
 
 ---
 
-## 19) Quick reference
+## 20) Quick reference
 
 ```
-Plugin:(lang, x=1)          # plugin inputs
+@cache                      # optional: cache the generated function
+Plugin(lang, x=1)           # plugin inputs
+Search("/doc")              # page search URL
 
 # comment
 
-div:(Class="box")           # tag with attributes, has children
+div(Class="box")            # tag with attributes, has children
     h1:"title"              # quoted text
     p: plain text           # plain single-line text
     br:                     # tag with no children
@@ -514,11 +745,11 @@ pre:
         print(1)
 
 def card(title):            # widget
-    div:(Class="card")
+    div(Class="card")
         h1:"{title}"
 
-callFunc:card(title="x")    # call a widget
-callFunc:coding(code/js="""const x = 1;""")   # code argument with language
+card(title="x")    # call a widget
+coding(code/js="""const x = 1;""")   # code argument with language
 
 number = 5                  # raw Python
 if number > 0:

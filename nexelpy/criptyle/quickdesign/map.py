@@ -20,6 +20,7 @@ Utility kinds
 """
 
 import re
+from contextvars import ContextVar
 from urllib.parse import quote
 
 from .maps.colors import COLORS
@@ -42,8 +43,6 @@ COLOR_FUNCTIONS = (
 
 
 def is_color(value: str) -> bool:
-    if value.startswith("@") and value[1:] in THEME_TOKENS:
-        return True
     if value in THEME_TOKENS:
         return True
     if value in COLORS:
@@ -83,6 +82,52 @@ def is_length(value: str) -> bool:
     return bool(LENGTH_RE.match(value))
 
 
+# Units that scale with ``response-scale``. Percentages and viewport units are
+# excluded on purpose (scaling them changes their meaning), and ``em`` is
+# excluded because it already follows the element's font-size.
+SCALABLE_UNITS = "px|pt|pc|rem|cm|mm|in"
+SCALABLE_LENGTH_RE = re.compile(
+    rf"^-?\d+(?:\.\d+)?(?:{SCALABLE_UNITS})$"
+)
+SCALABLE_TOKEN_RE = re.compile(
+    rf"(?<![\w.-])(-?\d+(?:\.\d+)?(?:{SCALABLE_UNITS}))(?![\w-])"
+)
+SCALABLE_FUNC_RE = re.compile(r"^(?:calc|clamp|min|max)\(", re.IGNORECASE)
+SCALE_VAR = "var(--qd-scale,1)"
+SCALE_ENABLED = ContextVar("qd_scale_enabled", default=False)
+
+
+def scale_value(value: str) -> str:
+    """Multiply a CSS length by ``--qd-scale`` (defaults to 1).
+
+    Only absolute/root-relative units are scaled (``px``, ``pt``, ``pc``,
+    ``rem``, ``cm``, ``mm``, ``in``). Inside ``calc()`` / ``clamp()`` /
+    ``min()`` / ``max()`` only the scalable length tokens are wrapped, so
+    percentages and viewport units inside the expression stay intact.
+    """
+    value = value.strip()
+    if not value or not SCALE_ENABLED.get():
+        return value
+    if SCALABLE_LENGTH_RE.match(value):
+        return f"calc({value} * {SCALE_VAR})"
+    if SCALABLE_FUNC_RE.match(value):
+        return SCALABLE_TOKEN_RE.sub(
+            lambda match: f"calc({match.group(1)} * {SCALE_VAR})",
+            value,
+        )
+    return value
+
+
+def scale_parts(value: str, sep: str = " ") -> str:
+    """Scale each ``|``-separated part and join them with ``sep``."""
+    parts = [
+        scale_value(part.strip())
+        for part in value.split("|")
+        if part.strip()
+    ]
+    return sep.join(parts)
+
+
 def _length_px(value: str) -> str:
     """Give a bare number a ``px`` unit (``-4`` -> ``-4px``); keep ``0``."""
     if re.fullmatch(r"-?\d+(\.\d+)?", value) and float(value) != 0:
@@ -114,16 +159,21 @@ def _shadow_value(value: str):
     if "|" in value:
         return _shadow_compact_value(value)
     if is_color(value):
+        offsets = " ".join(
+            scale_value(part) for part in SHADOW_DEFAULT_OFFSETS.split()
+        )
+        blur = scale_value(SHADOW_DEFAULT_BLUR)
         return (
-            f"{SHADOW_DEFAULT_OFFSETS} {SHADOW_DEFAULT_BLUR} "
+            f"{offsets} {blur} "
             f"{resolve_color(value)}"
         )
     if is_length(value):
         return (
-            f"0 {_length_px(value)} {SHADOW_DEFAULT_BLUR} "
+            f"0 {scale_value(_length_px(value))} "
+            f"{scale_value(SHADOW_DEFAULT_BLUR)} "
             f"{SHADOW_DEFAULT_COLOR}"
         )
-    return value.replace("-", " ")
+    return None
 
 
 def _shadow_body(value: str, prop: str):
@@ -132,7 +182,7 @@ def _shadow_body(value: str, prop: str):
     Layers are joined with ``;`` -> ``box-shadow: layer1, layer2`` so a
     neomorphism-style double shadow fits in a single class::
 
-        shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
+        sh=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
     """
     layers = _split_multi(value)
     if not layers:
@@ -156,7 +206,7 @@ def _shadow_compact_value(value: str):
     if is_color(last):
         color = resolve_color(last)
         parts.pop()
-    body = " ".join(_length_px(part) for part in parts)
+    body = " ".join(scale_value(_length_px(part)) for part in parts)
     if color:
         body = f"{body} {color}".strip()
     if not body:
@@ -211,13 +261,13 @@ def border_body(value: str, prefix: str) -> str:
         decls = []
         for side in prefixes:
             if width:
-                decls.append(f"{side}-width:{width}")
+                decls.append(f"{side}-width:{scale_value(width)}")
             if style:
                 decls.append(f"{side}-style:{style}")
             if color:
                 decls.append(f"{side}-color:{color}")
             if side == "outline" and offset:
-                decls.append(f"outline-offset:{offset}")
+                decls.append(f"outline-offset:{scale_value(offset)}")
         return ";".join(decls) + ";" if decls else None
     if value in BORDER_STYLES:
         return "".join(f"{side}-style:{value};" for side in prefixes)
@@ -227,7 +277,8 @@ def border_body(value: str, prefix: str) -> str:
             f"{side}-color:{color};{side}-style:solid;" for side in prefixes
         )
     return "".join(
-        f"{side}-width:{value};{side}-style:solid;" for side in prefixes
+        f"{side}-width:{scale_value(value)};{side}-style:solid;"
+        for side in prefixes
     )
 
 
@@ -373,7 +424,7 @@ def text_decoration_body(value: str):
     if color:
         decls.append(f"text-decoration-color:{color}")
     if thickness:
-        decls.append(f"text-decoration-thickness:{thickness}")
+        decls.append(f"text-decoration-thickness:{scale_value(thickness)}")
     return ";".join(decls) + ";" if decls else None
 
 
@@ -396,7 +447,7 @@ def text_underline_body(value: str):
     if color:
         decls.append(f"text-decoration-color:{color}")
     if offset:
-        decls.append(f"text-underline-offset:{offset}")
+        decls.append(f"text-underline-offset:{scale_value(offset)}")
     return ";".join(decls) + ";"
 
 
@@ -416,7 +467,7 @@ def text_short_body(value: str):
             else:
                 decls.append(f"line-height:{part}")
         elif is_length(part):
-            decls.append(f"font-size:{part}")
+            decls.append(f"font-size:{scale_value(part)}")
         elif part in FONT_WEIGHT_KEYWORDS:
             decls.append(f"font-weight:{part}")
         elif part in FONT_STYLE_KEYWORDS:
@@ -448,7 +499,7 @@ def selection_body(value: str):
 
 def columns_body(value: str) -> str:
     parts = [part.strip() for part in value.split("|") if part.strip()]
-    return f"columns:{' '.join(parts)};"
+    return f"columns:{' '.join(scale_value(part) for part in parts)};"
 
 
 def placeholder_body(value: str):
@@ -466,7 +517,7 @@ def placeholder_body(value: str):
     if color:
         decls.append(f"color:{color}")
     if size:
-        decls.append(f"font-size:{size}")
+        decls.append(f"font-size:{scale_value(size)}")
     return (
         "component",
         [("::placeholder", ";".join(decls) + ";")],
@@ -481,9 +532,6 @@ GRADIENT_TYPES = {
     "repeat-linear": "repeating-linear-gradient",
     "repeat-radial": "repeating-radial-gradient",
     "repeat-conic": "repeating-conic-gradient",
-    "linear-repeat": "repeating-linear-gradient",
-    "radial-repeat": "repeating-radial-gradient",
-    "conic-repeat": "repeating-conic-gradient",
 }
 
 
@@ -610,7 +658,10 @@ def scale_body(value: str) -> str:
 
 def translate_body(value: str) -> str:
     parts = [part.strip() for part in value.split("|") if part.strip()]
-    return f"translate:{' '.join(parts)};"
+    return (
+        f"translate:"
+        f"{' '.join(scale_value(_length_px(part)) for part in parts)};"
+    )
 
 
 def skew_body(value: str):
@@ -816,49 +867,36 @@ def _color_steps(value: str):
     return base, hover, active
 
 
-BUTTON_SIZES = {
-    "sm": {"padding": "0.25em 0.6em", "font": "0.75rem", "radius": "0.35rem",
-           "gap": "0.3em"},
-    "md": {"padding": "0.35em 0.8em", "font": "0.85rem", "radius": "0.45rem",
-           "gap": "0.4em"},
-    "lg": {"padding": "0.55em 1.15em", "font": "0.95rem", "radius": "0.55rem",
-           "gap": "0.5em"},
-    "xl": {"padding": "0.75em 1.5em", "font": "1.1rem", "radius": "0.65rem",
-           "gap": "0.6em"},
-}
+def button_body(value: str):
+    """Bootstrap-like button from a palette color (``btn=red-14``).
 
-
-def button_body(value: str, size: str = "md"):
-    """Bootstrap-like button from a palette color (``btn=red-14``)."""
+    Sizing is driven by ``font-size`` (default ``1rem``); padding, gap and
+    radius use ``em`` so ``btn-size=...`` scales the whole button.
+    """
     value = value.strip()
-    sizing = BUTTON_SIZES.get(size, BUTTON_SIZES["md"])
     base, hover, active = _color_steps(value)
     text = _contrast_text(base)
 
     base_body = (
         "display:inline-flex;align-items:center;justify-content:center;"
-        f"gap:{sizing['gap']};padding:{sizing['padding']};"
-        f"border-radius:{sizing['radius']};"
-        f"border:1px solid rgba(0,0,0,0.08);font-weight:600;"
-        f"font-size:{sizing['font']};"
+        "gap:0.4em;padding:0.45em 0.9em;border-radius:0.5em;"
+        "border:1px solid rgba(0,0,0,0.08);font-weight:600;"
+        f"font-size:{scale_value('1rem')};"
         "line-height:1.2;cursor:pointer;user-select:none;text-decoration:none;"
-        "transition:background-color .15s ease,box-shadow .15s ease,"
-        "transform .15s ease;"
+        "transition:background-color .15s ease,box-shadow .15s ease;"
         f"background-color:{base};color:{text};"
         "box-shadow:0 1px 2px rgba(0,0,0,0.15);"
     )
     hover_body = (
-        f"background-color:{hover};transform:translateY(-1px);"
+        f"background-color:{hover};"
         "box-shadow:0 4px 8px rgba(0,0,0,0.18);"
     )
     active_body = (
-        f"background-color:{active};transform:translateY(0);"
+        f"background-color:{active};"
         "box-shadow:0 1px 2px rgba(0,0,0,0.15);"
     )
     focus_body = f"outline:2px solid {base};outline-offset:2px;"
-    disabled_body = (
-        "opacity:0.55;cursor:not-allowed;box-shadow:none;transform:none;"
-    )
+    disabled_body = "opacity:0.55;cursor:not-allowed;box-shadow:none;"
     return (
         "component",
         [
@@ -890,46 +928,130 @@ def _with_alpha(color: str, alpha: float) -> str:
     return f"color-mix(in srgb, {color} {percent}%, transparent)"
 
 
-def button_glass_body(value: str, size: str = "md"):
-    """Frosted-glass button: translucent tint + backdrop blur."""
+def button_glass_body(value: str, level: int = 0):
+    """Glass button: same skeleton as ``btn`` with a glassy background.
+
+    ``level`` is 0 (no blur, transparent background) or 1..10 (blur steps).
+    The chosen color only tints the background and colors the border; hover
+    adds a light tint and switches the text to the chosen color.
+    """
     value = value.strip()
-    sizing = BUTTON_SIZES.get(size, BUTTON_SIZES["md"])
     base = resolve_color(value)
-    text = _contrast_text(base)
-    background = _with_alpha(base, 0.18)
-    background_hover = _with_alpha(base, 0.28)
-    background_active = _with_alpha(base, 0.22)
-    border = _with_alpha(base, 0.35)
+    tint = _with_alpha(base, 0.08)
+    tint_hover = _with_alpha(base, 0.16)
+    tint_active = _with_alpha(base, 0.12)
+    background = tint if level else "transparent"
+    blur = level * 0.35
+    saturate = 100 + level * 10
+    backdrop = ""
+    if level:
+        backdrop = (
+            f"-webkit-backdrop-filter:blur({scale_value(f'{blur}px')}) "
+            f"saturate({saturate}%);"
+            f"backdrop-filter:blur({scale_value(f'{blur}px')}) "
+            f"saturate({saturate}%);"
+        )
 
     base_body = (
         "display:inline-flex;align-items:center;justify-content:center;"
-        f"gap:{sizing['gap']};padding:{sizing['padding']};"
-        f"border-radius:{sizing['radius']};border:1px solid {border};"
-        f"font-weight:600;font-size:{sizing['font']};line-height:1.2;"
-        "cursor:pointer;user-select:none;text-decoration:none;"
+        "gap:0.4em;padding:0.45em 0.9em;border-radius:0.5em;"
+        f"border:{scale_value('1px')} solid {base};font-weight:600;"
+        f"font-size:{scale_value('1rem')};"
+        "line-height:1.2;cursor:pointer;user-select:none;text-decoration:none;"
         "transition:background-color .2s ease,box-shadow .2s ease,"
-        "transform .2s ease,backdrop-filter .2s ease;"
-        f"background-color:{background};color:{text};"
-        "-webkit-backdrop-filter:blur(12px) saturate(140%);"
-        "backdrop-filter:blur(12px) saturate(140%);"
-        "box-shadow:0 4px 20px rgba(0,0,0,0.12),"
-        "inset 0 1px 0 rgba(255,255,255,0.25);"
+        "color .2s ease;"
+        f"background-color:{background};color:var(--qd-fg);"
+        f"{backdrop}"
+        "box-shadow:0 1px 2px rgba(0,0,0,0.15);"
     )
     hover_body = (
-        f"background-color:{background_hover};"
-        "-webkit-backdrop-filter:blur(16px) saturate(150%);"
-        "backdrop-filter:blur(16px) saturate(150%);"
-        "transform:translateY(-1px);"
-        "box-shadow:0 8px 24px rgba(0,0,0,0.16),"
-        "inset 0 1px 0 rgba(255,255,255,0.3);"
+        f"background-color:{tint_hover};color:{base};"
+        "box-shadow:0 4px 8px rgba(0,0,0,0.18);"
     )
     active_body = (
-        f"background-color:{background_active};transform:translateY(0);"
+        f"background-color:{tint_active};color:{base};"
+        "box-shadow:0 1px 2px rgba(0,0,0,0.15);"
     )
     focus_body = f"outline:2px solid {base};outline-offset:2px;"
-    disabled_body = (
-        "opacity:0.55;cursor:not-allowed;box-shadow:none;transform:none;"
+    disabled_body = "opacity:0.55;cursor:not-allowed;box-shadow:none;"
+    return (
+        "component",
+        [
+            ("", base_body),
+            (":hover", hover_body),
+            (":active", active_body),
+            (":focus-visible", focus_body),
+            (":disabled", disabled_body),
+        ],
     )
+
+
+def button_neu_body(value: str, mode: str = "raised"):
+    """Neumorphic button (``btn-neu=1..10`` or any CSS length).
+
+    The background stays transparent so the parent surface shows through.
+    Light/dark shadow colors come from the theme tokens ``neu-shadow`` and
+    ``neu-highlight``. ``mode`` is ``raised`` (default) or ``inset``.
+    """
+    raw = value.strip()
+    if re.fullmatch(r"\d+", raw):
+        level = max(1, min(10, int(raw)))
+        distance = f"{level}px"
+    elif is_length(raw):
+        distance = raw
+    else:
+        return None
+    shadow = "var(--qd-neu-shadow)"
+    highlight = "var(--qd-neu-highlight)"
+    distance_var = "var(--qd-neu-d)"
+
+    def scaled(factor: float) -> str:
+        if factor == 1:
+            return distance_var
+        if factor == -1:
+            return f"calc({distance_var} * -1)"
+        return f"calc({distance_var} * {factor})"
+
+    def shadow_decl(offset: float, blur: float, inset: bool = False) -> str:
+        prefix = "inset " if inset else ""
+        move = scaled(offset)
+        opposite = scaled(-offset)
+        spread = scaled(blur)
+        return (
+            f"box-shadow:{prefix}{move} {move} {spread} {shadow},"
+            f"{prefix}{opposite} {opposite} {spread} {highlight};"
+        )
+
+    if mode == "inset":
+        base_shadow = shadow_decl(1, 2, inset=True)
+        hover_shadow = shadow_decl(0.6, 1.2, inset=True)
+        active_shadow = shadow_decl(0.4, 0.8, inset=True)
+    else:
+        base_shadow = shadow_decl(1, 2)
+        hover_shadow = shadow_decl(0.6, 1.2)
+        active_shadow = shadow_decl(0.6, 1.2, inset=True)
+
+    base_body = (
+        "display:inline-flex;align-items:center;justify-content:center;"
+        "gap:0.4em;padding:0.45em 0.9em;border-radius:0.5em;border:0;"
+        f"font-weight:600;font-size:{scale_value('1rem')};"
+        "line-height:1.2;cursor:pointer;"
+        "user-select:none;text-decoration:none;"
+        "transition:background-color .15s ease,box-shadow .15s ease;"
+        "background-color:transparent;color:var(--qd-fg);"
+        f"--qd-neu-d:{scale_value(distance)};"
+        f"{base_shadow}"
+    )
+    hover_body = (
+        "background-color:transparent;color:var(--qd-fg);"
+        f"{hover_shadow}"
+    )
+    active_body = (
+        "background-color:transparent;color:var(--qd-fg);"
+        f"{active_shadow}"
+    )
+    focus_body = "outline:2px solid var(--qd-primary);outline-offset:2px;"
+    disabled_body = "opacity:0.55;cursor:not-allowed;box-shadow:none;"
     return (
         "component",
         [
@@ -953,24 +1075,60 @@ def container_body(value: str) -> str:
     )
 
 
+def neu_container_body(value: str, mode: str = "raised"):
+    """Neumorphic surface for cards/sections (``neu=1..10`` or a CSS length).
+
+    The background stays transparent so the parent surface shows through.
+    ``mode`` is ``raised`` (default) or ``inset``.
+    """
+    raw = value.strip()
+    if re.fullmatch(r"\d+", raw):
+        level = max(1, min(10, int(raw)))
+        distance = f"{level}px"
+    elif is_length(raw):
+        distance = raw
+    else:
+        return None
+    shadow = "var(--qd-neu-shadow)"
+    highlight = "var(--qd-neu-highlight)"
+    d = "var(--qd-neu-d)"
+    prefix = "inset " if mode == "inset" else ""
+    box = (
+        f"{prefix}{d} {d} calc({d} * 2) {shadow},"
+        f"{prefix}calc({d} * -1) calc({d} * -1) calc({d} * 2) {highlight}"
+    )
+    return (
+        f"box-sizing:border-box;border-radius:{scale_value('1rem')};border:0;"
+        "background-color:transparent;"
+        f"--qd-neu-d:{scale_value(distance)};"
+        f"box-shadow:{box};"
+        "transition:box-shadow .15s ease;"
+    )
+
+
+def glass_container_body(value: str):
+    """Glassmorphic surface for cards/sections (``glass=1..10``)."""
+    raw = value.strip()
+    if not re.fullmatch(r"\d+", raw):
+        return None
+    level = max(1, min(10, int(raw)))
+    blur = level * 0.35
+    saturate = 100 + level * 10
+    return (
+        f"box-sizing:border-box;border-radius:{scale_value('1rem')};"
+        f"border:{scale_value('1px')} solid "
+        "color-mix(in srgb, var(--qd-line), transparent 40%);"
+        "background-color:color-mix(in srgb, var(--qd-surface), transparent 55%);"
+        f"-webkit-backdrop-filter:blur({scale_value(f'{blur}px')}) "
+        f"saturate({saturate}%);"
+        f"backdrop-filter:blur({scale_value(f'{blur}px')}) "
+        f"saturate({saturate}%);"
+        "box-shadow:0 4px 16px rgba(0,0,0,0.12);"
+        "transition:background-color .2s ease,box-shadow .2s ease;"
+    )
+
+
 # --- form controls ---------------------------------------------------------
-CONTROL_SIZES = {
-    "sm": {"padding": "0.25em 0.55em", "font": "0.75rem", "radius": "0.35rem"},
-    "md": {"padding": "0.35em 0.7em", "font": "0.85rem", "radius": "0.45rem"},
-    "lg": {"padding": "0.55em 0.85em", "font": "0.95rem", "radius": "0.55rem"},
-    "xl": {"padding": "0.75em 1em", "font": "1.1rem", "radius": "0.65rem"},
-}
-
-# Check/radio/switch/range are sized in ``em``; scaling their font-size scales
-# the whole control. ``md`` stays at 1rem so the default look is unchanged.
-TOGGLE_FONTS = {
-    "sm": "0.75rem",
-    "md": "0.85rem",
-    "lg": "1rem",
-    "xl": "1.2rem",
-}
-
-
 def _ring(color: str) -> str:
     return _with_alpha(color, 0.25)
 
@@ -999,13 +1157,22 @@ def _arrow_icon(color: str) -> str:
     return _svg_icon(svg)
 
 
-def _text_control_base(sizing, extra: str = "") -> str:
+def _text_control_base(
+    sizing,
+    extra: str = "",
+    border: str | None = None,
+    background: str = "#fff",
+    color: str = "#111",
+) -> str:
+    border_decl = border if border is not None else "1px solid rgba(0,0,0,0.15)"
     return (
         "display:block;width:100%;box-sizing:border-box;outline:none;"
-        f"padding:{sizing['padding']};font-size:{sizing['font']};"
+        f"padding:{sizing['padding']};"
+        f"font-size:{scale_value(sizing['font'])};"
         f"line-height:1.4;border-radius:{sizing['radius']};"
-        "border:1px solid rgba(0,0,0,0.15);background-color:#fff;color:#111;"
-        "transition:border-color .15s ease,box-shadow .15s ease;"
+        f"border:{border_decl};background-color:{background};color:{color};"
+        "transition:border-color .15s ease,box-shadow .15s ease,"
+        "background-color .15s ease;"
         + extra
     )
 
@@ -1018,222 +1185,582 @@ def _text_control_parts(sizing, base: str):
     return focus, disabled
 
 
-def input_text_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    sizing = CONTROL_SIZES.get(size, CONTROL_SIZES["md"])
-    focus, disabled = _text_control_parts(sizing, base)
+INPUT_TEXT_SIZING = {
+    "padding": "0.45em 0.9em",
+    "font": "1rem",
+    "radius": "0.5em",
+}
+
+INPUT_SHADOW = "0 1px 2px rgba(0,0,0,0.15)"
+NEU_INSET_SHADOW = (
+    "inset var(--qd-neu-d) var(--qd-neu-d)"
+    " calc(var(--qd-neu-d) * 2) var(--qd-neu-shadow),"
+    "inset calc(var(--qd-neu-d) * -1) calc(var(--qd-neu-d) * -1)"
+    " calc(var(--qd-neu-d) * 2) var(--qd-neu-highlight)"
+)
+
+
+def _neu_parts(value: str, mode: str = "raised"):
+    raw = value.strip()
+    if re.fullmatch(r"\d+", raw):
+        level = max(1, min(10, int(raw)))
+        distance = f"{level}px"
+    elif is_length(raw):
+        distance = raw
+    else:
+        return None
+    shadow = "var(--qd-neu-shadow)"
+    highlight = "var(--qd-neu-highlight)"
+    distance_var = "var(--qd-neu-d)"
+
+    def scaled(factor: float) -> str:
+        if factor == 1:
+            return distance_var
+        if factor == -1:
+            return f"calc({distance_var} * -1)"
+        return f"calc({distance_var} * {factor})"
+
+    def shadow_decl(
+        offset: float,
+        blur: float,
+        inset: bool = False,
+        strong: bool = False,
+    ) -> str:
+        prefix = "inset " if inset else ""
+        move = scaled(offset)
+        opposite = scaled(-offset)
+        spread = scaled(blur)
+        shadow_color = (
+            "color-mix(in srgb, var(--qd-neu-shadow), black 10%)"
+            if strong else shadow
+        )
+        highlight_color = (
+            "color-mix(in srgb, var(--qd-neu-highlight), white 10%)"
+            if strong else highlight
+        )
+        return (
+            f"{prefix}{move} {move} {spread} {shadow_color},"
+            f"{prefix}{opposite} {opposite} {spread} {highlight_color}"
+        )
+
+    raised = shadow_decl(1, 2)
+    inset = shadow_decl(1, 2, inset=True)
+    if mode == "inset":
+        base_shadow = inset
+        focus_shadow = shadow_decl(1, 2, inset=True, strong=True)
+        checked_shadow = raised
+    else:
+        base_shadow = raised
+        focus_shadow = inset
+        checked_shadow = inset
+    return distance, base_shadow, focus_shadow, checked_shadow
+
+
+def _input_variant(
+    base: str,
+    variant: str = "normal",
+    level: int = 0,
+    mode: str = "raised",
+    neu_value: str = "",
+):
+    if variant == "glass":
+        tint = _with_alpha(base, 0.08)
+        tint_hover = _with_alpha(base, 0.16)
+        background = tint if level else "transparent"
+        blur = level * 0.35
+        saturate = 100 + level * 10
+        backdrop = ""
+        if level:
+            backdrop = (
+                f"-webkit-backdrop-filter:blur({scale_value(f'{blur}px')}) "
+                f"saturate({saturate}%);"
+                f"backdrop-filter:blur({scale_value(f'{blur}px')}) "
+                f"saturate({saturate}%);"
+            )
+        return {
+            "border": f"1px solid {base}",
+            "background": background,
+            "color": "var(--qd-fg)",
+            "shadow": INPUT_SHADOW,
+            "extra": backdrop,
+            "focus_bg": tint_hover,
+            "focus_shadow": f"0 0 0 3px {_ring(base)},{INPUT_SHADOW}",
+            "checked_shadow": None,
+            "placeholder": "var(--qd-muted)",
+            "tint": tint,
+            "tint_hover": tint_hover,
+            "neu": False,
+        }
+    if variant == "neu":
+        parts = _neu_parts(neu_value, mode)
+        if parts is None:
+            return None
+        distance, base_shadow, focus_shadow, checked_shadow = parts
+        return {
+            "border": "0",
+            "background": "transparent",
+            "color": "var(--qd-fg)",
+            "shadow": base_shadow,
+            "extra": f"--qd-neu-d:{scale_value(distance)};",
+            "focus_bg": None,
+            "focus_shadow": focus_shadow,
+            "checked_shadow": checked_shadow,
+            "placeholder": "var(--qd-muted)",
+            "tint": "transparent",
+            "tint_hover": "transparent",
+            "neu": True,
+        }
+    return {
+        "border": f"1px solid {base}",
+        "background": "#fff",
+        "color": "#111",
+        "shadow": INPUT_SHADOW,
+        "extra": "",
+        "focus_bg": None,
+        "focus_shadow": f"0 0 0 3px {_ring(base)},{INPUT_SHADOW}",
+        "checked_shadow": None,
+        "placeholder": "rgba(0,0,0,0.45)",
+        "tint": "#fff",
+        "tint_hover": "#fff",
+        "neu": False,
+    }
+
+
+def _input_focus(base: str, variant: str, v: dict) -> str:
+    parts = []
+    if variant != "neu":
+        parts.append(f"border-color:{base}")
+        if v["focus_bg"]:
+            parts.append(f"background-color:{v['focus_bg']}")
+    else:
+        parts.append("outline:none")
+    parts.append(f"box-shadow:{v['focus_shadow']}")
+    if variant != "neu":
+        parts.append("outline:none")
+    return ";".join(parts) + ";"
+
+
+def _input_disabled(v: dict) -> str:
+    if v["neu"]:
+        return "opacity:0.55;cursor:not-allowed;box-shadow:none;"
+    return "opacity:0.55;cursor:not-allowed;background-color:#f3f4f6;"
+
+
+def _input_base_color(value: str, variant: str):
+    if variant == "neu":
+        return _color_steps("primary")
+    return _color_steps(value.strip())
+
+
+def input_text_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    sizing = INPUT_TEXT_SIZING
     return (
         "component",
         [
-            ("", _text_control_base(sizing)),
-            (":focus", focus),
-            ("::placeholder", "color:rgba(0,0,0,0.45);"),
-            (":disabled", disabled),
+            ("", _text_control_base(
+                sizing,
+                extra=f"box-shadow:{v['shadow']};{v['extra']}",
+                border=v["border"],
+                background=v["background"],
+                color=v["color"],
+            )),
+            (":focus", _input_focus(base, variant, v)),
+            ("::placeholder", f"color:{v['placeholder']};"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_area_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    sizing = CONTROL_SIZES.get(size, CONTROL_SIZES["md"])
-    focus, disabled = _text_control_parts(sizing, base)
+def input_area_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    sizing = INPUT_TEXT_SIZING
     return (
         "component",
         [
-            ("", _text_control_base(sizing, "resize:vertical;min-height:6em;")),
-            (":focus", focus),
-            ("::placeholder", "color:rgba(0,0,0,0.45);"),
-            (":disabled", disabled),
+            ("", _text_control_base(
+                sizing,
+                extra=(
+                    "resize:vertical;min-height:6em;"
+                    f"box-shadow:{v['shadow']};{v['extra']}"
+                ),
+                border=v["border"],
+                background=v["background"],
+                color=v["color"],
+            )),
+            (":focus", _input_focus(base, variant, v)),
+            ("::placeholder", f"color:{v['placeholder']};"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_select_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    sizing = CONTROL_SIZES.get(size, CONTROL_SIZES["md"])
-    focus, disabled = _text_control_parts(sizing, base)
+def input_select_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    sizing = INPUT_TEXT_SIZING
+    arrow_color = base if base.startswith(("rgb(", "#")) else "#6b7280"
+    if variant == "normal":
+        picker_bg = "#fff"
+        picker_border = f"1px solid {base}"
+        picker_shadow = "0 4px 12px rgba(0,0,0,0.15)"
+        option_bg = "#fff"
+        option_color = "#111"
+        option_hover_bg = _with_alpha(base, 0.08)
+        option_checked_bg = _with_alpha(base, 0.15)
+    elif variant == "glass":
+        picker_bg = _with_alpha(base, 0.08)
+        picker_border = f"1px solid {base}"
+        picker_shadow = "0 8px 24px rgba(0,0,0,0.18)"
+        option_bg = "transparent"
+        option_color = "var(--qd-fg)"
+        option_hover_bg = _with_alpha(base, 0.12)
+        option_checked_bg = _with_alpha(base, 0.20)
+    else:
+        picker_bg = "var(--qd-surface)"
+        picker_border = "0"
+        picker_shadow = NEU_INSET_SHADOW
+        option_bg = "transparent"
+        option_color = "var(--qd-fg)"
+        option_hover_bg = "var(--qd-surface-2)"
+        option_checked_bg = "var(--qd-surface-2)"
     extra = (
-        "appearance:none;-webkit-appearance:none;padding-right:2.2em;"
-        f"background-image:{_arrow_icon('#6b7280')};"
+        "appearance:base-select;-webkit-appearance:base-select;"
+        "padding-right:2.2em;"
+        f"background-image:{_arrow_icon(arrow_color)};"
         "background-repeat:no-repeat;background-position:right 0.75em center;"
-        "background-size:0.9em;"
+        f"background-size:0.9em;box-shadow:{v['shadow']};{v['extra']}"
     )
     return (
         "component",
         [
-            ("", _text_control_base(sizing, extra)),
-            (":focus", focus),
-            (":disabled", disabled),
+            ("", _text_control_base(
+                sizing,
+                extra=extra,
+                border=v["border"],
+                background=v["background"],
+                color=v["color"],
+            )),
+            (":focus", _input_focus(base, variant, v)),
+            (
+                "::picker(select)",
+                "appearance:base-select;-webkit-appearance:base-select;"
+                f"background-color:{picker_bg};color:{option_color};"
+                f"border:{picker_border};border-radius:{sizing['radius']};"
+                f"box-shadow:{picker_shadow};padding:0.25em;"
+                "position-area:bottom;position-try-fallbacks:none;"
+                f"{v['extra']}",
+            ),
+            ("::picker-icon", "display:none;"),
+            (
+                " option",
+                f"background-color:{option_bg};color:{option_color};"
+                "padding:0.35em 0.6em;",
+            ),
+            (
+                " option:hover",
+                f"background-color:{option_hover_bg};color:{option_color};",
+            ),
+            (
+                " option:checked",
+                f"background-color:{option_checked_bg};color:{option_color};",
+            ),
+            (
+                " optgroup",
+                f"background-color:{option_bg};color:{option_color};"
+                "font-weight:600;",
+            ),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_check_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
+def input_check_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
     text = _contrast_text(base)
-    font = TOGGLE_FONTS.get(size, TOGGLE_FONTS["md"])
     base_body = (
         "appearance:none;-webkit-appearance:none;box-sizing:border-box;"
         "display:inline-block;vertical-align:middle;"
-        f"font-size:{font};width:1.15em;height:1.15em;"
-        "margin:0;border:1px solid rgba(0,0,0,0.25);border-radius:0.3em;"
-        "background-color:#fff;cursor:pointer;outline:none;"
+        f"font-size:{scale_value('1rem')};width:1.15em;height:1.15em;"
+        f"margin:0;border:{v['border']};border-radius:0.3em;"
+        f"background-color:{v['background']};cursor:pointer;outline:none;"
+        f"box-shadow:{v['shadow']};{v['extra']}"
         "transition:background-color .15s,border-color .15s,box-shadow .15s;"
     )
-    checked = (
-        f"background-color:{base};border-color:{base};"
-        f"background-image:{_check_icon(text)};"
-        "background-repeat:no-repeat;background-position:center;"
-        "background-size:72%;"
-    )
+    if variant == "neu":
+        checked = f"box-shadow:{v['checked_shadow']};"
+    else:
+        checked = (
+            f"background-color:{base};border-color:{base};"
+            f"background-image:{_check_icon(text)};"
+            "background-repeat:no-repeat;background-position:center;"
+            "background-size:72%;"
+        )
     return (
         "component",
         [
             ("", base_body),
+            (":focus-visible", f"box-shadow:{v['focus_shadow']};"),
             (":checked", checked),
-            (":focus-visible", f"box-shadow:0 0 0 3px {_ring(base)};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_radio_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    font = TOGGLE_FONTS.get(size, TOGGLE_FONTS["md"])
+def input_radio_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
     base_body = (
         "appearance:none;-webkit-appearance:none;box-sizing:border-box;"
         "display:inline-block;vertical-align:middle;"
-        f"font-size:{font};width:1.15em;height:1.15em;"
-        "margin:0;border:1px solid rgba(0,0,0,0.25);border-radius:50%;"
-        "background-color:#fff;cursor:pointer;outline:none;"
+        f"font-size:{scale_value('1rem')};width:1.15em;height:1.15em;"
+        f"margin:0;border:{v['border']};border-radius:50%;"
+        f"background-color:{v['background']};cursor:pointer;outline:none;"
+        f"box-shadow:{v['shadow']};{v['extra']}"
         "transition:background-color .15s,border-color .15s,box-shadow .15s;"
     )
-    checked = (
-        f"background-color:{base};border-color:{base};"
-        "box-shadow:inset 0 0 0 0.28em #fff;"
-    )
+    if variant == "neu":
+        checked = f"box-shadow:{v['checked_shadow']};"
+    else:
+        checked = (
+            f"background-color:{base};border-color:{base};"
+            "box-shadow:inset 0 0 0 0.28em #fff;"
+        )
     return (
         "component",
         [
             ("", base_body),
+            (":focus-visible", f"box-shadow:{v['focus_shadow']};"),
             (":checked", checked),
-            (":focus-visible", f"box-shadow:0 0 0 3px {_ring(base)};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_switch_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    font = TOGGLE_FONTS.get(size, TOGGLE_FONTS["md"])
+def input_switch_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    track_bg = v["background"] if variant != "normal" else "#d1d5db"
     base_body = (
         "appearance:none;-webkit-appearance:none;box-sizing:border-box;"
         "display:inline-block;vertical-align:middle;"
-        f"font-size:{font};width:2.2em;height:1.2em;"
-        "margin:0;border:none;border-radius:999px;"
-        "background-color:#d1d5db;cursor:pointer;outline:none;"
+        f"font-size:{scale_value('1rem')};width:2.2em;height:1.2em;"
+        f"margin:0;border:{v['border']};border-radius:999px;"
+        f"background-color:{track_bg};cursor:pointer;outline:none;"
         "background-image:radial-gradient(circle at center,"
         "#fff 0.44em,transparent 0.45em);"
         "background-repeat:no-repeat;background-size:0.9em 0.9em;"
         "background-position:0.15em center;"
+        f"box-shadow:{v['shadow']};{v['extra']}"
         "transition:background-color .2s ease,background-position .2s ease,"
         "box-shadow .2s ease;"
     )
+    if variant == "neu":
+        checked = (
+            "background-position:1.15em center;"
+            f"box-shadow:{v['checked_shadow']};"
+        )
+    else:
+        checked = (
+            f"background-color:{base};background-position:1.15em center;"
+        )
     return (
         "component",
         [
             ("", base_body),
-            (
-                ":checked",
-                f"background-color:{base};"
-                "background-position:1.15em center;",
-            ),
-            (":focus-visible", f"box-shadow:0 0 0 3px {_ring(base)};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            (":focus-visible", f"box-shadow:{v['focus_shadow']};"),
+            (":checked", checked),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_range_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    font = TOGGLE_FONTS.get(size, TOGGLE_FONTS["md"])
+def input_range_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    track_bg = v["background"] if variant != "normal" else "#e5e7eb"
     base_body = (
         "appearance:none;-webkit-appearance:none;width:100%;height:0.45em;"
-        f"font-size:{font};border-radius:999px;background-color:#e5e7eb;"
+        f"font-size:{scale_value('1rem')};border-radius:999px;"
+        f"border:{v['border']};background-color:{track_bg};"
+        f"box-shadow:{v['shadow']};{v['extra']}"
         "cursor:pointer;outline:none;"
     )
-    thumb = (
-        "appearance:none;-webkit-appearance:none;width:1.1em;height:1.1em;"
-        f"border-radius:50%;background-color:{base};border:2px solid #fff;"
-        "box-shadow:0 1px 3px rgba(0,0,0,0.3);cursor:pointer;"
-    )
-    moz_thumb = (
-        "width:1.1em;height:1.1em;border-radius:50%;"
-        f"background-color:{base};border:2px solid #fff;"
-        "box-shadow:0 1px 3px rgba(0,0,0,0.3);cursor:pointer;"
-    )
+    if variant == "neu":
+        thumb = (
+            "appearance:none;-webkit-appearance:none;"
+            "width:1.1em;height:1.1em;border-radius:50%;"
+            "background-color:var(--qd-surface);border:0;"
+            f"box-shadow:{v['shadow']};cursor:pointer;"
+        )
+        moz_thumb = (
+            "width:1.1em;height:1.1em;border-radius:50%;"
+            "background-color:var(--qd-surface);border:0;"
+            f"box-shadow:{v['shadow']};cursor:pointer;"
+        )
+    else:
+        thumb = (
+            "appearance:none;-webkit-appearance:none;width:1.1em;height:1.1em;"
+            f"border-radius:50%;background-color:{base};border:2px solid #fff;"
+            "box-shadow:0 1px 3px rgba(0,0,0,0.3);cursor:pointer;"
+        )
+        moz_thumb = (
+            "width:1.1em;height:1.1em;border-radius:50%;"
+            f"background-color:{base};border:2px solid #fff;"
+            "box-shadow:0 1px 3px rgba(0,0,0,0.3);cursor:pointer;"
+        )
     return (
         "component",
         [
             ("", base_body),
             ("::-webkit-slider-thumb", thumb),
             ("::-moz-range-thumb", moz_thumb),
-            (":focus-visible", f"box-shadow:0 0 0 3px {_ring(base)};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            (":focus-visible", f"box-shadow:{v['focus_shadow']};"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_file_body(value: str, size: str = "md"):
-    base, hover, _active = _color_steps(value.strip())
-    text = _contrast_text(base)
-    sizing = CONTROL_SIZES.get(size, CONTROL_SIZES["md"])
-    base_body = (
-        "display:block;width:100%;box-sizing:border-box;outline:none;"
-        f"padding:0.35em;font-size:{sizing['font']};line-height:1.4;"
-        f"border-radius:{sizing['radius']};"
-        "border:1px solid rgba(0,0,0,0.15);background-color:#fff;color:#111;"
-        "cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease;"
+def input_file_body(value: str, size: str = "md", variant: str = "normal"):
+    base, hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
     )
+    if v is None:
+        return None
+    text = _contrast_text(base)
+    sizing = {"padding": "0.35em", "font": "1rem", "radius": "0.5em"}
+    base_body = _text_control_base(
+        sizing,
+        extra=(
+            f"cursor:pointer;box-shadow:{v['shadow']};{v['extra']}"
+        ),
+        border=v["border"],
+        background=v["background"],
+        color=v["color"],
+    )
+    if variant == "neu":
+        button_bg = "var(--qd-surface)"
+        button_color = "var(--qd-fg)"
+        button_shadow = NEU_INSET_SHADOW
+        button_hover_bg = "var(--qd-surface)"
+    else:
+        button_bg = base
+        button_color = text
+        button_shadow = "none"
+        button_hover_bg = hover
     button = (
         "font:inherit;font-weight:600;margin-right:0.75em;"
         f"padding:0.4em 0.9em;border:0;border-radius:{sizing['radius']};"
-        f"background-color:{base};color:{text};cursor:pointer;"
-        "transition:background-color .15s ease;"
+        f"background-color:{button_bg};color:{button_color};cursor:pointer;"
+        f"box-shadow:{button_shadow};"
+        "transition:background-color .15s ease,box-shadow .15s ease;"
     )
     return (
         "component",
         [
             ("", base_body),
-            (":focus", f"border-color:{base};box-shadow:0 0 0 3px {_ring(base)};"),
+            (":focus", _input_focus(base, variant, v)),
             ("::file-selector-button", button),
-            ("::file-selector-button:hover", f"background-color:{hover};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            ("::file-selector-button:hover", f"background-color:{button_hover_bg};"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
 
-def input_color_body(value: str, size: str = "md"):
-    base, _hover, _active = _color_steps(value.strip())
-    sizing = CONTROL_SIZES.get(size, CONTROL_SIZES["md"])
-    radius = sizing["radius"]
+def input_color_body(value: str, size: str = "md", variant: str = "normal"):
+    base, _hover, _active = _input_base_color(value, variant)
+    v = _input_variant(
+        base,
+        variant,
+        level=size if variant == "glass" else 0,
+        mode=size if variant == "neu" else "raised",
+        neu_value=value,
+    )
+    if v is None:
+        return None
+    radius = INPUT_TEXT_SIZING["radius"]
     inner = f"calc({radius} - 0.15em)"
     base_body = (
         "appearance:none;-webkit-appearance:none;box-sizing:border-box;"
         "width:3em;height:2.4em;padding:0.15em;"
-        f"border:1px solid rgba(0,0,0,0.15);border-radius:{radius};"
-        "background-color:#fff;cursor:pointer;outline:none;"
+        f"border:{v['border']};border-radius:{radius};"
+        f"background-color:{v['background']};cursor:pointer;outline:none;"
+        f"box-shadow:{v['shadow']};{v['extra']}"
         "transition:border-color .15s ease,box-shadow .15s ease;"
     )
     return (
         "component",
         [
             ("", base_body),
-            (":focus", f"border-color:{base};box-shadow:0 0 0 3px {_ring(base)};"),
+            (":focus", _input_focus(base, variant, v)),
             ("::-webkit-color-swatch-wrapper", "padding:0;"),
             ("::-webkit-color-swatch", f"border:none;border-radius:{inner};"),
             ("::-moz-color-swatch", f"border:none;border-radius:{inner};"),
-            (":disabled", "opacity:0.55;cursor:not-allowed;"),
+            (":disabled", _input_disabled(v)),
         ],
     )
 
@@ -1252,22 +1779,34 @@ INPUT_BUILDERS = {
 
 
 def input_body(kind: str, value: str, size: str = "md"):
-    builder = INPUT_BUILDERS.get(kind)
-    return builder(value, size) if builder else None
+    variant = "normal"
+    base_kind = kind
+    if kind.endswith("-glass"):
+        base_kind = kind[:-6]
+        variant = "glass"
+    elif kind.endswith("-neu"):
+        base_kind = kind[:-4]
+        variant = "neu"
+    builder = INPUT_BUILDERS.get(base_kind)
+    if not builder:
+        return None
+    if variant == "normal":
+        return builder(value, size)
+    return builder(value, size, variant)
 
 
 # --- layout & box ----------------------------------------------------------
 def inset_body(value: str) -> str:
     parts = [part.strip() for part in value.split("|") if part.strip()]
-    return f"inset:{' '.join(parts)};"
+    return f"inset:{' '.join(scale_value(part) for part in parts)};"
 
 
 def inset_axis_body(axis: str, value: str) -> str:
     parts = [part.strip() for part in value.split("|") if part.strip()]
     if not parts:
         return None
-    first = parts[0]
-    second = parts[-1]
+    first = scale_value(parts[0])
+    second = scale_value(parts[-1])
     if axis == "x":
         return f"left:{first};right:{second};"
     return f"top:{first};bottom:{second};"
@@ -1366,7 +1905,7 @@ def clip_body(value: str):
 def divide_body(side: str, value: str):
     """Border between children: ``divide=1px|slate-6``."""
     parts = [part.strip() for part in value.split("|") if part.strip()]
-    width = parts[0] if parts else "1px"
+    width = scale_value(parts[0]) if parts else scale_value("1px")
     color = resolve_color(parts[1]) if len(parts) > 1 else "currentColor"
     return (
         "component",
@@ -1383,8 +1922,70 @@ def ring_body(value: str) -> str:
         if is_color(part):
             color = resolve_color(part)
         elif is_length(part):
-            width = part
+            width = scale_value(part)
     return f"box-shadow:0 0 0 {width} {color};"
+
+
+RULE_STYLE_ALIASES = {
+    "dash": "dashed",
+    "dot": "dotted",
+}
+
+
+def rule_body(axis: str, value: str) -> str:
+    """Horizontal/vertical rule: ``thickness|length|color|style``.
+
+    ``hr`` draws a top border on a block of the given width; ``vr`` draws a
+    left border on a block of the given height. Parts are detected, so they
+    may appear in any order and any tail may be omitted.
+    """
+    thickness = "1px"
+    length = "100%"
+    color = resolve_color("line")
+    style = "solid"
+    lengths = []
+    for part in (p.strip() for p in value.split("|") if p.strip()):
+        part = RULE_STYLE_ALIASES.get(part, part)
+        if is_color(part):
+            color = resolve_color(part)
+        elif part in BORDER_STYLES:
+            style = part
+        elif is_length(part):
+            lengths.append(part)
+    if lengths:
+        thickness = lengths[0]
+    if len(lengths) > 1:
+        length = lengths[1]
+    thickness = scale_value(thickness)
+    length = scale_value(length)
+
+    if style == "solid":
+        if axis == "h":
+            return (
+                f"width:{length};height:{thickness};border:0;"
+                f"background-color:{color};"
+            )
+        return (
+            f"height:{length};width:{thickness};border:0;"
+            f"background-color:{color};"
+        )
+    if axis == "h":
+        return (
+            f"width:{length};border-width:0;border-style:none;"
+            f"border-top:{thickness} {style} {color};"
+        )
+    return (
+        f"height:{length};width:0;border-width:0;border-style:none;"
+        f"border-left:{thickness} {style} {color};"
+    )
+
+
+def rule_gradient_body(axis: str, value: str) -> str:
+    """Override an ``hr``/``vr`` color with a gradient (painted as background)."""
+    gradient = gradient_value(value)
+    if gradient is None:
+        return None
+    return f"background-image:{gradient};"
 
 
 def border_spacing_body(value: str) -> str:
@@ -1409,7 +2010,8 @@ def table_body(value: str):
         [
             (
                 "",
-                "width:100%;border-collapse:collapse;font-size:0.95rem;"
+                "width:100%;border-collapse:collapse;"
+                f"font-size:{scale_value('0.95rem')};"
                 "overflow:hidden;",
             ),
             (
@@ -1461,7 +2063,7 @@ def table_size_body(value: str):
     return (
         "component",
         [
-            ("", f"font-size:{sizing['font']};"),
+            ("", f"font-size:{scale_value(sizing['font'])};"),
             (" th", f"padding:{sizing['padding']};"),
             (" td", f"padding:{sizing['padding']};"),
         ],
@@ -1470,7 +2072,10 @@ def table_size_body(value: str):
 
 def space_body(side: str, value: str):
     """Margin between children (works on any container, unlike ``gap``)."""
-    return ("component", [("> * + *", f"margin-{side}:{value.strip()};")])
+    return (
+        "component",
+        [("> * + *", f"margin-{side}:{scale_value(value.strip())};")],
+    )
 
 
 def reader_body(value: str):
@@ -1486,5 +2091,222 @@ def reader_body(value: str):
             "overflow:visible;clip:auto;white-space:normal;border:0;"
         )
     return None
+
+
+def circle_body(value: str):
+    raw = value.strip()
+    if raw == "auto":
+        return (
+            "aspect-ratio:1/1;border-radius:50%;overflow:hidden;"
+            "display:inline-flex;align-items:center;justify-content:center;"
+            "text-align:center;object-fit:cover;"
+        )
+    if not is_length(raw):
+        return None
+    size = scale_value(_length_px(raw))
+    return (
+        f"width:{size};height:{size};aspect-ratio:1/1;"
+        "border-radius:50%;overflow:hidden;"
+        "display:inline-flex;align-items:center;justify-content:center;"
+        "text-align:center;object-fit:cover;"
+    )
+
+
+POPUP_POSITIONS = {
+    "top": ("top", "center"),
+    "bottom": ("bottom", "center"),
+    "left": ("left", "center"),
+    "right": ("right", "center"),
+    "start-start": ("top", "start"),
+    "start-center": ("left", "center"),
+    "start-end": ("bottom", "start"),
+    "center-start": ("top", "center"),
+    "center-end": ("bottom", "center"),
+    "end-start": ("top", "end"),
+    "end-center": ("right", "center"),
+    "end-end": ("bottom", "end"),
+    "start-top": ("top", "start"),
+    "center-top": ("top", "center"),
+    "end-top": ("top", "end"),
+    "start-bottom": ("bottom", "start"),
+    "center-bottom": ("bottom", "center"),
+    "end-bottom": ("bottom", "end"),
+}
+
+
+def popup_body(value: str):
+    position = POPUP_POSITIONS.get(value.strip())
+    if position is None:
+        return None
+    edge, align = position
+    size = f"var(--qd-popup-size,{scale_value('0.6rem')})"
+    offset = f"var(--qd-popup-offset,{scale_value('0.75rem')})"
+    half = f"calc({size} * -0.5)"
+    if edge == "top":
+        if align == "start":
+            place = f"top:{half};left:{offset};"
+        elif align == "end":
+            place = f"top:{half};right:{offset};"
+        else:
+            place = f"top:{half};left:calc(50% - {size} / 2);"
+    elif edge == "bottom":
+        if align == "start":
+            place = f"bottom:{half};left:{offset};"
+        elif align == "end":
+            place = f"bottom:{half};right:{offset};"
+        else:
+            place = f"bottom:{half};left:calc(50% - {size} / 2);"
+    elif edge == "left":
+        place = f"left:{half};top:calc(50% - {size} / 2);"
+    else:
+        place = f"right:{half};top:calc(50% - {size} / 2);"
+    triangle = (
+        'content:"";position:absolute;pointer-events:none;'
+        f"width:{size};height:{size};background-color:inherit;"
+        f"transform:rotate(45deg);{place}"
+    )
+    return (
+        "component",
+        [
+            ("", "position:relative;"),
+            ("::before", triangle),
+        ],
+    )
+
+
+def mask_body(value: str) -> str:
+    """``mask=<url>`` -> paint the element's background through an image mask."""
+    url = value.strip()
+    return (
+        f'-webkit-mask-image:url("{url}");mask-image:url("{url}");'
+        "-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;"
+        "-webkit-mask-position:center;mask-position:center;"
+        "-webkit-mask-size:contain;mask-size:contain;"
+    )
+
+
+def svg_url_body(value: str) -> str:
+    """``svg-url=<url>`` -> an SVG icon rendered as a mask tinted by currentColor."""
+    url = value.strip()
+    return (
+        "display:inline-block;background-color:currentColor;"
+        f'-webkit-mask-image:url("{url}");mask-image:url("{url}");'
+        "-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;"
+        "-webkit-mask-position:center;mask-position:center;"
+        "-webkit-mask-size:contain;mask-size:contain;"
+        "width:1em;height:1em;"
+    )
+
+
+def svg_color_body(value: str) -> str:
+    """``svg-color=<url|var(...)|*>`` -> a colorable mask icon.
+
+    ``*`` / ``1`` uses ``var(--svg-url)`` so the icon URL can be supplied
+    dynamically via inline style. A ``var(...)`` value is used as-is; anything
+    else is treated as a URL.
+    """
+    raw = value.strip()
+    if raw in ("*", "1", "all"):
+        image = "var(--svg-url)"
+    elif raw.startswith("var("):
+        image = raw
+    else:
+        image = f'url("{raw}")'
+    return (
+        "display:inline-block;background-color:currentColor;"
+        f"-webkit-mask-image:{image};mask-image:{image};"
+        "-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;"
+        "-webkit-mask-position:center;mask-position:center;"
+        "-webkit-mask-size:contain;mask-size:contain;"
+        "width:1em;height:1em;"
+    )
+
+
+def svg_size_body(value: str):
+    """``svg-size=<n>`` or ``svg-size=<w>&<h>`` -> width and height together."""
+    parts = [part.strip() for part in re.split(r"[&|]", value) if part.strip()]
+    if len(parts) == 1:
+        size = scale_value(parts[0])
+        return f"width:{size};height:{size};"
+    if len(parts) != 2:
+        return None
+    return (
+        f"width:{scale_value(parts[0])};"
+        f"height:{scale_value(parts[1])};"
+    )
+
+
+TRANSITION_PRESETS = {
+    "none": "none",
+    "fast": "all 150ms ease",
+    "normal": "all 200ms ease",
+    "slow": "all 300ms ease",
+    "all": "all 200ms ease",
+    "colors": (
+        "color 200ms ease,background-color 200ms ease,"
+        "border-color 200ms ease,box-shadow 200ms ease"
+    ),
+    "transform": (
+        "transform 200ms ease,scale 200ms ease,"
+        "rotate 200ms ease,translate 200ms ease"
+    ),
+    "scale": "scale 200ms ease",
+    "rotate": "rotate 200ms ease",
+    "translate": "translate 200ms ease",
+    "shadow": "box-shadow 200ms ease",
+    "opacity": "opacity 200ms ease",
+}
+
+TRANSITION_PROPERTY_ALIASES = {
+    "bg": "background-color",
+    "t": "color",
+    "sh": "box-shadow",
+    "br": "border-radius",
+}
+
+TRANSITION_TIME_RE = re.compile(r"^-?\d+(\.\d+)?(ms|s)$")
+
+
+def transition_body(value: str):
+    raw = value.strip()
+    if raw in TRANSITION_PRESETS:
+        return f"transition:{TRANSITION_PRESETS[raw]};"
+    layers = []
+    for layer in raw.split(";"):
+        layer = layer.strip()
+        if not layer:
+            continue
+        parts = [part.strip() for part in layer.split("|")]
+        if len(parts) == 1:
+            first = parts[0]
+            if TRANSITION_TIME_RE.match(first):
+                layers.append(f"all {first} ease")
+            else:
+                prop = TRANSITION_PROPERTY_ALIASES.get(first, first)
+                layers.append(_transition_layer(prop, "200ms", "ease", ""))
+            continue
+        if len(parts) > 4:
+            return None
+        prop = TRANSITION_PROPERTY_ALIASES.get(parts[0], parts[0])
+        duration = parts[1] if len(parts) > 1 and parts[1] else "200ms"
+        easing = parts[2] if len(parts) > 2 and parts[2] else "ease"
+        delay = parts[3] if len(parts) > 3 and parts[3] else ""
+        layers.append(_transition_layer(prop, duration, easing, delay))
+    if not layers:
+        return None
+    return f"transition:{','.join(layers)};"
+
+
+def _transition_layer(prop: str, duration: str, easing: str, delay: str):
+    if prop == "transform":
+        props = ["transform", "scale", "rotate", "translate"]
+    elif prop == "colors":
+        props = ["color", "background-color", "border-color", "box-shadow"]
+    else:
+        props = [prop]
+    suffix = f" {delay}" if delay else ""
+    return ",".join(
+        f"{name} {duration} {easing}{suffix}" for name in props
+    )
 
 

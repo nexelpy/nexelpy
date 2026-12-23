@@ -104,13 +104,13 @@ class LayoutTests(unittest.TestCase):
 
 class TextExtraTests(unittest.TestCase):
     def test_truncate_clamp_selection_columns(self):
-        self.assertIn("text-overflow:ellipsis", rule("text-truncate=1"))
-        self.assertIn("-webkit-line-clamp:2", rule("text-clamp=2"))
-        self.assertIn("::selection", rule("text-selection=blue-5"))
-        self.assertIn("columns:2", rule("text-column=2"))
-        self.assertIn("text-orientation:mixed", rule("text-orient=mixed"))
-        self.assertIn("font-variant-numeric:tabular-nums", rule("text-numeric=tabular-nums"))
-        self.assertIn("font-feature-settings:smcp", rule("text-feature=smcp"))
+        self.assertIn("text-overflow:ellipsis", rule("t-truncate=1"))
+        self.assertIn("-webkit-line-clamp:2", rule("t-clamp=2"))
+        self.assertIn("::selection", rule("t-selection=blue-5"))
+        self.assertIn("columns:2", rule("t-column=2"))
+        self.assertIn("text-orientation:mixed", rule("t-orient=mixed"))
+        self.assertIn("font-variant-numeric:tabular-nums", rule("t-numeric=tabular-nums"))
+        self.assertIn("font-feature-settings:smcp", rule("t-feature=smcp"))
 
 
 class FilterExtraTests(unittest.TestCase):
@@ -122,10 +122,46 @@ class FilterExtraTests(unittest.TestCase):
 
 class ComponentTests(unittest.TestCase):
     def test_buttons(self):
-        for token in ("btn=blue-8", "btn-sm=blue-8", "btn-glass=blue-8"):
+        for token in ("btn=blue-8", "btn-glass=blue-8", "btn-neu=3"):
             out = rule(token)
             self.assertIn("display:inline-flex", out, token)
-            self.assertIn("background-color:", out, token)
+
+    def test_button_size_and_hover(self):
+        out = rule("btn=blue-8")
+        self.assertIn("font-size:1rem", out)
+        self.assertIn("padding:0.45em 0.9em", out)
+        self.assertNotIn("transform", out)
+        self.assertIn("font-size:1.2rem", rule("btn-size=1.2rem"))
+        self.assertIn("font-size:14px", rule("btn-size=14px"))
+
+    def test_glass_button_levels(self):
+        base = rule("btn-glass=blue-8")
+        self.assertIn("background-color:transparent", base)
+        self.assertNotIn("backdrop-filter", base)
+        self.assertIn("border:1px solid rgb(", base)
+        level = rule("btn-glass-5=blue-8")
+        self.assertIn("backdrop-filter:blur(", level)
+        self.assertIn("saturate(150%)", level)
+        self.assertIn("background-color:rgba(", level)
+        self.assertIn(":hover{background-color:rgba(", level)
+        self.assertIn("color:rgb(", level.split(":hover", 1)[1])
+
+    def test_neu_button_variants(self):
+        raised = rule("btn-neu=3")
+        self.assertIn("background-color:transparent", raised)
+        self.assertIn("var(--qd-neu-shadow)", raised)
+        self.assertIn("var(--qd-neu-highlight)", raised)
+        self.assertIn("--qd-neu-d:3px", raised)
+        self.assertIn(
+            "box-shadow:var(--qd-neu-d) var(--qd-neu-d) "
+            "calc(var(--qd-neu-d) * 2)",
+            raised,
+        )
+        inset = rule("btn-neu-inset=3")
+        self.assertIn("box-shadow:inset var(--qd-neu-d)", inset)
+        self.assertIn("--qd-neu-d:1rem", rule("btn-neu=1rem"))
+        self.assertEqual(rule("btn-neu-raised=3"), "")
+        self.assertNotIn("transform", raised)
 
     def test_inputs(self):
         for token in (
@@ -156,10 +192,10 @@ class FlexExtraTests(unittest.TestCase):
 
 class RadiusAndTablePropTests(unittest.TestCase):
     def test_corner_radii(self):
-        self.assertIn("border-top-left-radius:4px", rule("radius-tl=4px"))
-        self.assertIn("border-top-right-radius:4px", rule("radius-tr=4px"))
-        self.assertIn("border-bottom-right-radius:4px", rule("radius-br=4px"))
-        self.assertIn("border-bottom-left-radius:4px", rule("radius-bl=4px"))
+        self.assertIn("border-top-left-radius:4px", rule("br-tl=4px"))
+        self.assertIn("border-top-right-radius:4px", rule("br-tr=4px"))
+        self.assertIn("border-bottom-right-radius:4px", rule("br-br=4px"))
+        self.assertIn("border-bottom-left-radius:4px", rule("br-bl=4px"))
 
     def test_table_properties(self):
         self.assertIn("table-layout:fixed", rule("table-layout=fixed"))

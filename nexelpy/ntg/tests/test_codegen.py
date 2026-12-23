@@ -1,7 +1,7 @@
 import pytest
 
 from ntg.codegen import generate
-from ntg.errors import NtgBuildError
+from ntg.errors import NtgBuildError, NtgSyntaxError
 from ntg.parser import parse
 from ntg.api import build_source
 
@@ -12,6 +12,7 @@ def compile_ntg(text, name="new"):
 
 def test_full_example():
     source = (
+        'Plugin:()\n'
         'section(class="bg-red"):\n'
         "    h2: this is h2\n"
         "    p: this is p\n"
@@ -75,6 +76,7 @@ def test_invalid_function_name_raises():
 
 def test_colon_attributes_shape_output():
     source = (
+        'Plugin:()\n'
         'section:(Class="bg-red"):\n'
         "    h2: hello\n"
         "    li: a\n"
@@ -136,13 +138,50 @@ def test_function_signature_from_params():
     assert 'async def indexNTG(lang, username="alex"):' in result
 
 
-def test_no_params_keeps_empty_signature():
+def test_no_params_defaults_to_widget():
     result = generate(parse("p: x\n"), "new")
+    assert "def new(view):" in result
+    assert "    x = view\n" in result
+    assert "    return x\n" in result
+    assert "from nexelpy import Plugin" not in result
+
+
+def test_plugin_without_params_keeps_async_signature():
+    result = generate(parse("Plugin:\np: x\n"), "new")
     assert "async def new():" in result
+    assert "    x = Plugin(__file__)\n" in result
+    assert "    return x.RESPONSE()\n" in result
+
+
+def test_widget_header_prepends_view_parameter():
+    source = 'Widget:(lang, count=2)\nsection:\n    p: x\n'
+    result = generate(parse(source), "page")
+    assert "def page(view, lang, count=2):" in result
+    assert "    x = view\n" in result
+    assert "    return x\n" in result
+    assert "from nexelpy import Plugin" not in result
+
+
+def test_widget_header_without_params():
+    source = "Widget:\np: x\n"
+    result = generate(parse(source), "page")
+    assert "def page(view):" in result
+
+
+def test_widget_header_without_colon():
+    source = "Widget(lang)\np: x\n"
+    result = generate(parse(source), "page")
+    assert "def page(view, lang):" in result
+
+
+def test_widget_rejects_view_parameter_name():
+    with pytest.raises(NtgSyntaxError):
+        parse("Widget:(view)\np: x\n")
 
 
 def test_widget_definition_is_emitted_above_render_function():
     source = (
+        "Plugin:()\n"
         "def some_tag(a,b):\n"
         "    div:\n"
         "        h1: this is title {a}\n"
@@ -288,6 +327,7 @@ def test_quoted_text_interpolates_as_fstring():
 
 def test_raw_python_line_passthrough():
     source = (
+        "Plugin:()\n"
         'h1:"this is h1"\n'
         "number=5\n"
         "if number > 5:\n"

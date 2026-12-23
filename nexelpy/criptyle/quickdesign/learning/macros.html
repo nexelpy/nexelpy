@@ -46,7 +46,7 @@
     </div>
     <pre><code>__QDvar__ = {&#x27;@color1&#x27;: &#x27;#fff&#x27;, &#x27;@size1&#x27;: &#x27;27px&#x27;}
 
-x.h1(&#x27;سلام&#x27;, Class=&#x27;text=@color1&#x27;)
+x.h1(&#x27;سلام&#x27;, Class=&#x27;t=@color1&#x27;)
 x.div(Class=&#x27;p=@size1&#x27;)</code></pre>
   </div>
 </div>
@@ -65,7 +65,7 @@ x.div(Class=&#x27;p=@size1&#x27;)</code></pre>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
     <pre><code>__QDmacro__ = {
-    &#x27;@@btn&#x27;: &#x27;bg=red-4 text=red-20 hover:bg=red-6 p=12px radius=8px&#x27;,
+    &#x27;@@btn&#x27;: &#x27;bg=red-4 t=red-20 hover:bg=red-6 p=12px br=8px&#x27;,
 }
 
 x.button(&#x27;برو&#x27;, Class=&#x27;@@btn&#x27;)
@@ -109,7 +109,7 @@ x.div(Class=&#x27;p=2 @@btn m=1&#x27;)   # کلاس‌های اضافه کنار
     </div>
     <pre><code>Quickdesign(
     __file__,
-    macros={&#x27;@@card&#x27;: &#x27;bg=surface border=line radius=12px p=16px&#x27;},
+    macros={&#x27;@@card&#x27;: &#x27;bg=surface border=line br=12px p=16px&#x27;},
     variables={&#x27;@gap&#x27;: &#x27;16px&#x27;},
     dark={&#x27;surface&#x27;: &#x27;slate-18&#x27;},
     preflight=True,

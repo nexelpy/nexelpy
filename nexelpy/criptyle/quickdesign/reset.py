@@ -68,7 +68,7 @@ def properties_for(name: str):
     if kind == "border-prop":
         return list(spec[1]) if isinstance(spec[1], tuple) else [spec[1]]
     if kind == "shadow-part":
-        return ["box-shadow" if spec[1].startswith("--qd-shadow")
+        return ["box-shadow" if spec[1].startswith("--qd-sh")
                 else "text-shadow"]
     if kind == "shadow":
         return ["box-shadow"]

@@ -130,7 +130,34 @@ def test_function_parameters():
     nodes = parse('Plugin:(lang, username="alex")\n\nsection:\n    p: x\n')
     assert isinstance(nodes[0], Params)
     assert nodes[0].raw == 'lang, username="alex"'
+    assert nodes[0].kind == "plugin"
     assert nodes[1].name == "section"
+
+
+def test_widget_header_parameters():
+    nodes = parse('Widget:(lang, count=2)\nsection:\n    p: x\n')
+    assert isinstance(nodes[0], Params)
+    assert nodes[0].raw == "lang, count=2"
+    assert nodes[0].kind == "widget"
+
+
+def test_widget_header_without_colon():
+    nodes = parse("Widget(lang)\nsection:\n    p: x\n")
+    assert isinstance(nodes[0], Params)
+    assert nodes[0].raw == "lang"
+    assert nodes[0].kind == "widget"
+
+
+def test_widget_header_without_params():
+    nodes = parse("Widget:\nsection:\n    p: x\n")
+    assert isinstance(nodes[0], Params)
+    assert nodes[0].raw == ""
+    assert nodes[0].kind == "widget"
+
+
+def test_widget_header_rejects_reserved_view_param():
+    with pytest.raises(NtgSyntaxError):
+        parse("Widget:(view)\nsection:\n    p: x\n")
 
 
 def test_function_parameters_without_defaults():
@@ -329,3 +356,14 @@ def test_inline_raw_code_does_not_swallow_next_definition():
     assert nodes[0].name == "code"
     assert nodes[0].text == "<h1 id=1>x</h1>"
     assert isinstance(nodes[1], FuncDef)
+
+
+def test_widget_call_requires_parentheses():
+    with pytest.raises(NtgSyntaxError):
+        parse("def d1():\n    p: x\n\nd1:\n    p: y\n")
+
+
+def test_widget_call_with_parentheses_is_a_block():
+    nodes = parse("def d1():\n    p: x\n\nd1():\n    p: y\n")
+    assert nodes[1].name == "d1"
+    assert nodes[1].children[0].name == "p"

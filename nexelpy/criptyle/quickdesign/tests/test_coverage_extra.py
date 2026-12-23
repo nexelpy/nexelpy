@@ -97,8 +97,8 @@ class RendererTests(unittest.TestCase):
 
 
 class ThemeAndPathTests(unittest.TestCase):
-    def test_merge_dark_prefixes(self):
-        merged = _merge_dark({"@surface": "slate-18", "--qd-bg": "slate-20"})
+    def test_merge_dark_custom_property_prefix(self):
+        merged = _merge_dark({"surface": "slate-18", "--qd-bg": "slate-20"})
         self.assertEqual(merged["surface"], "slate-18")
         self.assertEqual(merged["bg"], "slate-20")
 

@@ -6,6 +6,7 @@ from .codegen import function_name_for, generate, has_highlighted_code
 from .css import build_css, css_path_for, parse_colors, relative_href, write_css
 from .errors import NtgBuildError
 from .parser import parse
+from .search import collect_search_entries
 
 
 def build_source(
@@ -14,8 +15,11 @@ def build_source(
     colors=None,
     css_href=None,
     write_css_file=True,
+    search_entries=None,
 ) -> str:
     nodes = parse(text, path=path)
+    if search_entries is not None and path is not None:
+        search_entries.extend(collect_search_entries(nodes, path))
     function_name = function_name_for(path) if path is not None else "render"
     _, class_colors = parse_colors(colors)
     if has_highlighted_code(nodes):

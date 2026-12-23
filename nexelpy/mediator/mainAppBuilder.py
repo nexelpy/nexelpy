@@ -56,7 +56,13 @@ class MainAppBuilder(Starlette):
         self.sitemap_entries: list[dict] = []
 
         # ---------- 2. Detect parent vs child ----------
-        is_direct_run = sys.argv[0].endswith(".py")
+        try:
+            is_direct_run = (
+                bool(sys.argv)
+                and Path(sys.argv[0]).resolve() == Path(self.file).resolve()
+            )
+        except (OSError, IndexError):
+            is_direct_run = False
         self._is_parent = is_direct_run and not Reloader.is_child()
 
         # ---------- 3. Secret Key & Branding & Node ----------

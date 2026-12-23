@@ -19,9 +19,11 @@ Kind reference
 # --- color receivers -------------------------------------------------------
 COLOR_UTILITIES = {
     "bg": "background-color",
-    "text": "color",
+    "t": "color",
     "fill": "fill",
     "stroke": "stroke",
+    "svg-fill": "background-color",
+    "svg-stroke": "background-color",
     "caret": "caret-color",
     "accent": "accent-color",
 }
@@ -30,8 +32,12 @@ COLOR_UTILITIES = {
 SIZE_UTILITIES = {
     "w": "width",
     "h": "height",
+    "svg-w": "width",
+    "svg-h": "height",
     "mw": "max-width",
     "mh": "max-height",
+    "max-w": "max-width",
+    "max-h": "max-height",
     "min-w": "min-width",
     "min-h": "min-height",
     "m": "margin",
@@ -44,7 +50,19 @@ SIZE_UTILITIES = {
     "pr": "padding-right",
     "pb": "padding-bottom",
     "pl": "padding-left",
-    "radius": "border-radius",
+    "br": "border-radius",
+    "btn-size": "font-size",
+    "input-text-size": "font-size",
+    "input-area-size": "font-size",
+    "input-select-size": "font-size",
+    "input-check-size": "font-size",
+    "input-radio-size": "font-size",
+    "input-switch-size": "font-size",
+    "input-range-size": "font-size",
+    "input-file-size": "font-size",
+    "input-color-size": "font-size",
+    "popup-size": "--qd-popup-size",
+    "popup-offset": "--qd-popup-offset",
     "outline-offset": "outline-offset",
     "gap": "gap",
     "gap-x": "column-gap",
@@ -61,6 +79,10 @@ MULTI_UTILITIES = {
     "my": ("margin-top", "margin-bottom"),
     "px": ("padding-left", "padding-right"),
     "py": ("padding-top", "padding-bottom"),
+    "br-b": ("border-bottom-left-radius", "border-bottom-right-radius"),
+    "br-t": ("border-top-left-radius", "border-top-right-radius"),
+    "br-r": ("border-top-right-radius", "border-bottom-right-radius"),
+    "br-l": ("border-top-left-radius", "border-bottom-left-radius"),
 }
 
 # --- border-like utilities (color / width / compact width|style|color) ------
@@ -100,9 +122,8 @@ for _side, _props in _BORDER_SIDES.items():
         _names = tuple(f"{prop}-{_part}" for prop in _props)
         _spec = _names[0] if len(_names) == 1 else _names
         # Canonical form keeps the side at the end (border-width-t), matching
-        # text-shadow-x. The older border-t-width form stays as an alias.
+        # text-shadow-x.
         BORDER_PROP_UTILITIES[f"border-{_part}-{_side}"] = _spec
-        BORDER_PROP_UTILITIES[f"border-{_side}-{_part}"] = _spec
 
 # --- shadow component utilities -------------------------------------------
 # CSS has no box-shadow/text-shadow longhands, so each utility sets one
@@ -110,68 +131,68 @@ for _side, _props in _BORDER_SIDES.items():
 # composed declaration is identical in every rule, class order does not
 # matter.
 SHADOW_UTILITIES = {
-    "shadow-x": (
+    "sh-x": (
         "shadow-part",
-        "--qd-shadow-x",
-        "box-shadow:var(--qd-shadow-x,0) var(--qd-shadow-y,4px) "
-        "var(--qd-shadow-blur,8px) var(--qd-shadow-spread,0) "
-        "var(--qd-shadow-color,rgba(0,0,0,0.15));",
+        "--qd-sh-x",
+        "box-shadow:var(--qd-sh-x,0) var(--qd-sh-y,4px) "
+        "var(--qd-sh-blur,8px) var(--qd-sh-spread,0) "
+        "var(--qd-sh-color,rgba(0,0,0,0.15));",
     ),
-    "shadow-y": (
+    "sh-y": (
         "shadow-part",
-        "--qd-shadow-y",
-        "box-shadow:var(--qd-shadow-x,0) var(--qd-shadow-y,4px) "
-        "var(--qd-shadow-blur,8px) var(--qd-shadow-spread,0) "
-        "var(--qd-shadow-color,rgba(0,0,0,0.15));",
+        "--qd-sh-y",
+        "box-shadow:var(--qd-sh-x,0) var(--qd-sh-y,4px) "
+        "var(--qd-sh-blur,8px) var(--qd-sh-spread,0) "
+        "var(--qd-sh-color,rgba(0,0,0,0.15));",
     ),
-    "shadow-blur": (
+    "sh-blur": (
         "shadow-part",
-        "--qd-shadow-blur",
-        "box-shadow:var(--qd-shadow-x,0) var(--qd-shadow-y,4px) "
-        "var(--qd-shadow-blur,8px) var(--qd-shadow-spread,0) "
-        "var(--qd-shadow-color,rgba(0,0,0,0.15));",
+        "--qd-sh-blur",
+        "box-shadow:var(--qd-sh-x,0) var(--qd-sh-y,4px) "
+        "var(--qd-sh-blur,8px) var(--qd-sh-spread,0) "
+        "var(--qd-sh-color,rgba(0,0,0,0.15));",
     ),
-    "shadow-spread": (
+    "sh-spread": (
         "shadow-part",
-        "--qd-shadow-spread",
-        "box-shadow:var(--qd-shadow-x,0) var(--qd-shadow-y,4px) "
-        "var(--qd-shadow-blur,8px) var(--qd-shadow-spread,0) "
-        "var(--qd-shadow-color,rgba(0,0,0,0.15));",
+        "--qd-sh-spread",
+        "box-shadow:var(--qd-sh-x,0) var(--qd-sh-y,4px) "
+        "var(--qd-sh-blur,8px) var(--qd-sh-spread,0) "
+        "var(--qd-sh-color,rgba(0,0,0,0.15));",
     ),
-    "shadow-color": (
+    "sh-color": (
         "shadow-part",
-        "--qd-shadow-color",
-        "box-shadow:var(--qd-shadow-x,0) var(--qd-shadow-y,4px) "
-        "var(--qd-shadow-blur,8px) var(--qd-shadow-spread,0) "
-        "var(--qd-shadow-color,rgba(0,0,0,0.15));",
+        "--qd-sh-color",
+        "box-shadow:var(--qd-sh-x,0) var(--qd-sh-y,4px) "
+        "var(--qd-sh-blur,8px) var(--qd-sh-spread,0) "
+        "var(--qd-sh-color,rgba(0,0,0,0.15));",
     ),
-    "text-shadow-x": (
+    "t-shadow-x": (
         "shadow-part",
-        "--qd-text-shadow-x",
-        "text-shadow:var(--qd-text-shadow-x,0) "
-        "var(--qd-text-shadow-y,1px) var(--qd-text-shadow-blur,2px) "
-        "var(--qd-text-shadow-color,rgba(0,0,0,0.35));",
+        "--qd-t-shadow-x",
+        "text-shadow:var(--qd-t-shadow-x,0) "
+        "var(--qd-t-shadow-y,1px) var(--qd-t-shadow-blur,2px) "
+        "var(--qd-t-shadow-color,rgba(0,0,0,0.35));",
     ),
-    "text-shadow-y": (
+    "t-shadow-y": (
         "shadow-part",
-        "--qd-text-shadow-y",
-        "text-shadow:var(--qd-text-shadow-x,0) "
-        "var(--qd-text-shadow-y,1px) var(--qd-text-shadow-blur,2px) "
-        "var(--qd-text-shadow-color,rgba(0,0,0,0.35));",
+        "--qd-t-shadow-y",
+        "text-shadow:var(--qd-t-shadow-x,0) "
+        "var(--qd-t-shadow-y,1px) var(--qd-t-shadow-blur,2px) "
+        "var(--qd-t-shadow-color,rgba(0,0,0,0.35));",
     ),
-    "text-shadow-blur": (
+    "t-shadow-blur": (
         "shadow-part",
-        "--qd-text-shadow-blur",
-        "text-shadow:var(--qd-text-shadow-x,0) "
-        "var(--qd-text-shadow-y,1px) var(--qd-text-shadow-blur,2px) "
-        "var(--qd-text-shadow-color,rgba(0,0,0,0.35));",
+        "--qd-t-shadow-blur",
+        "text-shadow:var(--qd-t-shadow-x,0) "
+        "var(--qd-t-shadow-y,1px) var(--qd-t-shadow-blur,2px) "
+        "var(--qd-t-shadow-color,rgba(0,0,0,0.35));",
     ),
-    "text-shadow-color": (
+    "t-shadow-color": (
         "shadow-part",
-        "--qd-text-shadow-color",
-        "text-shadow:var(--qd-text-shadow-x,0) "
-        "var(--qd-text-shadow-y,1px) var(--qd-text-shadow-blur,2px) "
-        "var(--qd-text-shadow-color,rgba(0,0,0,0.35));",
+        "--qd-t-shadow-color",
+        "text-shadow:var(--qd-t-shadow-x,0) "
+        "var(--qd-t-shadow-y,1px) var(--qd-t-shadow-blur,2px) "
+        "var(--qd-t-shadow-color,rgba(0,0,0,0.35));",
     ),
     "ring-width": (
         "shadow-part",
@@ -236,69 +257,72 @@ DISPLAY_UTILITIES = {
 
 # --- typography ------------------------------------------------------------
 TYPOGRAPHY_UTILITIES = {
-    "text": ("text-short",),
-    "text-font": ("size", "font-family"),
-    "text-size": ("size", "font-size"),
-    "text-weight": ("size", "font-weight"),
-    "text-style": ("size", "font-style"),
-    "text-variant": ("size", "font-variant"),
-    "text-stretch": ("size", "font-stretch"),
-    "text-leading": ("size", "line-height"),
-    "text-tracking": ("size", "letter-spacing"),
-    "text-word-spacing": ("size", "word-spacing"),
-    "text-align": ("text-align",),
-    "text-align-x": ("size", "text-align"),
-    "text-align-y": ("valign",),
-    "text-align-last": ("size", "text-align-last"),
-    "text-valign": ("valign",),
-    "text-indent": ("size", "text-indent"),
-    "text-transform": ("size", "text-transform"),
-    "text-decoration": ("text-decoration",),
-    "text-decoration-line": ("size", "text-decoration-line"),
-    "text-decoration-style": ("size", "text-decoration-style"),
-    "text-decoration-color": ("color", "text-decoration-color"),
-    "text-decoration-thickness": ("size", "text-decoration-thickness"),
-    "text-underline": ("text-underline",),
-    "text-underline-position": ("size", "text-underline-position"),
-    "text-underline-color": ("color", "text-decoration-color"),
-    "text-underline-offset": ("size", "text-underline-offset"),
-    "text-overflow": ("size", "text-overflow"),
-    "text-white-space": ("size", "white-space"),
-    "text-break": ("size", "word-break"),
-    "text-wrap": ("size", "text-wrap"),
-    "text-overflow-wrap": ("size", "overflow-wrap"),
-    "text-hyphens": ("size", "hyphens"),
-    "text-dir": ("size", "direction"),
-    "text-bidi": ("size", "unicode-bidi"),
-    "text-writing": ("size", "writing-mode"),
-    "text-color": ("color", "color"),
-    "text-shadow": ("text-shadow",),
-    "text-rendering": ("size", "text-rendering"),
-    "text-feature": ("size", "font-feature-settings"),
-    "text-tab": ("size", "tab-size"),
-    "text-truncate": ("truncate",),
-    "text-clamp": ("clamp",),
-    "text-selection": ("selection",),
-    "text-numeric": ("size", "font-variant-numeric"),
-    "text-column": ("columns",),
-    "text-column-count": ("size", "column-count"),
-    "text-column-width": ("size", "column-width"),
-    "text-orient": ("size", "text-orientation"),
+    "t": ("text-short",),
+    "t-font": ("size", "font-family"),
+    "t-size": ("size", "font-size"),
+    "t-weight": ("size", "font-weight"),
+    "t-style": ("size", "font-style"),
+    "t-variant": ("size", "font-variant"),
+    "t-stretch": ("size", "font-stretch"),
+    "t-leading": ("size", "line-height"),
+    "t-tracking": ("size", "letter-spacing"),
+    "t-word-spacing": ("size", "word-spacing"),
+    "t-align": ("text-align",),
+    "t-align-x": ("size", "text-align"),
+    "t-align-y": ("valign",),
+    "t-align-last": ("size", "text-align-last"),
+    "t-valign": ("valign",),
+    "t-indent": ("size", "text-indent"),
+    "t-transform": ("size", "text-transform"),
+    "t-decoration": ("text-decoration",),
+    "t-decoration-line": ("size", "text-decoration-line"),
+    "t-decoration-style": ("size", "text-decoration-style"),
+    "t-decoration-color": ("color", "text-decoration-color"),
+    "t-decoration-thickness": ("size", "text-decoration-thickness"),
+    "t-underline": ("text-underline",),
+    "t-underline-position": ("size", "text-underline-position"),
+    "t-underline-color": ("color", "text-decoration-color"),
+    "t-underline-offset": ("size", "text-underline-offset"),
+    "t-overflow": ("size", "text-overflow"),
+    "t-white-space": ("size", "white-space"),
+    "t-break": ("size", "word-break"),
+    "t-wrap": ("size", "text-wrap"),
+    "t-overflow-wrap": ("size", "overflow-wrap"),
+    "t-hyphens": ("size", "hyphens"),
+    "t-dir": ("size", "direction"),
+    "t-bidi": ("size", "unicode-bidi"),
+    "t-writing": ("size", "writing-mode"),
+    "t-color": ("color", "color"),
+    "t-shadow": ("text-shadow",),
+    "t-rendering": ("size", "text-rendering"),
+    "t-feature": ("size", "font-feature-settings"),
+    "t-tab": ("size", "tab-size"),
+    "t-truncate": ("truncate",),
+    "t-clamp": ("clamp",),
+    "t-selection": ("selection",),
+    "t-numeric": ("size", "font-variant-numeric"),
+    "t-column": ("columns",),
+    "t-column-count": ("size", "column-count"),
+    "t-column-width": ("size", "column-width"),
+    "t-orient": ("size", "text-orientation"),
     "placeholder": ("placeholder",),
 }
 
 # --- gradients -------------------------------------------------------------
 GRADIENT_UTILITIES = {
     "bg-gradient": ("gradient", "background-image"),
-    "text-gradient": ("text-gradient",),
+    "t-gradient": ("text-gradient",),
     "border-gradient": ("border-gradient",),
 }
 
 # --- interaction -----------------------------------------------------------
 INTERACTION_UTILITIES = {
-    "text-select": ("size", "user-select"),
+    "t-select": ("size", "user-select"),
     "cursor": ("size", "cursor"),
     "opacity": ("size", "opacity"),
+    "pointer": ("size", "pointer-events"),
+    "zoom": ("size", "zoom"),
+    "transition": ("transition",),
 }
 
 # --- transforms ------------------------------------------------------------
@@ -343,32 +367,42 @@ FILTER_UTILITIES = {
 
 # --- components ------------------------------------------------------------
 COMPONENT_UTILITIES = {
-    "btn": ("btn", "md"),
-    "btn-sm": ("btn", "sm"),
-    "btn-lg": ("btn", "lg"),
-    "btn-xl": ("btn", "xl"),
-    "btn-glass": ("btn-glass", "md"),
-    "btn-glass-sm": ("btn-glass", "sm"),
-    "btn-glass-lg": ("btn-glass", "lg"),
-    "btn-glass-xl": ("btn-glass", "xl"),
+    "btn": ("btn",),
+    "btn-glass": ("btn-glass", 0),
+    "btn-neu": ("btn-neu", "raised"),
+    "btn-neu-inset": ("btn-neu", "inset"),
+    "neu": ("neu", "raised"),
+    "neu-inset": ("neu", "inset"),
+    "glass": ("glass",),
+    "circle": ("circle",),
+    "popup": ("popup",),
 }
+for _level in range(1, 11):
+    COMPONENT_UTILITIES[f"btn-glass-{_level}"] = ("btn-glass", _level)
 
 # --- form controls ---------------------------------------------------------
+_INPUT_KINDS = (
+    "input-text",
+    "input-area",
+    "input-select",
+    "input-check",
+    "input-radio",
+    "input-switch",
+    "input-range",
+    "input-file",
+    "input-color",
+)
 FORM_UTILITIES = {}
-for _size in ("sm", "md", "lg", "xl"):
-    _suffix = "" if _size == "md" else f"-{_size}"
-    for _kind in (
-        "input-text",
-        "input-area",
-        "input-select",
-        "input-check",
-        "input-radio",
-        "input-switch",
-        "input-range",
-        "input-file",
-        "input-color",
-    ):
-        FORM_UTILITIES[f"{_kind}{_suffix}"] = (_kind, _size)
+for _kind in _INPUT_KINDS:
+    FORM_UTILITIES[_kind] = (_kind, "md")
+    FORM_UTILITIES[f"{_kind}-glass"] = (f"{_kind}-glass", 0)
+    for _level in range(1, 11):
+        FORM_UTILITIES[f"{_kind}-glass-{_level}"] = (
+            f"{_kind}-glass",
+            _level,
+        )
+    FORM_UTILITIES[f"{_kind}-neu"] = (f"{_kind}-neu", "raised")
+    FORM_UTILITIES[f"{_kind}-neu-inset"] = (f"{_kind}-neu", "inset")
 
 # --- layout & box ----------------------------------------------------------
 LAYOUT_UTILITIES = {
@@ -392,13 +426,19 @@ LAYOUT_UTILITIES = {
     "object-pos": ("size", "object-position"),
     "column-width": ("size", "column-width"),
     "column-count": ("size", "column-count"),
-    "radius-tl": ("size", "border-top-left-radius"),
-    "radius-tr": ("size", "border-top-right-radius"),
-    "radius-br": ("size", "border-bottom-right-radius"),
-    "radius-bl": ("size", "border-bottom-left-radius"),
+    "br-tl": ("size", "border-top-left-radius"),
+    "br-tr": ("size", "border-top-right-radius"),
+    "br-br": ("size", "border-bottom-right-radius"),
+    "br-bl": ("size", "border-bottom-left-radius"),
     "divide": ("divide", "top"),
     "divide-x": ("divide", "left"),
     "divide-y": ("divide", "top"),
+    "hr": ("rule", "h"),
+    "vr": ("rule", "v"),
+    "hr-gradient": ("rule-gradient", "h"),
+    "vr-gradient": ("rule-gradient", "v"),
+    "hr-shadow": ("shadow",),
+    "vr-shadow": ("shadow",),
     "ring": ("ring",),
     "space-x": ("space", "left"),
     "space-y": ("space", "top"),
@@ -476,9 +516,16 @@ def build_utilities():
     for name, prop in RAW_UTILITIES.items():
         utilities[name] = ("raw", prop)
 
-    utilities["shadow"] = ("shadow",)
+    utilities["sh"] = ("shadow",)
     utilities["container"] = ("container",)
     utilities["flex"] = ("flex",)
+    utilities["font-face"] = ("font-face",)
+    utilities["mask"] = ("mask",)
+    utilities["svg-url"] = ("svg-url",)
+    utilities["svg-color"] = ("svg-color",)
+    utilities["svg-size"] = ("svg-size",)
+    utilities["response-scale"] = ("response-scale",)
+    utilities["no-rs"] = ("no-rs",)
     return utilities
 
 

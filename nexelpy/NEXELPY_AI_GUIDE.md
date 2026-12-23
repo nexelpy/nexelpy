@@ -1255,7 +1255,7 @@ QuickDesign(
 
 ```python
 __QDvar__ = {"@color1": "#fff", "@size1": "27px"}
-__QDmacro__ = {"@@btn": "bg=red-4 text=red-20 p=@size1 radius=2rem"}
+__QDmacro__ = {"@@btn": "bg=red-4 t=red-20 p=@size1 br=2rem"}
 __QEdark__ = {"surface": "slate-18"}
 ```
 
@@ -1263,7 +1263,7 @@ __QEdark__ = {"surface": "slate-18"}
 
 ```python
 x.button("Save", Class="@@btn")
-x.h1("Title", Class="text=@color1")
+x.h1("Title", Class="t=@color1")
 ```
 
 > نام صادرشده از `nexelpy` برابر `QuickDesign` است. `Quickdesign` از `nexelpy` قابل import نیست (فقط از زیرماژول).
@@ -1273,7 +1273,7 @@ x.h1("Title", Class="text=@color1")
 QuickDesign کلاس‌ها را از `Class="..."` جمع می‌کند و فقط برای کلاس‌های استفاده‌شده CSS تولید می‌کند. قالب هر کلاس `utility=value` است و چند کلاس با فاصله جدا می‌شوند:
 
 ```python
-Class="bg=slate-16 p=1rem radius=0.5rem text=slate-1"
+Class="bg=slate-16 p=1rem br=0.5rem t=slate-1"
 ```
 
 **رنگ‌ها و تم:**
@@ -1360,9 +1360,10 @@ Class="bg=slate-16 p=1rem radius=0.5rem text=slate-1"
 
 **کامپوننت‌ها:**
 
-`btn`, `btn-sm`, `btn-lg`, `btn-xl`, `btn-glass`, `btn-glass-sm`, `btn-glass-lg`, `btn-glass-xl`,
+`btn`, `btn-size`, `btn-glass` (و `btn-glass-1` تا `btn-glass-10`), `btn-neu`, `btn-neu-inset`, `btn-neu-raised`,
 `input-text`, `input-area`, `input-select`, `input-check`, `input-radio`, `input-switch`,
-`input-range`, `input-file`, `input-color` (هر کدام با پسوند `-sm`, `-lg`, `-xl` هم موجودند)
+`input-range`, `input-file`, `input-color` (هر کدام با `input-<kind>-size=<length>` و واریانت‌های
+`input-<kind>-glass`, `input-<kind>-glass-1..10`, `input-<kind>-neu`, `input-<kind>-neu-inset`, `input-<kind>-neu-raised`)
 
 **چیدمان و box:**
 
@@ -1413,17 +1414,18 @@ NTG(
 - از پوشهٔ فایل شروع می‌کند و زیرپوشه‌ها را اسکن می‌کند.
 - اگر زیرپوشه‌ای فایل Pythonی داشته باشد که خودش `NTG(...)` را صدا می‌زند، آن زیرپوشه کامل نادیده گرفته می‌شود (NTG مستقل خودش را دارد).
 - هر `<name>.ntg` را به `<name>.py` کنار خودش کامپایل می‌کند.
-- خروجی یک تابع `async` با نام فایل است؛ مثلاً `index.ntg` → `async def index():`.
+- خروجی پیش‌فرض یک **ویجت** با نام فایل است؛ مثلاً `index.ntg` → `def index(view):`.
+  با هدر `Plugin:(...)` خروجی پلاگین `async def index(...):` می‌شود.
 - فایل `ntg.css` کنار فایل Python ساخته می‌شود.
 - `strict=True` اولین خطای کامپایل را raise می‌کند؛ پیش‌فرض `False` است و خطاها چاپ می‌شوند.
 
 نمونهٔ فایل `.ntg`:
 
 ```text
-Plugin:()
+Widget:(lang)
 
-section:(Class="card")
-    h1:"Hello"
+section(Class="card")
+    h1:"Hello {lang}"
     p:"Welcome to NTG"
 ```
 
@@ -1436,20 +1438,46 @@ from views.index import index
 @Route("/")
 async def home():
     x = View(__file__, title="NTG")
-    x.importPlugin(await index())
+    index(x, lang="en")
     return x.RESPONSE()
 ```
+
+اگر بخواهی خروجی پلاگین باشد، خط اول را `Plugin:(...)` بگذار:
+
+```text
+Plugin:(lang)
+section:
+    h1:"Hello {lang}"
+```
+
+```python
+async def index(lang):
+    x = Plugin(__file__)
+    ...
+    return x.RESPONSE()
+```
+
+ویجت سریع‌تر است چون نه `Plugin` می‌سازد و نه `RESPONSE()` را پردازش می‌کند؛
+فقط روی آبجکت `View` که به‌عنوان اولین ورودی می‌گیرد رندر می‌کند. ورودی
+`view` خودکار اضافه می‌شود، پس در `Widget:(...)` پارامتری به نام `view`
+تعریف نکن.
 
 نکات NTG:
 
 - هر خط یا تگ است یا Python خام.
-- تگ: `name:(attrs): text` یا `name(attrs): text`.
+- تگ: `name(attrs){search}: text` (شکل قدیمی `name:(attrs)` هم هنوز پذیرفته می‌شود).
 - attributeها عیناً داخل پرانتز call قرار می‌گیرند.
 - `Class` با حرف بزرگ برای class.
 - متن شامل `{...}` به f-string تبدیل می‌شود.
-- `def` برای widget و `callFunc:` برای صدا زدن آن.
+- `def` برای widget و فراخوانی با پرانتز مثل پایتون: `helper():` یا `helper(args):`؛ `callFunc:` هم برای فراخوانی ساده هست.
+- هدر `Plugin:(...)` یا `Widget:(...)` نوع خروجی فایل را تعیین می‌کند؛ بدون هدر پیش‌فرض ویجت است.
+- ویجت می‌تواند المنت‌ها را با `NAME=tag(attrs)` نام‌گذاری و با `return NAME` یا `return A, B` برگرداند.
+- فراخوانی بلوکی `helper():` نام‌های برگشتی را می‌گیرد و خط `NAME:` داخل آن فرزندان را به همان المنت اضافه می‌کند؛ المنت در جای اصلی خودش در DOM می‌ماند.
+- اگر helper فقط یک المنت برگرداند، فرزندان مستقیم داخل بلوک `helper():` خودکار داخل همان المنت قرار می‌گیرند و خروجی به‌صورت `with helper(__nexel__=x):` تولید می‌شود؛ بدون فرزند فقط `helper(__nexel__=x)`.
+- جستجو: `search:"/doc"` آدرس صفحه را تعیین می‌کند و `{keyword:"a b", tags:"h2 h3"}` بعد از اتریبیوت‌ها و قبل از کولن، آن المنت را قابل‌جستجو می‌کند. `tags:"*"` همهٔ تگ‌ها را جمع می‌کند و `tags:"section"` روی خود section همهٔ متن داخلش را جمع می‌کند. شکل لیستی `[term1,term2]` و `tags:["h2","h3"]` هم برای سازگاری پذیرفته می‌شود. شناسهٔ خودکار از یک توکن ثابت URL+نام فایل و شمارندهٔ `-1`، `-2` ساخته می‌شود؛ داخل helperها از تابع `_ntg_id` با شمارندهٔ صفحه‌ای استفاده می‌شود تا هر فراخوانی شناسهٔ یکتا بگیرد.
+- خروجی جستجو در `ntg_search.py` کنار رانر `NTG(__file__)` با دیکشنری `SEARCH_INDEX` ذخیره می‌شود؛ متن داینامیک `{...}` در جمع‌آوری خودکار رد می‌شود.
 - تگ‌های `pre`, `code`, `textarea`, `script`, `style` بدنهٔ متنی می‌گیرند.
-- اگر تابع NTG پارامتر اجباری دارد، از route دیگری با `await index(lang="fa")` صدا بزن.
+- اگر پلاگین پارامتر اجباری دارد، از route دیگری با `await index(lang="fa")` صدا بزن.
 
 ### 3.17. Middleware
 
@@ -2363,7 +2391,7 @@ x.button("Green", click=["callFunc", "set_color", "#macros", ["green"]])
 ```python
 x.button("show modal", click=["showModal", "#modal", {}, True, 0, 500])
 with x.dialog(id="modal"):
-    with x.div(Class="bg=surface p=2rem radius=0.5rem"):
+    with x.div(Class="bg=surface p=2rem br=0.5rem"):
         x.h2("Modal title")
         x.button("Close", click=["hideModal", "#modal", 0, 300])
 ```
@@ -2443,7 +2471,7 @@ async def products_ui():
 
 در این معماری:
 
-- **QuickDesign** کلاس‌های utility مثل `bg=surface p=1rem radius=0.75rem` را به CSS تبدیل می‌کند.
+- **QuickDesign** کلاس‌های utility مثل `bg=surface p=1rem br=0.75rem` را به CSS تبدیل می‌کند.
 - **Nextyle** استایل‌های اختصاصی و breakpointها را در Python می‌نویسد.
 - **QuickEvent** تعامل‌ها (debounce، Ajax، به‌روزرسانی DOM) را بدون JS دستی مدیریت می‌کند.
 - **Vapi** قطعهٔ HTML محصولات را در سرور می‌سازد و `QE_links_header` را برای بارگذاری خودکار CSS/JS قطعه برمی‌گرداند.

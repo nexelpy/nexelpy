@@ -45,13 +45,13 @@
 <p>مثلاً:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=blue-6 text=#fff p=16px">متن سفید روی آبی</div></div>
+  <div class="doc-example-preview"><div class="bg=blue-6 t=#fff p=16px">متن سفید روی آبی</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=blue-6 text=#fff p=16px&quot;&gt;متن سفید روی آبی&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;bg=blue-6 t=#fff p=16px&quot;&gt;متن سفید روی آبی&lt;/div&gt;</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--warn">در QuickDesign «کلاس ساده» وجود ندارد. یعنی نمی‌توانید فقط بنویسید <code>flex</code> یا <code>center</code>؛ همیشه باید شکل <code>ویژگی=مقدار</code> باشد.</div>
@@ -59,13 +59,13 @@
 <p>کلاس‌ها را با <strong>فاصله</strong> از هم جدا کنید. هر کلاس مستقل است:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=orange-3 border=2px border=orange-14 radius=10px p=14px">چند ویژگی با هم</div></div>
+  <div class="doc-example-preview"><div class="bg=orange-3 border=2px border=orange-14 br=10px p=14px">چند ویژگی با هم</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=orange-3 border=2px border=orange-14 radius=10px p=14px&quot;&gt;چند ویژگی با هم&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;bg=orange-3 border=2px border=orange-14 br=10px p=14px&quot;&gt;چند ویژگی با هم&lt;/div&gt;</code></pre>
   </div>
 </div>
 <h2 id="pipe">مقدارهای چندبخشی با |<a class="doc-anchor" href="#pipe">¶</a></h2>
@@ -111,14 +111,14 @@
 skew، scale، z، order، space-x/space-y و tracking) قبول می‌شوند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=blue-3 ml=20px -mt=10px p=10px radius=6px">ml=20px و -mt=10px</div><div class="bg=teal-3 m=-8px p=10px radius=6px">m=-8px</div></div>
+  <div class="doc-example-preview"><div class="bg=blue-3 ml=20px -mt=10px p=10px br=6px">ml=20px و -mt=10px</div><div class="bg=teal-3 m=-8px p=10px br=6px">m=-8px</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=blue-3 ml=20px -mt=10px p=10px radius=6px&quot;&gt;ml=20px و -mt=10px&lt;/div&gt;
-&lt;div class=&quot;bg=teal-3 m=-8px p=10px radius=6px&quot;&gt;m=-8px&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;bg=blue-3 ml=20px -mt=10px p=10px br=6px&quot;&gt;ml=20px و -mt=10px&lt;/div&gt;
+&lt;div class=&quot;bg=teal-3 m=-8px p=10px br=6px&quot;&gt;m=-8px&lt;/div&gt;</code></pre>
   </div>
 </div>
 <h3>important</h3>
@@ -126,14 +126,14 @@ skew، scale، z، order، space-x/space-y و tracking) قبول می‌شوند
 بعد از نام ویژگی بگذارید:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=blue-2 bg=!red-6 p=10px radius=6px">bg=!red-6 برنده می‌شود</div><div class="bg=blue-2 bg!=green-6 p=10px radius=6px mt=8px">bg!=green-6</div></div>
+  <div class="doc-example-preview"><div class="bg=blue-2 bg=!red-6 p=10px br=6px">bg=!red-6 برنده می‌شود</div><div class="bg=blue-2 bg!=green-6 p=10px br=6px mt=8px">bg!=green-6</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=blue-2 bg=!red-6 p=10px radius=6px&quot;&gt;bg=!red-6 برنده می‌شود&lt;/div&gt;
-&lt;div class=&quot;bg=blue-2 bg!=green-6 p=10px radius=6px mt=8px&quot;&gt;bg!=green-6&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;bg=blue-2 bg=!red-6 p=10px br=6px&quot;&gt;bg=!red-6 برنده می‌شود&lt;/div&gt;
+&lt;div class=&quot;bg=blue-2 bg!=green-6 p=10px br=6px mt=8px&quot;&gt;bg!=green-6&lt;/div&gt;</code></pre>
   </div>
 </div>
 <h3>calc، min، max و clamp</h3>
@@ -141,14 +141,14 @@ skew، scale، z، order، space-x/space-y و tracking) قبول می‌شوند
 استفاده کنید و QuickDesign آن را به فاصله تبدیل می‌کند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="w=calc(100%_-_2rem) bg=violet-3 p=10px radius=6px">w=calc(100% - 2rem)</div><div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px radius=6px mt=8px">clamp(120px, 40%, 260px)</div></div>
+  <div class="doc-example-preview"><div class="w=calc(100%_-_2rem) bg=violet-3 p=10px br=6px">w=calc(100% - 2rem)</div><div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px br=6px mt=8px">clamp(120px, 40%, 260px)</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;w=calc(100%_-_2rem) bg=violet-3 p=10px radius=6px&quot;&gt;w=calc(100% - 2rem)&lt;/div&gt;
-&lt;div class=&quot;w=clamp(120px,_40%,_260px) bg=violet-5 p=10px radius=6px mt=8px&quot;&gt;clamp(120px, 40%, 260px)&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;w=calc(100%_-_2rem) bg=violet-3 p=10px br=6px&quot;&gt;w=calc(100% - 2rem)&lt;/div&gt;
+&lt;div class=&quot;w=clamp(120px,_40%,_260px) bg=violet-5 p=10px br=6px mt=8px&quot;&gt;clamp(120px, 40%, 260px)&lt;/div&gt;</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--tip">اعداد فارسی و عربی هم در مقدارها خودکار به انگلیسی تبدیل می‌شوند؛ مثلاً <code>p=۱۲px</code> مثل <code>p=12px</code> است.</div>

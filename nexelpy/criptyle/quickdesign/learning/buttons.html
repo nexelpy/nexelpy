@@ -28,12 +28,14 @@
       <article class="doc-content" data-content>
         <h1>دکمه‌ها</h1><p class="lead">دکمه‌های آماده با سه اندازه، رنگ پالت و حالت‌های تعاملی.</p>
         
-<p>سه کلاس دکمه داریم که ظاهر آماده‌ی بوت‌استرپی می‌سازند: اندازه، فاصله‌ی داخلی،
+<p>کلاس <code>btn</code> ظاهر آماده‌ی بوت‌استرپی می‌سازد: فاصله‌ی داخلی،
 اندازه‌ی فونت، گوشه‌ی گرد، رنگ متن خودکار و حالت‌های hover/active/focus/disabled.
-کافی است رنگ پالت را بعد از <code>=</code> بنویسید.</p>
+کافی است رنگ پالت را بعد از <code>=</code> بنویسید. اندازه‌ی دکمه با
+<code>btn-size</code> تنظیم می‌شود و همه‌ی فاصله‌ها با <code>em</code> نسبت به آن
+اسکیل می‌شوند.</p>
 
 <h2 id="classes">کلاس‌های دکمه<a class="doc-anchor" href="#classes">¶</a></h2>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>سایز</th><th>padding</th><th>font-size</th><th>radius</th></tr></thead><tbody><tr><td><code>btn-sm</code></td><td>small</td><td><code>0.35em 0.8em</code></td><td><code>0.85rem</code></td><td><code>0.45rem</code></td></tr><tr><td><code>btn</code></td><td>normal</td><td><code>0.55em 1.15em</code></td><td><code>0.95rem</code></td><td><code>0.55rem</code></td></tr><tr><td><code>btn-lg</code></td><td>large</td><td><code>0.75em 1.5em</code></td><td><code>1.1rem</code></td><td><code>0.65rem</code></td></tr></tbody></table></div>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>توضیح</th></tr></thead><tbody><tr><td><code>btn=color</code></td><td>دکمه‌ی پایه (پیش‌فرض <code>1rem</code>).</td></tr><tr><td><code>btn-size=1.2rem</code></td><td>اندازه‌ی دکمه؛ هر طول CSS پذیرفته می‌شود.</td></tr></tbody></table></div>
 <div class="doc-callout doc-callout--info">رنگ را با نام پالت بدهید؛ مثلاً <code>btn=red-14</code>، <code>btn=blue-8</code> یا <code>btn=slate-2</code>. رنگ خام مثل <code>btn=#0d6efd</code> هم پذیرفته می‌شود و رنگ متن روشن/تیره خودکار انتخاب می‌شود.</div>
 
 <h2 id="basic">دکمه‌ی پایه<a class="doc-anchor" href="#basic">¶</a></h2>
@@ -54,15 +56,15 @@
 <h2 id="sizes">اندازه‌ها<a class="doc-anchor" href="#sizes">¶</a></h2>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><button class="btn-sm=blue-8">کوچک</button><button class="btn=blue-8">معمولی</button><button class="btn-lg=blue-8">بزرگ</button></div>
+  <div class="doc-example-preview"><button class="btn=blue-8 btn-size=0.85rem">کوچک</button><button class="btn=blue-8">معمولی</button><button class="btn=blue-8 btn-size=1.2rem">بزرگ</button></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;button class=&quot;btn-sm=blue-8&quot;&gt;کوچک&lt;/button&gt;
+    <pre><code>&lt;button class=&quot;btn=blue-8 btn-size=0.85rem&quot;&gt;کوچک&lt;/button&gt;
 &lt;button class=&quot;btn=blue-8&quot;&gt;معمولی&lt;/button&gt;
-&lt;button class=&quot;btn-lg=blue-8&quot;&gt;بزرگ&lt;/button&gt;</code></pre>
+&lt;button class=&quot;btn=blue-8 btn-size=1.2rem&quot;&gt;بزرگ&lt;/button&gt;</code></pre>
   </div>
 </div>
 
@@ -89,14 +91,14 @@
 رنگ متن و حاشیه را خودتان تعیین کنید:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><button class="btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button><button class="btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14">شفاف قرمز</button></div>
+  <div class="doc-example-preview"><button class="btn=blue-8 bg=none t-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button><button class="btn=red-14 bg=none t-color=red-14 border=1px|solid|red-14">شفاف قرمز</button></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;button class=&quot;btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8&quot;&gt;شفاف آبی&lt;/button&gt;
-&lt;button class=&quot;btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14&quot;&gt;شفاف قرمز&lt;/button&gt;</code></pre>
+    <pre><code>&lt;button class=&quot;btn=blue-8 bg=none t-color=blue-8 border=1px|solid|blue-8&quot;&gt;شفاف آبی&lt;/button&gt;
+&lt;button class=&quot;btn=red-14 bg=none t-color=red-14 border=1px|solid|red-14&quot;&gt;شفاف قرمز&lt;/button&gt;</code></pre>
   </div>
 </div>
 
@@ -130,43 +132,74 @@
 <div class="doc-callout doc-callout--tip">دکمه‌ها به‌صورت خودکار حالت <code>hover</code>، <code>active</code>، <code>focus-visible</code> و <code>disabled</code> دارند؛ لازم نیست خودتان بنویسید.</div>
 
 <h2 id="glass">دکمه‌ی شیشه‌ای (btn-glass)<a class="doc-anchor" href="#glass">¶</a></h2>
-<p>نسخه‌ی شیشه‌ای همان سه اندازه را دارد، اما پس‌زمینه‌ی نیمه‌شفاف،
-<code>backdrop-filter</code> و سایه‌ی نرم دارد. برای دیدن جلوه‌ی شیشه، آن را روی
-تصویر یا پس‌زمینه‌ی رنگی بگذارید:</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>padding</th><th>font-size</th><th>radius</th></tr></thead><tbody><tr><td><code>btn-glass-sm</code></td><td><code>0.35em 0.8em</code></td><td><code>0.85rem</code></td><td><code>0.45rem</code></td></tr><tr><td><code>btn-glass</code></td><td><code>0.55em 1.15em</code></td><td><code>0.95rem</code></td><td><code>0.55rem</code></td></tr><tr><td><code>btn-glass-lg</code></td><td><code>0.75em 1.5em</code></td><td><code>1.1rem</code></td><td><code>0.65rem</code></td></tr></tbody></table></div>
+<p>نسخه‌ی شیشه‌ای همان ساختار دکمه‌ی عادی را دارد (padding، radius، shadow،
+focus و disabled) و فقط پس‌زمینه‌اش شیشه‌ای می‌شود. حاشیه به رنگ انتخاب‌شده و
+متن با رنگ تم است. <code>btn-glass</code> بدون عدد پس‌زمینه‌ی شفاف و بدون بلور
+دارد؛ با افزودن سطح <code>1</code> تا <code>10</code> بلور
+(<code>level * 0.35px</code>) و اشباع (<code>100% + level * 10%</code>) بالا
+می‌رود و یک تینت خیلی کم از رنگ روی پس‌زمینه می‌نشیند:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>کلاس</th><th>بلور</th><th>اشباع</th></tr></thead><tbody><tr><td><code>btn-glass</code></td><td>بدون بلور</td><td>—</td></tr><tr><td><code>btn-glass-1</code></td><td><code>blur(0.35px)</code></td><td><code>saturate(110%)</code></td></tr><tr><td><code>btn-glass-5</code></td><td><code>blur(1.75px)</code></td><td><code>saturate(150%)</code></td></tr><tr><td><code>btn-glass-10</code></td><td><code>blur(3.5px)</code></td><td><code>saturate(200%)</code></td></tr></tbody></table></div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass-sm=blue-4">Glass small</button><button class="btn-glass=blue-4">Glass</button><button class="btn-glass-lg=blue-4">Glass large</button></div></div>
+  <div class="doc-example-preview"><div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass=blue-4">Outline glass</button><button class="btn-glass-3=blue-4">Glass 3</button><button class="btn-glass-8=blue-4">Glass 8</button></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
-  &lt;button class=&quot;btn-glass-sm=blue-4&quot;&gt;Glass small&lt;/button&gt;
-  &lt;button class=&quot;btn-glass=blue-4&quot;&gt;Glass&lt;/button&gt;
-  &lt;button class=&quot;btn-glass-lg=blue-4&quot;&gt;Glass large&lt;/button&gt;
+    <pre><code>&lt;div class=&quot;bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
+  &lt;button class=&quot;btn-glass=blue-4&quot;&gt;Outline glass&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-3=blue-4&quot;&gt;Glass 3&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-8=blue-4&quot;&gt;Glass 8&lt;/button&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
 <p>رنگ‌های دیگر:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass=slate-2">روشن</button><button class="btn-glass=teal-4">فیروزه‌ای</button><button class="btn-glass=orange-4">نارنجی</button><button class="btn-glass=red-4">قرمز</button></div></div>
+  <div class="doc-example-preview"><div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center"><button class="btn-glass-5=slate-2">روشن</button><button class="btn-glass-5=teal-4">فیروزه‌ای</button><button class="btn-glass-5=orange-4">نارنجی</button><button class="btn-glass-5=red-4">قرمز</button></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
-  &lt;button class=&quot;btn-glass=slate-2&quot;&gt;روشن&lt;/button&gt;
-  &lt;button class=&quot;btn-glass=teal-4&quot;&gt;فیروزه‌ای&lt;/button&gt;
-  &lt;button class=&quot;btn-glass=orange-4&quot;&gt;نارنجی&lt;/button&gt;
-  &lt;button class=&quot;btn-glass=red-4&quot;&gt;قرمز&lt;/button&gt;
+    <pre><code>&lt;div class=&quot;bg-gradient=linear|135deg|violet-8|pink-10 p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center&quot;&gt;
+  &lt;button class=&quot;btn-glass-5=slate-2&quot;&gt;روشن&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-5=teal-4&quot;&gt;فیروزه‌ای&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-5=orange-4&quot;&gt;نارنجی&lt;/button&gt;
+  &lt;button class=&quot;btn-glass-5=red-4&quot;&gt;قرمز&lt;/button&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
-<div class="doc-callout doc-callout--info">در حالت <code>hover</code> پس‌زمینه کمی پررنگ‌تر و بلور بیشتر می‌شود؛ رنگ متن ثابت می‌ماند. حالت‌های <code>active</code>، <code>focus-visible</code> و <code>disabled</code> هم مثل دکمه‌های معمولی هستند.</div>
+<div class="doc-callout doc-callout--info">در حالت <code>hover</code> یک تینت خیلی کم از رنگ به پس‌زمینه اضافه می‌شود و رنگ متن به همان رنگ انتخاب‌شده تغییر می‌کند. حالت‌های <code>active</code>، <code>focus-visible</code> و <code>disabled</code> هم مثل دکمه‌های معمولی هستند.</div>
+
+<h2 id="neu">دکمه‌ی نئومورفیک (btn-neu)<a class="doc-anchor" href="#neu">¶</a></h2>
+<p><code>btn-neu=1..10</code> دکمه‌ی برجسته و <code>btn-neu-inset=1..10</code>
+دکمه‌ی فرورفته می‌سازد. مقدار می‌تواند هر طول CSS هم باشد (مثلاً
+<code>btn-neu=1rem</code>)؛ عدد
+<code>1..10</code> به همان تعداد <code>px</code> تبدیل می‌شود. فاصله، اندازه‌ی
+سایه را کنترل می‌کند (offset برابر فاصله و blur دو برابر آن).
+پس‌زمینه شفاف است تا سطح والد دیده شود و سایه/هایلایت دکمه را مشخص می‌کند.
+رنگ سایه‌ها از توکن‌های تم <code>neu-shadow</code> و <code>neu-highlight</code>
+می‌آید، پس در تم روشن و <code>data-theme="dark"</code> خودکار عوض می‌شوند.</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center"><button class="btn-neu=3">برجسته</button><button class="btn-neu-inset=3">فرورفته</button><button class="btn-neu=1rem">با rem</button><button class="btn-neu=1">نرم</button><button class="btn-neu=10">عمیق</button></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">HTML</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>&lt;div class=&quot;bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center&quot;&gt;
+  &lt;button class=&quot;btn-neu=3&quot;&gt;برجسته&lt;/button&gt;
+  &lt;button class=&quot;btn-neu-inset=3&quot;&gt;فرورفته&lt;/button&gt;
+  &lt;button class=&quot;btn-neu=1rem&quot;&gt;با rem&lt;/button&gt;
+  &lt;button class=&quot;btn-neu=1&quot;&gt;نرم&lt;/button&gt;
+  &lt;button class=&quot;btn-neu=10&quot;&gt;عمیق&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">در حالت <code>hover</code> سایه‌ها فشرده‌تر می‌شوند و حرکت transform وجود ندارد. در حالت <code>active</code> دکمه‌ی برجسته فرورفته می‌شود.</div>
 
         <nav class="doc-pager"><a href="display.html"><span class="dir">قبلی</span><span class="title">← نمایش</span></a><a class="next" href="forms.html"><span class="dir">بعدی</span><span class="title">فرم‌ها →</span></a></nav>
       </article>

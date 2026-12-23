@@ -22,10 +22,10 @@ def make_project(source: str):
 
 class VariableTests(unittest.TestCase):
     def test_value_substitution_keeps_selector(self):
-        _, view = make_project('x.h1("Hi", Class="text=@color1")\n')
+        _, view = make_project('x.h1("Hi", Class="t=@color1")\n')
         q = Quickdesign(view, variables={"@color1": "#fff"})
         # selector uses the literal class token, value is substituted
-        self.assertIn(".text\\=\\@color1{color:#fff;}", q.css)
+        self.assertIn(".t\\=\\@color1{color:#fff;}", q.css)
 
     def test_variable_in_size(self):
         _, view = make_project('x.div(Class="p=@size1")\n')
@@ -38,7 +38,7 @@ class VariableTests(unittest.TestCase):
         self.assertIn("background-color:#123456", q.css)
 
     def test_list_of_dicts_merges(self):
-        _, view = make_project('x.div(Class="bg=@a text=@b")\n')
+        _, view = make_project('x.div(Class="bg=@a t=@b")\n')
         q = Quickdesign(
             view, variables=[{"@a": "#111"}, {"@b": "#222"}]
         )
@@ -50,7 +50,7 @@ class MacroTests(unittest.TestCase):
     def test_macro_becomes_one_class(self):
         _, view = make_project('x.button("go", Class="@@btn")\n')
         q = Quickdesign(
-            view, macros={"@@btn": "bg=red-4 text=red-20"}
+            view, macros={"@@btn": "bg=red-4 t=red-20"}
         )
         self.assertIn(".\\@\\@btn{", q.css)
         self.assertIn("background-color:rgb(", q.css)
@@ -151,11 +151,11 @@ class InputTests(unittest.TestCase):
 
 class AutoDiscoveryTests(unittest.TestCase):
     def test_discovers_vars_and_macros_from_any_file(self):
-        root, view = make_project('x.h1("Hi", Class="text=@color1")\n'
+        root, view = make_project('x.h1("Hi", Class="t=@color1")\n'
                                   'x.button("go", Class="@@btn")\n')
         (root / "tokens.py").write_text(
             '__QDvar__ = {"@color1": "#fff"}\n'
-            '__QDmacro__ = {"@@btn": "bg=red-4 text=red-20"}\n',
+            '__QDmacro__ = {"@@btn": "bg=red-4 t=red-20"}\n',
             encoding="utf-8",
         )
         q = Quickdesign(view)
@@ -163,7 +163,7 @@ class AutoDiscoveryTests(unittest.TestCase):
         self.assertIn(".\\@\\@btn{", q.css)
 
     def test_explicit_overrides_discovered(self):
-        root, view = make_project('x.h1("Hi", Class="text=@color1")\n')
+        root, view = make_project('x.h1("Hi", Class="t=@color1")\n')
         (root / "tokens.py").write_text(
             '__QDvar__ = {"@color1": "#fff"}\n', encoding="utf-8"
         )
@@ -172,7 +172,7 @@ class AutoDiscoveryTests(unittest.TestCase):
         self.assertNotIn("color:#fff", q.css)
 
     def test_discovered_list_of_dicts(self):
-        root, view = make_project('x.p("x", Class="bg=@a text=@b")\n')
+        root, view = make_project('x.p("x", Class="bg=@a t=@b")\n')
         (root / "tokens.py").write_text(
             '__QDvar__ = [{"@a": "#111"}, {"@b": "#222"}]\n',
             encoding="utf-8",

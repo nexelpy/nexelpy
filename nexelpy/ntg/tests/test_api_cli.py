@@ -39,7 +39,7 @@ def test_build_source_without_highlight_skips_css(tmp_path):
 
 def test_build_source_without_path_uses_render():
     generated = api.build_source("p: hi\n")
-    assert "async def render():" in generated
+    assert "def render(view):" in generated
 
 
 def test_build_file_default_output(tmp_path):

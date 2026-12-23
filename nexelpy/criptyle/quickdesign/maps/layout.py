@@ -52,13 +52,14 @@ def _decls(items):
 
 def _row_base():
     return ["display:flex", "flex-direction:row", "flex-wrap:wrap",
-            "width:100%", "box-sizing:border-box"]
+            "width:100%", "box-sizing:border-box",
+            "align-content:flex-start"]
 
 
 def _col_base():
     return ["display:flex", "flex-direction:column", "flex:0 0 auto",
             "width:auto", "max-width:none", "min-width:0",
-            "box-sizing:border-box"]
+            "box-sizing:border-box", "align-content:flex-start"]
 
 
 def build_flex():

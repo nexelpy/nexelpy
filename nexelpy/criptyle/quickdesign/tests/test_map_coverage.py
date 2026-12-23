@@ -22,7 +22,7 @@ class ShadowTests(unittest.TestCase):
     def test_shadow_value_forms(self):
         self.assertEqual(m._shadow_value("none"), "none")
         self.assertIn("0 8px 8px", m._shadow_value("8px"))
-        self.assertEqual(m._shadow_value("foo-bar"), "foo bar")
+        self.assertIsNone(m._shadow_value("foo-bar"))
 
     def test_shadow_empty_layers(self):
         self.assertIsNone(m._shadow_body(";", "box-shadow"))

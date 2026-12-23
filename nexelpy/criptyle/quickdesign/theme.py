@@ -27,6 +27,8 @@ DEFAULT_LIGHT = {
     "line": "slate-6",
     "primary": "blue-8",
     "primary-fg": "slate-1",
+    "neu-shadow": "rgba(0,0,0,0.15)",
+    "neu-highlight": "rgba(255,255,255,0.85)",
 }
 
 DEFAULT_DARK = {
@@ -38,6 +40,8 @@ DEFAULT_DARK = {
     "line": "slate-14",
     "primary": "blue-10",
     "primary-fg": "slate-1",
+    "neu-shadow": "rgba(0,0,0,0.55)",
+    "neu-highlight": "rgba(255,255,255,0.06)",
 }
 
 THEME_TOKENS = {name: f"var(--qd-{name})" for name in DEFAULT_LIGHT}
@@ -45,8 +49,6 @@ THEME_TOKENS = {name: f"var(--qd-{name})" for name in DEFAULT_LIGHT}
 
 def resolve_color(value: str) -> str:
     """Resolve a theme token, then a palette key, else keep the raw value."""
-    if value.startswith("@") and value[1:] in THEME_TOKENS:
-        return THEME_TOKENS[value[1:]]
     if value in THEME_TOKENS:
         return THEME_TOKENS[value]
     return COLORS.get(value, value)
@@ -65,8 +67,6 @@ def _merge_dark(overrides) -> dict:
         name = str(key)
         if name.startswith("--qd-"):
             name = name[5:]
-        elif name.startswith("@"):
-            name = name[1:]
         dark[name] = value
     return dark
 

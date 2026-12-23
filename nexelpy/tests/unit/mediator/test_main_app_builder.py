@@ -234,13 +234,15 @@ def test_mount_statics_false(tmp_path, monkeypatch):
 
 
 def test_branding_printed_in_parent_mode(tmp_path, monkeypatch):
-    monkeypatch.setattr("sys.argv", ["/tmp/main.py"])
+    main_file = tmp_path / "main.py"
+    main_file.write_text("")
+    monkeypatch.setattr("sys.argv", [str(main_file)])
 
     with patch("nexelpy.mediator.mainAppBuilder.print_branding") as mock_branding:
         with patch("nexelpy.mediator.mainAppBuilder.Reloader") as mock_reloader_cls:
             mock_reloader_cls.is_child.return_value = False
             with patch.object(MainAppBuilder, "_signal_ready"):
-                MainAppBuilder(file=str(tmp_path / "main.py"))
+                MainAppBuilder(file=str(main_file))
                 mock_branding.assert_called_once()
 
 

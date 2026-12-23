@@ -59,7 +59,10 @@ class VariantTests(unittest.TestCase):
     def test_breakpoints(self):
         self.assertIn("@media (min-width:640px)", rule("sm:bg=red-5"))
         self.assertIn("@media (max-width:768px)", rule("max-md:bg=red-5"))
-        self.assertIn("@media (min-width:1920px)", rule("2k:bg=red-5"))
+        self.assertIn("@media (min-width:1920px)", rule("uw:bg=red-5"))
+        self.assertEqual(rule("xl:bg=red-5"), "")
+        self.assertEqual(rule("2k:bg=red-5"), "")
+        self.assertEqual(rule("4k:bg=red-5"), "")
 
     def test_breakpoint_scale(self):
         for token, width in (
@@ -101,8 +104,8 @@ class VariantTests(unittest.TestCase):
         self.assertIn(".group:hover ", rule("group-hover:bg=red-5"))
         self.assertIn(".peer:checked ~ ", rule("peer-checked:bg=green-5"))
         self.assertIn('content:"";', rule("before:bg=red-5"))
-        self.assertIn("::placeholder", rule("placeholder:text-color=slate-8"))
-        self.assertIn(":dir(rtl)", rule("rtl:text-align=right"))
+        self.assertIn("::placeholder", rule("placeholder:t-color=slate-8"))
+        self.assertIn(":dir(rtl)", rule("rtl:t-align=right"))
         self.assertIn('[aria-expanded="true"]', rule("aria-expanded:bg=red-5"))
         self.assertIn("[data-active]", rule("data-active:bg=red-5"))
 
@@ -134,7 +137,7 @@ class BackgroundCompositionTests(unittest.TestCase):
         self.assertIn("var(--qd-image, none), var(--qd-gradient, none)", image)
 
     def test_text_gradient_no_fill_lock(self):
-        out = rule("text-gradient=linear|teal-4|teal-12")
+        out = rule("t-gradient=linear|teal-4|teal-12")
         self.assertIn("color:transparent", out)
         self.assertNotIn("-webkit-text-fill-color", out)
 
@@ -170,27 +173,37 @@ class BackgroundCompositionTests(unittest.TestCase):
 
 class TypographyTests(unittest.TestCase):
     def test_text_shorthand_classification(self):
-        self.assertIn("line-height:1.5", rule("text=1.5"))
-        self.assertIn("font-weight:700", rule("text=700"))
-        self.assertIn("font-weight:bold", rule("text=bold"))
-        self.assertIn("font-style:italic", rule("text=italic"))
-        self.assertIn("font-size:1.2rem", rule("text=1.2rem|teal-6"))
+        self.assertIn("line-height:1.5", rule("t=1.5"))
+        self.assertIn("font-weight:700", rule("t=700"))
+        self.assertIn("font-weight:bold", rule("t=bold"))
+        self.assertIn("font-style:italic", rule("t=italic"))
+        self.assertIn("font-size:1.2rem", rule("t=1.2rem|teal-6"))
 
     def test_text_align_x_first_only(self):
-        self.assertIn("text-align:end", rule("text-align=end-top"))
-        self.assertIn("vertical-align:top", rule("text-align=end-top"))
-        self.assertEqual(rule("text-align=top-end"), "")
+        self.assertIn("text-align:end", rule("t-align=end-top"))
+        self.assertIn("vertical-align:top", rule("t-align=end-top"))
+        self.assertEqual(rule("t-align=top-end"), "")
 
 
 class BoxTests(unittest.TestCase):
     def test_radius_compact(self):
-        self.assertIn("border-radius:1px 2px 3px 4px", rule("radius=1px|2px|3px|4px"))
+        self.assertIn("border-radius:1px 2px 3px 4px", rule("br=1px|2px|3px|4px"))
+
+    def test_radius_pair_shorthands(self):
+        self.assertIn("border-bottom-left-radius:6px", rule("br-b=6px"))
+        self.assertIn("border-bottom-right-radius:6px", rule("br-b=6px"))
+        self.assertIn("border-top-left-radius:6px", rule("br-t=6px"))
+        self.assertIn("border-top-right-radius:6px", rule("br-t=6px"))
+        self.assertIn("border-top-right-radius:6px", rule("br-r=6px"))
+        self.assertIn("border-bottom-right-radius:6px", rule("br-r=6px"))
+        self.assertIn("border-top-left-radius:6px", rule("br-l=6px"))
+        self.assertIn("border-bottom-left-radius:6px", rule("br-l=6px"))
 
     def test_pipe_values_become_spaces_for_size_utilities(self):
         self.assertIn("padding:12px 24px", rule("p=12px|24px"))
         self.assertIn("margin:1px 2px 3px 4px", rule("m=1px|2px|3px|4px"))
         self.assertIn("gap:12px 24px", rule("gap=12px|24px"))
-        self.assertIn("font-family:Arial sans-serif", rule("text-font=Arial|sans-serif"))
+        self.assertIn("font-family:Arial sans-serif", rule("t-font=Arial|sans-serif"))
         self.assertIn("grid-auto-columns:100px 1fr", rule("grid-auto-cols=100px|1fr"))
 
     def test_outline_offset(self):
@@ -217,25 +230,24 @@ class BoxTests(unittest.TestCase):
         self.assertIn("outline-color:rgb(", rule("outline-color=red-8"))
 
     def test_border_side_longhands(self):
-        self.assertIn("border-top-width:1px", rule("border-t-width=1px"))
         self.assertIn("border-top-width:1px", rule("border-width-t=1px"))
-        self.assertIn("border-left-color:var(--qd-line)", rule("border-x-color=line"))
         self.assertIn("border-left-color:var(--qd-line)", rule("border-color-x=line"))
-        self.assertIn("border-right-color:var(--qd-line)", rule("border-x-color=line"))
-        self.assertIn("border-top-style:dashed", rule("border-y-style=dashed"))
-        self.assertIn("border-bottom-style:dashed", rule("border-y-style=dashed"))
+        self.assertIn("border-bottom-style:dashed", rule("border-style-y=dashed"))
+        self.assertEqual(rule("border-t-width=1px"), "")
+        self.assertEqual(rule("border-x-color=line"), "")
+        self.assertEqual(rule("border-y-style=dashed"), "")
 
 
 class ThemeTests(unittest.TestCase):
     def test_theme_token_resolves_to_custom_property(self):
         self.assertIn("background-color:var(--qd-surface)", rule("bg=surface"))
-        self.assertIn("color:var(--qd-fg)", rule("text-color=fg"))
+        self.assertIn("color:var(--qd-fg)", rule("t-color=fg"))
         self.assertIn("border-color:var(--qd-line)", rule("border=line"))
 
-    def test_theme_token_accepts_at_alias(self):
-        self.assertIn("background-color:var(--qd-surface)", rule("bg=@surface"))
-        self.assertIn("color:var(--qd-fg)", rule("text-color=@fg"))
-        self.assertIn("border-color:var(--qd-line)", rule("border=1px|solid|@line"))
+    def test_theme_token_rejects_at_prefix(self):
+        self.assertEqual(rule("bg=@surface"), "")
+        self.assertEqual(rule("t-color=@fg"), "")
+        self.assertEqual(rule("border=1px|solid|@line"), "")
 
     def test_unknown_variable_is_skipped(self):
         self.assertEqual(rule("bg=@unknown"), "")
@@ -244,16 +256,16 @@ class ThemeTests(unittest.TestCase):
 
 class LonghandTests(unittest.TestCase):
     def test_shadow_components_compose(self):
-        for token in ("shadow-x=2px", "shadow-y=6px", "shadow-blur=12px",
-                      "shadow-spread=1px", "shadow-color=line"):
+        for token in ("sh-x=2px", "sh-y=6px", "sh-blur=12px",
+                      "sh-spread=1px", "sh-color=line"):
             out = rule(token)
-            self.assertIn("box-shadow:var(--qd-shadow-x,0)", out)
-        self.assertIn("--qd-shadow-color:var(--qd-line)", rule("shadow-color=line"))
+            self.assertIn("box-shadow:var(--qd-sh-x,0)", out)
+        self.assertIn("--qd-sh-color:var(--qd-line)", rule("sh-color=line"))
 
     def test_text_shadow_components_compose(self):
-        out = rule("text-shadow-blur=4px")
-        self.assertIn("--qd-text-shadow-blur:4px", out)
-        self.assertIn("text-shadow:var(--qd-text-shadow-x,0)", out)
+        out = rule("t-shadow-blur=4px")
+        self.assertIn("--qd-t-shadow-blur:4px", out)
+        self.assertIn("text-shadow:var(--qd-t-shadow-x,0)", out)
 
     def test_ring_components(self):
         self.assertIn("--qd-ring-width:3px", rule("ring-width=3px"))
@@ -262,13 +274,60 @@ class LonghandTests(unittest.TestCase):
     def test_columns_and_object_fit_longhands(self):
         self.assertIn("column-width:200px", rule("column-width=200px"))
         self.assertIn("column-count:3", rule("column-count=3"))
-        self.assertIn("column-width:200px", rule("text-column-width=200px"))
-        self.assertIn("column-count:3", rule("text-column-count=3"))
+        self.assertIn("column-width:200px", rule("t-column-width=200px"))
+        self.assertIn("column-count:3", rule("t-column-count=3"))
         self.assertIn("object-fit:cover", rule("object-fit=cover"))
 
     def test_gap_longhands(self):
         self.assertIn("column-gap:8px", rule("gap-x=8px"))
         self.assertIn("row-gap:12px", rule("gap-y=12px"))
+
+
+class RuleTests(unittest.TestCase):
+    def test_hr_full(self):
+        out = rule("hr=2px|80%|blue-6|dashed")
+        self.assertIn("width:80%", out)
+        self.assertIn("border-width:0", out)
+        self.assertIn("border-top:2px dashed rgb(", out)
+
+    def test_vr_full(self):
+        out = rule("vr=2px|60%|blue-6|dotted")
+        self.assertIn("height:60%", out)
+        self.assertIn("width:0", out)
+        self.assertIn("border-left:2px dotted rgb(", out)
+
+    def test_rule_defaults_and_any_order(self):
+        out = rule("hr=blue-6")
+        self.assertIn("width:100%", out)
+        self.assertIn("background-color:rgb(", out)
+        self.assertIn("border-top:2px dashed var(--qd-line)", rule("hr=dashed|2px|80%"))
+
+    def test_rule_style_aliases(self):
+        self.assertIn("border-top:1px dashed", rule("hr=dash"))
+        self.assertIn("border-left:1px dotted", rule("vr=dot"))
+
+    def test_rule_gradient_overrides_color(self):
+        out = rule("hr-gradient=linear|to-right|blue-6|pink-6")
+        self.assertIn("background-image:linear-gradient(", out)
+        self.assertIn(
+            "background-image:linear-gradient(to bottom",
+            rule("vr-gradient=linear|to-bottom|blue-6|pink-6"),
+        )
+        self.assertEqual(rule("hr-gradient=linear"), "")
+
+    def test_rule_shadow(self):
+        self.assertIn(
+            "box-shadow:0 2px 8px rgba(0,0,0,0.25)",
+            rule("hr-shadow=0|2px|8px|rgba(0,0,0,0.25)"),
+        )
+        self.assertIn("box-shadow:", rule("vr-shadow=blue-6"))
+        self.assertIn("box-shadow:none", rule("hr-shadow=none"))
+
+    def test_rule_radius_composes(self):
+        rules = generate_css(split_classes("hr=2px|80%|blue-6 br=999px"))
+        joined = "\n".join(rules)
+        self.assertIn("background-color:rgb(", joined)
+        self.assertIn("border-radius:999px", joined)
 
 
 class AlphaTests(unittest.TestCase):
@@ -291,14 +350,13 @@ class SwitchTests(unittest.TestCase):
 
     def test_size_variants_scale_toggle_controls(self):
         for kind in ("input-check", "input-radio", "input-switch", "input-range"):
-            small = rule(f"{kind}-sm=blue-8")
             medium = rule(f"{kind}=blue-8")
-            large = rule(f"{kind}-lg=blue-8")
-            extra = rule(f"{kind}-xl=blue-8")
-            self.assertIn("font-size:0.75rem", small, kind)
-            self.assertIn("font-size:0.85rem", medium, kind)
-            self.assertIn("font-size:1rem", large, kind)
-            self.assertIn("font-size:1.2rem", extra, kind)
+            self.assertIn("font-size:1rem", medium, kind)
+            self.assertIn(
+                "font-size:1.2rem",
+                rule(f"{kind}-size=1.2rem"),
+                kind,
+            )
 
 
 class TableComponentTests(unittest.TestCase):
@@ -342,7 +400,7 @@ class TableComponentTests(unittest.TestCase):
         # Even though w=50% may first appear earlier in the project, the table
         # base must be emitted before utilities so w=50% wins.
         rules = generate_css(
-            split_classes("w=50% table=slate-6 radius=1rem")
+            split_classes("w=50% table=slate-6 br=1rem")
         )
         joined = "\n".join(rules)
         self.assertLess(joined.index("width:100%"), joined.index("width:50%"))
@@ -367,7 +425,7 @@ class InheritTests(unittest.TestCase):
         self.assertNotIn("display:", out)
 
     def test_inherit_named_utilities(self):
-        out = rule("inherit=text-color|bg|m|shadow|border")
+        out = rule("inherit=t-color|bg|m|sh|border")
         for decl in (
             "color:inherit",
             "background-color:inherit",
@@ -412,6 +470,7 @@ class GridTests(unittest.TestCase):
             out = rule(token)
             self.assertIn("justify-content:flex-start", out)
             self.assertIn("align-items:flex-start", out)
+            self.assertIn("align-content:flex-start", out)
 
     def test_flex_col_span_presets_removed(self):
         self.assertEqual(rule("flex=col-6"), "")

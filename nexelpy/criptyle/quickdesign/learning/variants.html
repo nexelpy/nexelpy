@@ -34,7 +34,7 @@
 <strong>دونقطه</strong> می‌نویسید:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>مثلاً <code>hover:bg=red-5</code> یا <code>sm:text-size=40px</code>.</p></div>
+  <div class="doc-example-preview is-plain"><p style='margin:0;color:#495057'>مثلاً <code>hover:bg=red-5</code> یا <code>sm:t-size=40px</code>.</p></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">SYNTAX</span>
@@ -47,45 +47,157 @@
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>واریانت</th><th>چه وقت فعال می‌شود</th></tr></thead><tbody><tr><td><code>hover:</code></td><td>وقتی نشانگر روی عنصر است</td></tr><tr><td><code>focus:</code></td><td>وقتی عنصر فوکوس دارد</td></tr><tr><td><code>active:</code></td><td>وقتی در حال کلیک/فشردن است</td></tr><tr><td><code>visited:</code></td><td>لینک بازدیدشده</td></tr><tr><td><code>disabled:</code></td><td>عنصر غیرفعال</td></tr><tr><td><code>checked:</code></td><td>چک‌باکس/رادیو انتخاب‌شده</td></tr><tr><td><code>focus-visible:</code></td><td>فوکوس با کیبورد</td></tr><tr><td><code>focus-within:</code></td><td>وقتی فرزندی فوکوس دارد</td></tr><tr><td><code>first:</code></td><td>اولین فرزند</td></tr><tr><td><code>last:</code></td><td>آخرین فرزند</td></tr></tbody></table></div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><button class="bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9">روی من برو</button></div>
+  <div class="doc-example-preview"><button class="bg=blue-6 t=#fff border=none px=18px py=10px br=8px hover:bg=blue-9">روی من برو</button></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;button class=&quot;bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9&quot;&gt;روی من برو&lt;/button&gt;</code></pre>
+    <pre><code>&lt;button class=&quot;bg=blue-6 t=#fff border=none px=18px py=10px br=8px hover:bg=blue-9&quot;&gt;روی من برو&lt;/button&gt;</code></pre>
   </div>
 </div>
 <h2 id="breakpoints">بریک‌پوینت‌ها<a class="doc-anchor" href="#breakpoints">¶</a></h2>
-<p>این پیشوندها کلاس را داخل یک media query می‌گذارند؛ یعنی از آن عرض به بالا فعال می‌شوند:</p>
-<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>پیشوند</th><th>حداقل عرض</th></tr></thead><tbody><tr><td><code>sm:</code></td><td>640px</td></tr><tr><td><code>md:</code></td><td>768px</td></tr><tr><td><code>lg:</code></td><td>1024px</td></tr><tr><td><code>ws:</code></td><td>1280px</td></tr><tr><td><code>ul:</code></td><td>1536px</td></tr><tr><td><code>uw:</code></td><td>1920px</td></tr></tbody></table></div>
-<p>نام‌های قدیمی <code>xl:</code> (1280px)، <code>2k:</code> (1920px) و
-<code>4k:</code> (2560px) هنوز به‌عنوان نام مستعار کار می‌کنند.</p>
-<div class="doc-callout doc-callout--info">این پیشوندها همان نام و عرض توکن‌های <code>container=</code> هستند (<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ws</code>، <code>ul</code>، <code>uw</code>). پیشوند، قاعده را در media query می‌گذارد؛ توکن container عرض حداکثر تعیین می‌کند. جزئیات در <a href='containers.html'>کانتینر</a>.</div>
+<p>بریک‌پوینت‌ها همان نام و عرض توکن‌های <code>container=</code> هستند:
+<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ws</code>، <code>ul</code> و
+<code>uw</code>. هر بریک‌پوینت یک «باند» دارد؛ یعنی بازه‌ای از عرض صفحه که از
+شروع آن بریک‌پوینت تا یک پیکسل قبل از بریک‌پوینت بعدی ادامه دارد:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>نام</th><th>شروع</th><th>باند دقیق</th></tr></thead><tbody><tr><td><code>sm</code></td><td>640px</td><td>640px – 767.98px</td></tr><tr><td><code>md</code></td><td>768px</td><td>768px – 1023.98px</td></tr><tr><td><code>lg</code></td><td>1024px</td><td>1024px – 1279.98px</td></tr><tr><td><code>ws</code></td><td>1280px</td><td>1280px – 1535.98px</td></tr><tr><td><code>ul</code></td><td>1536px</td><td>1536px – 1919.98px</td></tr><tr><td><code>uw</code></td><td>1920px</td><td>1920px و بالاتر</td></tr></tbody></table></div>
+<p>برای هدف‌گیری هر بریک‌پوینت سه شکل داریم:</p>
+<div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>شکل</th><th>معنی</th><th>media query تولیدشده</th></tr></thead><tbody><tr><td><code>sm:</code></td><td>از <code>sm</code> به بالا</td><td><code>@media (min-width:640px)</code></td></tr><tr><td><code>max-sm:</code></td><td>تا <code>sm</code> و پایین‌تر</td><td><code>@media (max-width:640px)</code></td></tr><tr><td><code>at-sm:</code></td><td>فقط باند <code>sm</code></td><td><code>@media (min-width:640px) and (max-width:767.98px)</code></td></tr></tbody></table></div>
+<p><code>at-&lt;name&gt;</code> بریک‌پوینت بعدی را به‌عنوان سقف خودش برمی‌دارد.
+برای آخرین بریک‌پوینت یعنی <code>at-uw</code> سقفی وجود ندارد و به
+<code>@media (min-width:1920px)</code> تبدیل می‌شود. تنها نام‌های مجاز
+بریک‌پوینت همان شش نام <code>sm</code>، <code>md</code>، <code>lg</code>،
+<code>ws</code>، <code>ul</code> و <code>uw</code> هستند.</p>
+<div class="doc-callout doc-callout--info">سقف باندها <code>0.02px</code> کمتر از بریک‌پوینت بعدی است (<code>767.98px</code> به‌جای <code>768px</code>) تا پیکسل‌های اعشاری دستگاه هرگز دو باند مجاور را هم‌زمان فعال نکنند. این کار با <code>min-width</code>/<code>max-width</code> کلاسیک انجام می‌شود، نه سینتکس بازه‌ای CSS، تا در مرورگرهای قدیمی‌تر هم کار کند.</div>
+<p>باندهای <code>at-*</code> از هم جدا هستند؛ یعنی <code>at-sm</code>،
+<code>at-md</code> و <code>at-lg</code> هیچ‌وقت روی هم نمی‌افتند. این مثال
+دقیقاً یک متن را در هر باند نشان می‌دهد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><p class="d=none at-sm:d=block m=0">sm</p><p class="d=none at-md:d=block m=0">md</p><p class="d=none at-lg:d=block m=0">lg</p></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.p(&quot;sm&quot;, Class=&quot;d=none at-sm:d=block&quot;)   # فقط 640–767.98
+x.p(&quot;md&quot;, Class=&quot;d=none at-md:d=block&quot;)   # فقط 768–1023.98
+x.p(&quot;lg&quot;, Class=&quot;d=none at-lg:d=block&quot;)   # فقط 1024–1279.98</code></pre>
+  </div>
+</div>
 <p>با <code>max-</code> می‌توانید برعکس عمل کنید؛ یعنی از آن عرض به <em>پایین</em> فعال شود:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=blue-2 max-md:bg=red-3 p=12px radius=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div></div>
+  <div class="doc-example-preview"><div class="bg=blue-2 max-md:bg=red-3 p=12px br=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=blue-2 max-md:bg=red-3 p=12px radius=6px&quot;&gt;از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div class=&quot;bg=blue-2 max-md:bg=red-3 p=12px br=6px&quot;&gt;از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز&lt;/div&gt;</code></pre>
   </div>
 </div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><p class="text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p></div>
+  <div class="doc-example-preview"><p class="t-size=16px sm:t-size=24px md:t-size=32px lg:t-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;p class=&quot;text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0&quot;&gt;اندازه‌ی من با عرض صفحه تغییر می‌کند&lt;/p&gt;</code></pre>
+    <pre><code>&lt;p class=&quot;t-size=16px sm:t-size=24px md:t-size=32px lg:t-size=40px m=0&quot;&gt;اندازه‌ی من با عرض صفحه تغییر می‌کند&lt;/p&gt;</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--info">پنجره‌ی مرورگر را کوچک و بزرگ کنید تا اثر <code>sm</code>، <code>md</code> و <code>lg</code> را ببینید.</div>
+<h2 id="media-order">ترتیب خروجی media queryها<a class="doc-anchor" href="#media-order">¶</a></h2>
+<p>ترتیب قواعد در CSS مهم است؛ چون قاعده‌ی بعدی روی قاعده‌ی قبلی می‌نشیند.
+QuickDesign ترتیب خروجی را قطعی و مستقل از ترتیب نوشتن کلاس‌ها می‌کند:</p>
+<ol>
+  <li>قواعد پایه‌ی کامپوننت‌ها قبل از utilityها می‌آیند تا utility همیشه روی
+  پیش‌فرض کامپوننت را بازنویسی کند.</li>
+  <li>در هر لایه، قواعد بدون media قبل از قواعد داخل media می‌آیند.</li>
+  <li>قواعد داخل media این‌طور مرتب می‌شوند:
+    <ul>
+      <li><code>min-width</code> صعودی: <code>sm</code> ← <code>md</code> ←
+      <code>lg</code> ← <code>ws</code> ← <code>ul</code> ← <code>uw</code>؛
+      پس <code>md:</code> در عرض ۷۶۸px به بالا روی <code>sm:</code> می‌نشیند.</li>
+      <li><code>max-width</code> نزولی: <code>max-uw</code> ← ... ←
+      <code>max-md</code> ← <code>max-sm</code>؛ پس در عرض‌های کوچک،
+      <code>max-sm:</code> روی <code>max-md:</code> می‌نشیند.</li>
+      <li>باندهای <code>at-*</code> صعودی: <code>at-sm</code> ← <code>at-md</code>
+      ← ... ← <code>at-ul</code>. (<code>at-uw</code> سقف ندارد و مثل یک
+      <code>min-width</code> ساده منتشر می‌شود.)</li>
+      <li>سایر mediaها مثل <code>print</code> و <code>motion-reduce</code> در
+      انتها و به ترتیب منبع می‌آیند.</li>
+    </ul>
+  </li>
+</ol>
+<p>نتیجه این است که این دو خط خروجی یکسان و درست می‌دهند، هرچند ترتیب
+نوشتن‌شان فرق دارد:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="d=none sm:d=block bg=slate-2 p=10px br=6px">از sm به بالا دیده می‌شوم</div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>Class=&quot;sm:d=block d=none&quot;   # .d=none اول، media دوم ← درست
+Class=&quot;d=none sm:d=block&quot;   # همان ترتیب خروجی</code></pre>
+  </div>
+</div>
+<div class="doc-callout doc-callout--info">چون <code>at-*</code> بعد از <code>sm:</code> و <code>max-*:</code> می‌آید، اگر یک باند <code>at-*</code> با آن‌ها روی یک ویژگی هم‌پوشانی داشته باشد، باند <code>at-*</code> برنده می‌شود.</div>
+<h2 id="response-scale">مقیاس واکنش‌گرا (response-scale)<a class="doc-anchor" href="#response-scale">¶</a></h2>
+<p>اگر بخواهید همه‌ی اندازه‌ها با عرض صفحه کوچک و بزرگ شوند، لازم نیست برای
+هر ویژگی در هر بریک‌پوینت کلاس جدا بنویسید. کافی است یک بار روی والد بگذارید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 p=1rem gap=1rem bg=slate-2 br=8px"><span class="t-size=1rem">متن و فاصله‌ها با عرض صفحه مقیاس می‌شوند</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.nav(Class=&quot;response-scale=0.6|md:0.7|lg:0.8|ws:0.9|ul:1 p=1rem gap=1rem&quot;)</code></pre>
+  </div>
+</div>
+<p>این کلاس یک متغیر ارث‌بری‌شونده به نام <code>--qd-scale</code> می‌سازد.
+مقدار پایه می‌تواند بدون واریانت باشد (<code>0.6</code>) و بقیه با
+بریک‌پوینت‌ها عوض شوند. واریانت‌های <code>min-width</code> (مثل
+<code>sm:</code>)، <code>max-width</code> (مثل <code>max-sm:</code>) و
+باندهای دقیق (مثل <code>at-sm:</code>) پشتیبانی می‌شوند و ترتیبشان طوری
+است که باریک‌ترین بریک‌پوینتِ مطابق برنده شود. باندهای <code>at-*</code>
+جدا از هم‌اند؛ اگر می‌خواهید زیر <code>sm</code> هم مقیاس داشته باشید،
+یک مقدار پایه‌ی بدون واریانت اضافه کنید:
+<code>0.6|at-sm:0.6|at-md:0.7|at-lg:0.8|at-ws:0.9|at-ul:1</code>.
+فقط طول‌های دارای واحد
+<code>px</code>، <code>pt</code>، <code>pc</code>، <code>rem</code>،
+<code>cm</code>، <code>mm</code> و <code>in</code> مقیاس می‌گیرند؛
+درصدها، واحدهای viewport، <code>em</code>، <code>fr</code>، اعداد خالی،
+کلیدواژه‌ها و رنگ‌ها دست‌نخورده می‌مانند. اگر پروژه هیچ
+<code>response-scale</code> نداشته باشد، خروجی CSS اصلاً تغییر نمی‌کند.</p>
+<p>برای اینکه یک عنصر خاص (و زیرمجموعه‌اش) مقیاس نشود، از
+<code>no-rs=*</code> استفاده کنید:</p>
+
+<div class="doc-example">
+  <div class="doc-example-preview"><div class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 gap=1rem bg=slate-2 p=12px br=8px"><span class="t-size=1rem">مقیاس‌شده</span><span class="no-rs=* t-size=1rem ml=1rem">بدون مقیاس</span></div></div>
+  <div class="doc-code">
+    <div class="doc-code-head">
+      <span class="doc-code-lang">PYTHON</span>
+      <button class="doc-copy" data-copy type="button">کپی</button>
+    </div>
+    <pre><code>x.nav(Class=&quot;response-scale=max-sm:0.7|max-md:0.85|max-lg:1 gap=1rem&quot;)
+    x.img(src=&quot;/static/icon/user.png&quot;, Class=&quot;w=60px no-rs=*&quot;)</code></pre>
+  </div>
+</div>
+<p><code>no-rs</code> مقدار <code>--qd-scale</code> را روی <code>1</code>
+می‌گذارد و چون این متغیر ارث‌بری می‌شود، کل زیرشاخه را از مقیاس خارج
+می‌کند. مقدار قابل‌قبول <code>*</code>، <code>all</code> یا <code>1</code>
+است و می‌توان آن را با واریانت هم به کار برد:
+<code>md:no-rs=*</code> (از <code>md</code> به بالا بدون مقیاس) یا
+<code>max-md:no-rs=*</code> (زیر <code>md</code> بدون مقیاس).</p>
+<div class="doc-callout doc-callout--info">توکن‌ها و کامپوننت‌هایی که اندازه‌شان را QuickDesign تعیین می‌کند (مثل <code>btn</code>، <code>input-*</code>، <code>neu</code>، <code>glass</code>، <code>svg-size</code>، <code>circle</code>، سایه‌ها، حاشیه‌ها و <code>hr</code>/<code>vr</code>) هم مقیاس می‌گیرند. متن‌های بدون اندازه‌ی صریح (اندازه‌ی پیش‌فرض مرورگر) مقیاس نمی‌گیرند؛ اگر می‌خواهید مقیاس شوند، <code>t-size=1rem</code> بدهید.</div>
 <h2 id="media">واریانت‌های مدیا و حالت<a class="doc-anchor" href="#media">¶</a></h2>
 <p>علاوه بر بریک‌پوینت، واریانت‌هایی برای تم تاریک، چاپ، کاهش انیمیشن،
 حالت والد/همسایه و دسترس‌پذیری داریم:</p>
@@ -94,14 +206,14 @@
 <code>group-hover:</code> بدهید:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="group bg=slate-2 p=14px radius=8px"><div class="bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff">روی والد برو</div></div></div>
+  <div class="doc-example-preview"><div class="group bg=slate-2 p=14px br=8px"><div class="bg=blue-3 group-hover:bg=blue-8 p=10px br=6px t=#fff">روی والد برو</div></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;group bg=slate-2 p=14px radius=8px&quot;&gt;
-  &lt;div class=&quot;bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff&quot;&gt;روی والد برو&lt;/div&gt;
+    <pre><code>&lt;div class=&quot;group bg=slate-2 p=14px br=8px&quot;&gt;
+  &lt;div class=&quot;bg=blue-3 group-hover:bg=blue-8 p=10px br=6px t=#fff&quot;&gt;روی والد برو&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
@@ -109,27 +221,27 @@
 انتخاب آن تغییر می‌کند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><input type="checkbox" class="peer"><div class="bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px">با تیک زدن سبز می‌شوم</div></div>
+  <div class="doc-example-preview"><input type="checkbox" class="peer"><div class="bg=slate-2 peer-checked:bg=green-5 p=10px br=6px mt=8px">با تیک زدن سبز می‌شوم</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
     <pre><code>&lt;input type=&quot;checkbox&quot; class=&quot;peer&quot;&gt;
-&lt;div class=&quot;bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px&quot;&gt;با تیک زدن سبز می‌شوم&lt;/div&gt;</code></pre>
+&lt;div class=&quot;bg=slate-2 peer-checked:bg=green-5 p=10px br=6px mt=8px&quot;&gt;با تیک زدن سبز می‌شوم&lt;/div&gt;</code></pre>
   </div>
 </div>
 <p><code>aria-*</code> و <code>data-*</code> بر اساس ویژگی‌های HTML فعال می‌شوند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px">aria-expanded=true</div><div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px">data-active</div></div>
+  <div class="doc-example-preview"><div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px br=6px">aria-expanded=true</div><div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px br=6px mt=8px">data-active</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div aria-expanded=&quot;true&quot; class=&quot;aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px&quot;&gt;aria-expanded=true&lt;/div&gt;
-&lt;div data-active class=&quot;data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px&quot;&gt;data-active&lt;/div&gt;</code></pre>
+    <pre><code>&lt;div aria-expanded=&quot;true&quot; class=&quot;aria-expanded:bg=red-5 bg=slate-2 p=10px br=6px&quot;&gt;aria-expanded=true&lt;/div&gt;
+&lt;div data-active class=&quot;data-active:bg=blue-5 bg=slate-2 p=10px br=6px mt=8px&quot;&gt;data-active&lt;/div&gt;</code></pre>
   </div>
 </div>
 <div class="doc-callout doc-callout--info"><code>dark:</code> و <code>light:</code> بر اساس <code>data-theme</code> روی <code>&lt;html&gt;</code> فعال می‌شوند. برای سوییچ دستی، صفحه‌ی <a href='theme.html'>تم روشن/تاریک</a> را ببینید.</div>
@@ -140,67 +252,67 @@
 <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>واریانت</th><th>نتیجه</th></tr></thead><tbody><tr><td><code>before:</code></td><td>قبل از محتوای عنصر (::before)</td></tr><tr><td><code>after:</code></td><td>بعد از محتوای عنصر (::after)</td></tr><tr><td><code>placeholder:</code></td><td>متن راهنمای ورودی (::placeholder)</td></tr></tbody></table></div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=slate-2 p=10px radius=6px"><span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span></div></div>
+  <div class="doc-example-preview"><div class="bg=slate-2 p=10px br=6px"><span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:br=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=slate-2 p=10px radius=6px&quot;&gt;
-  &lt;span class=&quot;before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px&quot;&gt;نقطه‌ی قرمز قبل از متن&lt;/span&gt;
+    <pre><code>&lt;div class=&quot;bg=slate-2 p=10px br=6px&quot;&gt;
+  &lt;span class=&quot;before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:br=999px before:mr=8px&quot;&gt;نقطه‌ی قرمز قبل از متن&lt;/span&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><input type="text" class="input-text=blue-8 placeholder:text-color=slate-8" placeholder="placeholder خاکستری"></div>
+  <div class="doc-example-preview"><input type="text" class="input-text=blue-8 placeholder:t-color=slate-8" placeholder="placeholder خاکستری"></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8 placeholder:text-color=slate-8&quot; placeholder=&quot;placeholder خاکستری&quot;&gt;</code></pre>
+    <pre><code>&lt;input type=&quot;text&quot; class=&quot;input-text=blue-8 placeholder:t-color=slate-8&quot; placeholder=&quot;placeholder خاکستری&quot;&gt;</code></pre>
   </div>
 </div>
 <h2 id="stack">ترکیب واریانت‌ها<a class="doc-anchor" href="#stack">¶</a></h2>
 <p>واریانت‌ها را می‌شود روی هم گذاشت. ترتیب منطقی: بریک‌پوینت، بعد حالت:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">رنگ با اندازه‌ی صفحه و hover عوض می‌شود</div></div>
+  <div class="doc-example-preview"><div class="bg=slate-2 p=16px br=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">رنگ با اندازه‌ی صفحه و hover عوض می‌شود</div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;div class=&quot;bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6&quot;&gt;
+    <pre><code>&lt;div class=&quot;bg=slate-2 p=16px br=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6&quot;&gt;
   رنگ با اندازه‌ی صفحه و hover عوض می‌شود
 &lt;/div&gt;</code></pre>
   </div>
 </div>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><a href="#" class="text=blue-8 hover:text=blue-11 focus:text=red-9">لینک با حالت‌های مختلف</a></div>
+  <div class="doc-example-preview"><a href="#" class="t=blue-8 hover:t=blue-11 focus:t=red-9">لینک با حالت‌های مختلف</a></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
-    <pre><code>&lt;a href=&quot;#&quot; class=&quot;text=blue-8 hover:text=blue-11 focus:text=red-9&quot;&gt;لینک با حالت‌های مختلف&lt;/a&gt;</code></pre>
+    <pre><code>&lt;a href=&quot;#&quot; class=&quot;t=blue-8 hover:t=blue-11 focus:t=red-9&quot;&gt;لینک با حالت‌های مختلف&lt;/a&gt;</code></pre>
   </div>
 </div>
 <h2 id="responsive">مثال واکنش‌گرا<a class="doc-anchor" href="#responsive">¶</a></h2>
 <p>در موبایل هر ستون تمام‌عرض است و از <code>md</code> به بالا هر کدام نصف عرض می‌شوند:</p>
 
 <div class="doc-example">
-  <div class="doc-example-preview"><div class="flex=row"><div class="col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0">ستون ۱</div><div class="col=12 md:col=6 bg=green-5 p=12px radius=6px">ستون ۲</div></div></div>
+  <div class="doc-example-preview"><div class="flex=row"><div class="col=12 md:col=6 bg=green-3 p=12px br=6px mb=12px md:mb=0">ستون ۱</div><div class="col=12 md:col=6 bg=green-5 p=12px br=6px">ستون ۲</div></div></div>
   <div class="doc-code">
     <div class="doc-code-head">
       <span class="doc-code-lang">HTML</span>
       <button class="doc-copy" data-copy type="button">کپی</button>
     </div>
     <pre><code>&lt;div class=&quot;flex=row&quot;&gt;
-  &lt;div class=&quot;col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0&quot;&gt;ستون ۱&lt;/div&gt;
-  &lt;div class=&quot;col=12 md:col=6 bg=green-5 p=12px radius=6px&quot;&gt;ستون ۲&lt;/div&gt;
+  &lt;div class=&quot;col=12 md:col=6 bg=green-3 p=12px br=6px mb=12px md:mb=0&quot;&gt;ستون ۱&lt;/div&gt;
+  &lt;div class=&quot;col=12 md:col=6 bg=green-5 p=12px br=6px&quot;&gt;ستون ۲&lt;/div&gt;
 &lt;/div&gt;</code></pre>
   </div>
 </div>

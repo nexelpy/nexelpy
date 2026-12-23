@@ -110,17 +110,55 @@ def _parse(source: str, filename: str):
         return None
 
 
+def _is_class_attribute_target(target):
+    """True for ``something.attribute["class"]`` (case-insensitive key)."""
+    if not isinstance(target, ast.Subscript):
+        return False
+    owner = target.value
+    if not (isinstance(owner, ast.Attribute) and owner.attr == "attribute"):
+        return False
+    key = target.slice
+    return (
+        isinstance(key, ast.Constant)
+        and isinstance(key.value, str)
+        and key.value.lower() == "class"
+    )
+
+
+def _string_literal(node):
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    return None
+
+
 def _class_tokens(tree):
     literals = []
     for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        for keyword in node.keywords:
-            if keyword.arg != "Class":
+        if isinstance(node, ast.Call):
+            for keyword in node.keywords:
+                if keyword.arg != "Class":
+                    continue
+                value = keyword.value
+                text = _string_literal(value)
+                if text is not None:
+                    literals.append((value.lineno, value.col_offset, text))
+        elif isinstance(node, ast.Assign):
+            for target in node.targets:
+                if not _is_class_attribute_target(target):
+                    continue
+                text = _string_literal(node.value)
+                if text is not None:
+                    literals.append(
+                        (node.value.lineno, node.value.col_offset, text)
+                    )
+        elif isinstance(node, ast.AnnAssign):
+            if node.value is None or not _is_class_attribute_target(node.target):
                 continue
-            value = keyword.value
-            if isinstance(value, ast.Constant) and isinstance(value.value, str):
-                literals.append((value.lineno, value.col_offset, value.value))
+            text = _string_literal(node.value)
+            if text is not None:
+                literals.append(
+                    (node.value.lineno, node.value.col_offset, text)
+                )
 
     found = []
     seen = set()

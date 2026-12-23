@@ -10,17 +10,22 @@ from .errors import NtgBuildError
 from .highlight.render import render_code
 from .parser import (
     Comment,
+    ElementRef,
     FuncDef,
     Node,
     Params,
     RawLine,
+    SearchDirective,
     Tag,
     WidgetCall,
+    WidgetBlock,
     split_params,
 )
 
 INDENT = "    "
 LIST_TAGS = {"ul", "ol"}
+TABLE_HEAD_TAGS = {"th", "head"}
+TABLE_BODY_TAGS = {"tb", "body"}
 RENDERER_PARAM = "__nexel__"
 CODE_ARG_RE = re.compile(
     r"^([A-Za-z_][A-Za-z0-9_]*)\s*/\s*([A-Za-z0-9_+-]+)\s*=(.*)$", re.S
@@ -83,6 +88,18 @@ def _flatten_attrs(attrs: str) -> str:
         out.append(char)
         index += 1
     return "".join(out).strip()
+
+
+def _split_cells(line: str) -> list[str]:
+    """Split a pipe-separated table row into trimmed cells.
+
+    A trailing pipe (``1 | alex | 23 |``) is ignored so rows may end with
+    ``|`` without producing an empty final cell.
+    """
+    cells = [cell.strip() for cell in line.split("|")]
+    while cells and cells[-1] == "":
+        cells.pop()
+    return cells
 
 
 def _call(node: Tag, renderer: str) -> str:
@@ -148,6 +165,16 @@ def _widget_call(node: WidgetCall, renderer: str, colors) -> str:
     return f"{node.name}({suffix})"
 
 
+def _references_name(children: list[Node], name: str) -> bool:
+    """True when a child tree uses ``name:`` as an element reference."""
+    for node in children:
+        if isinstance(node, ElementRef) and node.name == name:
+            return True
+        if _references_name(getattr(node, "children", []), name):
+            return True
+    return False
+
+
 class _Renderer:
     def __init__(self, colors=None, renderer_name="x"):
         self.colors = colors
@@ -158,7 +185,7 @@ class _Renderer:
         index = 0
         while index < len(children):
             node = children[index]
-            if isinstance(node, (Params, FuncDef)):
+            if isinstance(node, (Params, FuncDef, SearchDirective)):
                 index += 1
                 continue
             if (
@@ -217,16 +244,95 @@ class _Renderer:
             )
             return
 
+        if isinstance(node, WidgetBlock):
+            call = _widget_call(node, self.renderer_name, self.colors)
+            if not node.children:
+                self.lines.append(f"{pad}{call}")
+            elif node.returns:
+                if len(node.returns) == 1 and not _references_name(
+                    node.children, node.returns[0]
+                ):
+                    self.lines.append(f"{pad}with {call}:")
+                    self.render_children(
+                        node.children, level + 1, node.name
+                    )
+                else:
+                    targets = ", ".join(node.returns)
+                    self.lines.append(f"{pad}{targets} = {call}")
+                    if len(node.returns) == 1:
+                        self.lines.append(
+                            f"{pad}with {node.returns[0]}:"
+                        )
+                        self.render_children(
+                            node.children, level + 1, node.name
+                        )
+                    else:
+                        self.render_children(
+                            node.children, level, node.name
+                        )
+            else:
+                raise NtgBuildError(
+                    "widget block requires the helper to return named "
+                    "elements",
+                    path=None,
+                    line=node.line,
+                )
+            return
+
+        if isinstance(node, ElementRef):
+            self.lines.append(f"{pad}with {node.name}:")
+            if node.children:
+                self.render_children(node.children, level + 1, node.name)
+            else:
+                self.lines.append(f"{pad}{INDENT}pass")
+            return
+
         if node.name == "code" and node.lang:
             self._render_highlighted_code(node, level, parent_name)
             return
 
+        if parent_name == "table" and node.name in TABLE_HEAD_TAGS:
+            self._render_table_section(node, level, "thead", "th")
+            return
+        if parent_name == "table" and node.name in TABLE_BODY_TAGS:
+            self._render_table_section(node, level, "tbody", "td")
+            return
+
         call = _call(node, self.renderer_name)
+        if node.assign:
+            if node.children:
+                self.lines.append(f"{pad}with {call} as {node.assign}:")
+                self.render_children(node.children, level + 1, node.name)
+            else:
+                self.lines.append(f"{pad}{node.assign} = {call}")
+            return
         if node.children:
             self.lines.append(f"{pad}with {call}:")
             self.render_children(node.children, level + 1, node.name)
         else:
             self.lines.append(f"{pad}{call}")
+
+    def _render_table_section(self, node: Tag, level: int, section_tag: str, cell_tag: str):
+        pad = INDENT * level
+        renderer = self.renderer_name
+        args = [_flatten_attrs(node.attrs)] if node.attrs is not None else []
+        call = f"{renderer}.{section_tag}({', '.join(args)})"
+        self.lines.append(f"{pad}with {call}:")
+        rows = [
+            line for line in (node.text or "").splitlines() if line.strip()
+        ]
+        if rows:
+            for row in rows:
+                self.lines.append(f"{pad}{INDENT}with {renderer}.tr():")
+                for cell in _split_cells(row):
+                    self.lines.append(
+                        f"{pad}{INDENT * 2}{renderer}.{cell_tag}("
+                        f"{_py_text(cell)})"
+                    )
+        elif node.children:
+            self.render_children(node.children, level + 1, section_tag)
+        else:
+            self.lines.append(f"{pad}{INDENT}pass")
 
     def _render_highlighted_code(self, node: Tag, level: int, parent_name):
         pad = INDENT * level
@@ -277,7 +383,9 @@ def function_name_for(path) -> str:
 
 def has_highlighted_code(nodes: list[Node]) -> bool:
     for node in nodes:
-        if isinstance(node, (FuncDef, RawLine)):
+        if isinstance(node, SearchDirective):
+            continue
+        if isinstance(node, (FuncDef, RawLine, WidgetBlock, ElementRef)):
             if has_highlighted_code(node.children):
                 return True
         elif isinstance(node, Tag):
@@ -314,20 +422,65 @@ def generate(
     renderer.render_children(nodes, level=1, parent_name=None)
 
     params = next((node for node in nodes if isinstance(node, Params)), None)
-    signature = f"({params.raw})" if params and params.raw else "()"
+    mode = params.kind if params is not None else "widget"
     funcdef_list = [node for node in nodes if isinstance(node, FuncDef)]
 
-    lines = ["from nexelpy import Plugin", ""]
+    cached = params is not None and getattr(params, "cache", False)
+    lines: list[str] = []
+    if mode == "plugin":
+        lines.append("from nexelpy import Plugin")
+    if cached:
+        lines.append("from functools import cache")
+    if lines:
+        lines.append("")
     for funcdef in funcdef_list:
         lines.extend(_render_funcdef(funcdef, colors))
         lines.append("")
-    lines.append(f"async def {function_name}{signature}:")
-    lines.append(f"{INDENT}x = Plugin(__file__)")
+
+    if mode == "plugin":
+        signature = f"({params.raw})" if params and params.raw else "()"
+        if cached:
+            lines.append("@cache")
+        lines.append(f"async def {function_name}{signature}:")
+        lines.append(f"{INDENT}x = Plugin(__file__)")
+    else:
+        parts = ["view"]
+        if params and params.raw:
+            parts.append(params.raw)
+        signature = "(" + ", ".join(parts) + ")"
+        if cached:
+            lines.append("@cache")
+        lines.append(f"def {function_name}{signature}:")
+        lines.append(f"{INDENT}x = view")
+
     if css_href and has_highlighted_code(nodes):
         lines.append(
             f"{INDENT}x.link(parent=x.headTag, rel=\"stylesheet\", "
             f"href=x.url({_py_string(css_href)}))"
         )
     lines.extend(renderer.lines)
-    lines.append(f"{INDENT}return x.RESPONSE()")
+    if mode == "plugin":
+        lines.append(f"{INDENT}return x.RESPONSE()")
+    else:
+        lines.append(f"{INDENT}return x")
+
+    if any("_ntg_id(" in line for line in lines):
+        directive = next(
+            (node for node in nodes if isinstance(node, SearchDirective)),
+            None,
+        )
+        base = directive.id_base if directive is not None else ""
+        start = directive.id_start if directive is not None else 0
+        init = f"{{{_py_string(base)}: {start}}}" if base else "{}"
+        helper_lines = [
+            f"_ntg_counts = {init}",
+            "",
+            "def _ntg_id(base):",
+            f"{INDENT}_ntg_counts[base] = _ntg_counts.get(base, 0) + 1",
+            f'{INDENT}return f"{{base}}-{{_ntg_counts[base]}}"',
+            "",
+        ]
+        insert_at = 2 if mode == "plugin" else 0
+        lines[insert_at:insert_at] = helper_lines
+
     return "\n".join(lines) + "\n"

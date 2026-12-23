@@ -8,6 +8,7 @@ from .api import build_source
 from .css import build_css, css_path_for, parse_colors, relative_href, write_css
 from .errors import NtgError
 from .log import log_error, log_summary
+from .search import write_search_index
 
 DEFAULT_IGNORE = {
     ".git",
@@ -118,13 +119,17 @@ class NTG:
         css_href = None
         if css_path is not None:
             css_href = relative_href(path.with_suffix(".py"), css_path)
+        search_entries: list[dict] = []
         generated = build_source(
             text,
             path=path,
             colors=self.colors,
             css_href=css_href,
             write_css_file=False,
+            search_entries=search_entries,
         )
+        if search_entries:
+            self._search_entries.extend(search_entries)
         target = path.with_suffix(".py")
         try:
             current = target.read_text(encoding="utf-8")
@@ -139,6 +144,7 @@ class NTG:
         _, class_colors = parse_colors(self.colors)
         write_css(self.file, build_css(class_colors))
         css_path = css_path_for(self.file)
+        self._search_entries: list[dict] = []
 
         for path in self.iter_ntg_files():
             try:
@@ -157,6 +163,7 @@ class NTG:
                 self.built.append(written)
             else:
                 self.unchanged.append(path.with_suffix(".py"))
+        write_search_index(self.file, self._search_entries)
         if self.verbose:
             log_summary(
                 total=len(self.built) + len(self.unchanged) + len(self.errors),

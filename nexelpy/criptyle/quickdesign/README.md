@@ -66,18 +66,18 @@ can layer a base theme and page overrides.
 ```python
 variables = {"@color1": "#fff", "@size1": "27px"}
 
-x.h1("Hi", Class="text=@color1")
+x.h1("Hi", Class="t=@color1")
 x.div(Class="p=@size1")
 ```
 
-The class name in HTML stays `text=@color1`; only the value `#fff` is written
+The class name in HTML stays `t=@color1`; only the value `#fff` is written
 into the CSS declaration. Variables may reference other variables.
 
 **Macros** use `@@name` and are a named bundle of classes that becomes one CSS
 class:
 
 ```python
-macros = {"@@btn": "bg=red-4 text=red-20 hover:bg=red-6 p=@size1"}
+macros = {"@@btn": "bg=red-4 t=red-20 hover:bg=red-6 p=@size1"}
 
 x.button("go", Class="@@btn")
 x.div(Class="p=2 @@btn m=1")   # extra classes before/after are fine
@@ -96,7 +96,7 @@ picks them up automatically:
 ```python
 # theme.py — anywhere in the project
 __QDvar__ = {"@color1": "#fff", "@size1": "27px"}
-__QDmacro__ = {"@@btn": "bg=red-4 text=red-20 p=@size1 radius=2rem"}
+__QDmacro__ = {"@@btn": "bg=red-4 t=red-20 p=@size1 br=2rem"}
 ```
 
 Both accept a dict or a list of dicts (later dicts win). Files are scanned in
@@ -110,8 +110,7 @@ discovered values.
 QuickDesign ships a small semantic palette so you do not need a `dark:` class
 for every element. These token names are accepted anywhere a color is accepted:
 
-Write them without `@` (`bg=surface`). The `bg=@surface` form is also accepted
-as a compatibility alias.
+Write them without `@` (`bg=surface`).
 
 | Token | Meaning | Light | Dark |
 | :--- | :--- | :--- | :--- |
@@ -123,8 +122,8 @@ as a compatibility alias.
 | `primary` / `primary-fg` | accent and text on it | blue / white | blue / white |
 
 ```python
-x.div(Class="bg=bg text-color=fg")
-x.div(Class="bg=surface border=line radius=12px p=16px")
+x.div(Class="bg=bg t-color=fg")
+x.div(Class="bg=surface border=line br=12px p=16px")
 ```
 
 Each token compiles to `var(--qd-<name>)`. The generated CSS defines the light
@@ -162,17 +161,17 @@ removing the attribute returns to the light default.
 
 | Group | Utilities |
 | :--- | :--- |
-| Color | `bg` `text-color` `fill` `stroke` `caret` `accent` |
-| Size | `w` `h` `mw` `mh` `min-w` `min-h` `m` `mt` `mr` `mb` `ml` `p` `pt` `pr` `pb` `pl` `radius` `gap` `gap-x` `gap-y` `space-x` `space-y` `top` `right` `bottom` `left` |
+| Color | `bg` `t-color` `fill` `stroke` `caret` `accent` |
+| Size | `w` `h` `mw`/`max-w` `mh`/`max-h` `min-w` `min-h` `m` `mt` `mr` `mb` `ml` `p` `pt` `pr` `pb` `pl` `br` `gap` `gap-x` `gap-y` `space-x` `space-y` `top` `right` `bottom` `left` |
 | Shorthand (two props) | `mx` `my` `px` `py` |
 | Border / outline | `border` `border-t/r/b/l/x/y` + `border-width/style/color` + per-side longhands `outline` `outline-width/style/color` |
-| Shadow | `shadow` `shadow-x` `shadow-y` `shadow-blur` `shadow-spread` `shadow-color` |
+| Shadow | `sh` `sh-x` `sh-y` `sh-blur` `sh-spread` `sh-color` |
 | Layout | `container` `flex` `d` `reader` |
 | Flex props | `flex-short` `flex-grow` `flex-shrink` `flex-basis` `flex-order` `flex-self` `flex-content` `flex-justify` `flex-items` `flex-dir` `flex-wrap` `flex-flow` `flex-gap` `flex-gap-x` `flex-gap-y` |
 | Grid | `grid` `col` `grid-cols` `grid-rows` `grid-flow` `grid-auto-cols` `grid-auto-rows` `grid-gap` `grid-gap-x` `grid-gap-y` `grid-justify` `grid-content` `grid-items` `grid-self` `grid-justify-items` `grid-justify-self` `grid-col` `grid-row` `grid-area` |
-| Typography | `text` `text-font` `text-size` `text-weight` `text-style` `text-leading` `text-tracking` `text-align` `text-align-x` `text-align-y` `text-decoration` `text-underline` `text-color` `text-shadow` `text-dir` … |
-| Gradients | `bg-gradient` `text-gradient` `border-gradient` |
-| Interaction | `text-select` `cursor` `opacity` |
+| Typography | `t` `t-font` `t-size` `t-weight` `t-style` `t-leading` `t-tracking` `t-align` `t-align-x` `t-align-y` `t-decoration` `t-underline` `t-color` `t-shadow` `t-dir` … |
+| Gradients | `bg-gradient` `t-gradient` `border-gradient` |
+| Interaction | `t-select` `cursor` `opacity` `zoom` |
 | Inheritance | `inherit` `no-inherit` |
 | Transform | `rotate` `scale` `translate` `skew` `origin` |
 | Lists | `list` `list-type` `list-img` `list-position` |
@@ -181,9 +180,9 @@ removing the attribute returns to the light default.
 | Components | `btn` |
 | Form controls | `input-text` `input-area` `input-select` `input-check` `input-radio` `input-switch` `input-range` `input-file` `input-color` |
 | Layout & box | `pos` `z` `overflow` `overflow-x` `overflow-y` `inset` `inset-x` `inset-y` `visible` `aspect` `float` `clear` `clip` `blend` `isolate` `object` `object-pos` |
-| Dividers & rings | `divide` `divide-x` `divide-y` `ring` `ring-width` `ring-color` |
+| Dividers & rings | `divide` `divide-x` `divide-y` `hr` `vr` `ring` `ring-width` `ring-color` |
 | Tables | `table-layout` `border-collapse` `border-spacing` `caption-side` `empty-cells` |
-| Breakpoints | `sm:` `md:` `lg:` `ws:` `ul:` `uw:` and `max-*:` (legacy `xl:` `2k:` `4k:`) |
+| Breakpoints | `sm:` `md:` `lg:` `ws:` `ul:` `uw:`, `max-*:`, `at-*:` |
 | States | `hover:` `focus:` `active:` `visited:` `disabled:` `checked:` `focus-visible:` `focus-within:` `first:` `last:` |
 | Variants | `dark:` `light:` `print:` `motion-reduce:` `group-hover:` `peer-checked:` `before:` `after:` `placeholder:` `rtl:` `ltr:` `aria-*:` `data-*:` |
 
@@ -197,11 +196,11 @@ x.div(Class="container=lg flex=row-center-between bg=slate-2 p=16px")
 ```
 
 Commas are not separators, so a value such as `bg=rgb(23,23,23)` stays in one
-piece. A value cannot contain a real space; see how `shadow` handles that.
+piece. A value cannot contain a real space; see how `sh` handles that.
 
 Rules are emitted in two layers. Base components/presets (`table*`, `btn*`,
 `input-*`, `container`, `flex`) come first; plain utilities come after. So a
-utility like `w=50%` or `radius=1rem` always overrides a component default
+utility like `w=50%` or `br=1rem` always overrides a component default
 (e.g. `table`'s `width:100%`), no matter where either class first appeared in
 the project. Within each layer, classes keep first-seen source order, so a
 later class still overrides an earlier one — that is what lets a compact form
@@ -217,10 +216,10 @@ x.h1(Class="border=slate-20 border=1px|dotted|teal-6")
 - Colors. If the value is a palette key (`red`, `red-5`) it is looked up in the
   shared palette; any other value is written straight into the CSS value. That
   gives you both systems at once: `bg=red-5`, `bg=navy`, `bg=#fff`,
-  `bg=rgb(23,23,23)`, `text-color=hsl(200,80%,50%)`.
+  `bg=rgb(23,23,23)`, `t-color=hsl(200,80%,50%)`.
 - Sizes. No lookup at all. Whatever you write after `=` goes verbatim into the
   CSS value, so there is no fixed scale: `w=123px`, `p=1.75rem`, `h=42vh`,
-  `text-size=13.5pt`. You provide the unit.
+  `t-size=13.5pt`. You provide the unit.
 - Digits. Persian and Arabic-Indic digits in values are normalized to ASCII,
   so `divide=۱px|slate-۶` works like `divide=1px|slate-6`.
 
@@ -276,8 +275,8 @@ palette color is accepted. `bg=none` is a shortcut for `bg=transparent`.
 | `bg=red-5` | light red |
 | `bg=red-18` | dark red |
 | `bg=red` | mid red |
-| `text-color=slate-1` | near-white text |
-| `text-color=slate-20` | near-black text |
+| `t-color=slate-1` | near-white text |
+| `t-color=slate-20` | near-black text |
 
 ## Variants
 
@@ -288,18 +287,73 @@ are parsed only up to the `=`, so a `:` inside a value (like a gradient stop
 **Pseudo-classes:** `hover` `focus` `active` `visited` `disabled` `checked`
 `focus-visible` `focus-within` `first` `last`.
 
-**Breakpoints (min-width):**
+**Breakpoints:**
 
-| Prefix | Min width | Prefix | Min width |
-| :--- | :--- | :--- | :--- |
-| `sm` | 640px | `ws` | 1280px |
-| `md` | 768px | `ul` | 1536px |
-| `lg` | 1024px | `uw` | 1920px |
+| Name | Width | Exact band (`at-<name>`) |
+| :--- | :--- | :--- |
+| `sm` | 640px | 640px – 767.98px |
+| `md` | 768px | 768px – 1023.98px |
+| `lg` | 1024px | 1024px – 1279.98px |
+| `ws` | 1280px | 1280px – 1535.98px |
+| `ul` | 1536px | 1536px – 1919.98px |
+| `uw` | 1920px | 1920px and up |
 
-Legacy aliases still work: `xl` (1280px), `2k` (1920px), `4k` (2560px).
+There are three ways to target a breakpoint:
 
-**Max-width:** any breakpoint as `max-<name>`, e.g. `max-sm:` `max-md:`
-`max-uw:` → `@media (max-width:...)`.
+| Form | Meaning | Media query |
+| :--- | :--- | :--- |
+| `sm:` | from `sm` **up** (min-width) | `@media (min-width:640px)` |
+| `max-sm:` | up to `sm` (max-width) | `@media (max-width:640px)` |
+| `at-sm:` | **only** the `sm` band | `@media (min-width:640px) and (max-width:767.98px)` |
+
+`at-<name>` uses the next breakpoint as its upper bound. `at-uw` (the last
+canonical breakpoint) has no upper bound and becomes `@media (min-width:1920px)`.
+
+The upper bound uses `0.02px` less than the next breakpoint
+(`767.98px` instead of `768px`) so fractional device pixels never match two
+adjacent bands at once. This uses classic `min-width`/`max-width` queries
+rather than CSS range syntax, for older-browser support.
+
+```python
+x.p("sm", Class="d=none at-sm:d=block")   # only 640–767.98
+x.p("md", Class="d=none at-md:d=block")   # only 768–1023.98
+x.p("lg", Class="d=none at-lg:d=block")   # only 1024–1279.98
+```
+
+Exact bands are disjoint from each other, so `at-sm`, `at-md`, `at-lg`, ...
+never override one another.
+
+**Media ordering (deterministic):**
+
+Generated rules are ordered so responsive overrides do not depend on where a
+class first appeared in the project:
+
+1. Base-component rules come before utility rules, so utilities always override
+   component defaults.
+2. Within each layer (base components, then utilities), non-media rules come
+   before media rules.
+3. Media rules are sorted by breakpoint:
+   - `min-width` ascending: `sm` → `md` → `lg` → `ws` → `ul` → `uw`.
+   - `max-width` descending: `max-uw` → ... → `max-md` → `max-sm`
+     (so the narrowest matching `max-*` wins).
+   - `at-*` bands with an upper bound ascending: `at-sm` → `at-md` → ...
+     → `at-ul`. (`at-uw` has no upper bound, so it is emitted as a plain
+     `min-width` rule: `@media (min-width:1920px)`.)
+   - other media (`print`, `motion-reduce`) last, in source order.
+
+Because non-media rules always come before media rules, this works regardless
+of source order:
+
+```python
+Class="sm:d=block d=none"   # .d=none is emitted first, media second → correct
+Class="d=none sm:d=block"   # same generated order
+```
+
+Because `min-width` rules are sorted ascending, `md:` overrides `sm:` at
+`≥768px` regardless of source order. Because `max-width` rules are sorted
+descending, `max-sm:` overrides `max-md:` at `≤640px`. Because `at-*` comes
+after both, an `at-*` band wins if it overlaps `sm:`/`max-*` on the same
+property.
 
 **Media / state variants:**
 
@@ -323,12 +377,13 @@ hover:bg=red-5            # .hover\:bg\=red-5:hover { ... }
 sm:bg=blue-2              # @media (min-width:640px) { ... }
 sm:hover:bg=green-8       # media query plus :hover
 max-md:bg=red-5           # @media (max-width:768px) { ... }
+at-md:bg=red-5            # @media (min-width:768px) and (max-width:1023.98px) { ... }
 dark:bg=slate-18          # only under [data-theme="dark"]
 group-hover:bg=red-5      # .group:hover .group-hover\:bg\=red-5 { ... }
 peer-checked:bg=green-5   # .peer:checked ~ .peer-checked\:bg\=green-5 { ... }
 before:bg=red-5           # .before\:bg\=red-5::before { content:""; ... }
-placeholder:text-color=slate-8   # ...::placeholder { ... }
-rtl:text-align=right      # .rtl\:text-align\=right:dir(rtl) { ... }
+placeholder:t-color=slate-8   # ...::placeholder { ... }
+rtl:t-align=right      # .rtl\:t-align\=right:dir(rtl) { ... }
 aria-expanded:bg=red-5    # ...[aria-expanded="true"] { ... }
 data-active:bg=red-5      # ...[data-active] { ... }
 ```
@@ -344,8 +399,99 @@ x.button("Reset", click=["removeAttr", "html", "data-theme"])
 
 The breakpoint prefixes are `sm md lg ws ul uw`. They use the same names and
 widths as the `container=` tokens (see Container below): a prefix wraps the rule
-in a media query, while a `container=` token sets a max-width. Legacy aliases
-`xl` (1280px), `2k` (1920px) and `4k` (2560px) are still accepted.
+in a media query, while a `container=` token sets a max-width.
+
+## Responsive scaling (`response-scale`)
+
+Instead of writing every size utility once per breakpoint, put a single
+`response-scale` on a parent. It sets an inheritable `--qd-scale` custom
+property, and every scalable length inside that subtree is multiplied by it:
+
+```python
+with x.nav(Class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 p=1rem gap=1rem"):
+    x.button("☰", Class="btn-size=1.5rem")
+    x.span(Class="svg-url=/static/icon/home-40.svg svg-size=30px")
+    x.a("Home", Class="t-size=1.2rem")
+```
+
+The token accepts `variant:factor` parts separated by `|`. A bare number (no
+`variant:`) sets the base value. `min-width` variants (`sm`, `md`, `lg`, ...)
+`max-width` variants (`max-sm`, `max-md`, ...) and exact bands (`at-sm`,
+`at-md`, ...) all work; the generator orders them so the narrowest matching
+breakpoint wins. Exact `at-*` bands are disjoint, so if you want scaling below
+`sm` too, add a bare base value:
+
+```python
+Class="response-scale=0.6|at-sm:0.6|at-md:0.7|at-lg:0.8|at-ws:0.9|at-ul:1"
+```
+
+```css
+@media (max-width:1024px) { .response-scale\=... { --qd-scale: 1; } }
+@media (max-width:768px)  { .response-scale\=... { --qd-scale: 0.85; } }
+@media (max-width:640px)  { .response-scale\=... { --qd-scale: 0.7; } }
+
+.btn-size\=1\.5rem { font-size: calc(1.5rem * var(--qd-scale,1)); }
+.svg-size\=30px    { width: calc(30px * var(--qd-scale,1)); height: calc(30px * var(--qd-scale,1)); }
+.gap\=1rem        { gap: calc(1rem * var(--qd-scale,1)); }
+```
+
+**What scales:** absolute/root-relative lengths with `px`, `pt`, `pc`, `rem`,
+`cm`, `mm` or `in` — including `w`, `h`, `max-w`/`mw`, `min-w`, `p`, `m`,
+`gap`, `br`, `t-size`, `btn-size`, `svg-size`, `circle`, `neu`/`glass`
+distances, shadows, borders, `hr`/`vr`, `translate`, `inset` and component
+base font sizes (`btn`, `input-*`, `table`). Inside `calc()`, `clamp()`,
+`min()` and `max()` only the scalable length tokens are wrapped.
+
+**What does not scale:** `%`, `vw`/`vh`/`vmin`/`vmax`, `em`, `fr`, bare
+numbers, keywords (`auto`, `none`, `fit`, `full`, ...) and colors. `em`
+already follows the element's `font-size`, so scaling it again would
+double-scale. Component internals that use `em` (button padding, control
+sizing) scale automatically once their base font-size scales.
+
+Scaling is only active when at least one `response-scale` token exists in the
+project; projects that never use it keep the exact plain CSS output.
+
+### Default text does not scale
+
+Plain text with no `t-size` uses the browser/inherited font size (usually
+16px), which QuickDesign did not author, so `response-scale` leaves it alone.
+This is intentional: only sizes you actually write are scaled. To make the
+default text inside a scaled subtree scale too, put `t-size` on the same
+element as `response-scale`; children inherit the scaled font size:
+
+```python
+with x.nav(Class="response-scale=0.6|md:0.7|lg:0.8|ws:0.9|ul:1 t-size=1rem gap=1rem"):
+    x.a("Home")                          # inherits the scaled 1rem
+    x.a("Docs", Class="t-size=1.2rem")   # explicit size, also scaled
+```
+
+Without `t-size` on the container, `x.a("Home")` stays at the default size
+while explicitly sized utilities (`btn-size`, `svg-size`, `gap`, ...) scale.
+
+### Opting an item out (`no-rs`)
+
+Put `no-rs=*` on an item to keep it (and its subtree) at the original size:
+
+```python
+with x.nav(Class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 gap=1rem"):
+    x.button("☰", Class="btn-size=1.5rem")
+    x.img(src="/static/icon/user.png", Class="w=60px no-rs=*")
+```
+
+```css
+.no-rs\=\* { --qd-scale: 1; }
+```
+
+Because `--qd-scale` is inherited, the item and everything inside it stop
+scaling while the rest of the subtree keeps scaling. `no-rs` works with any
+variant prefix, so it can be applied at a breakpoint too:
+
+```python
+Class="md:no-rs=*"       # unscaled from md and up
+Class="max-md:no-rs=*"   # unscaled below md
+```
+
+Accepted values are `*`, `all` and `1`.
 
 ## Color utilities
 
@@ -354,7 +500,7 @@ The value is a palette key or any raw CSS color.
 | Utility | CSS property | Example |
 | :--- | :--- | :--- |
 | `bg` | `background-color` | `bg=teal-4` |
-| `text-color` | `color` | `text-color=navy` |
+| `t-color` | `color` | `t-color=navy` |
 | `fill` | `fill` | `fill=red-10` |
 | `stroke` | `stroke` | `stroke=#123` |
 | `caret` | `caret-color` | `caret=blue-12` |
@@ -370,6 +516,8 @@ The value goes verbatim into the property. Always include the unit.
 | `h` | `height` | `h=50%` |
 | `mw` | `max-width` | `mw=48rem` |
 | `mh` | `max-height` | `mh=90vh` |
+| `max-w` | `max-width` (alias of `mw`) | `max-w=48rem` |
+| `max-h` | `max-height` (alias of `mh`) | `max-h=90vh` |
 | `min-w` | `min-width` | `min-w=320px` |
 | `min-h` | `min-height` | `min-h=100vh` |
 | `m` | `margin` | `m=24px` |
@@ -382,8 +530,9 @@ The value goes verbatim into the property. Always include the unit.
 | `pr` | `padding-right` | `pr=2%` |
 | `pb` | `padding-bottom` | `pb=3vh` |
 | `pl` | `padding-left` | `pl=4vw` |
-| `radius` | `border-radius` | `radius=12px` |
-| `radius-tl` / `radius-tr` / `radius-br` / `radius-bl` | per-corner radius | `radius-tl=12px` |
+| `br` | `border-radius` | `br=12px` |
+| `br-tl` / `br-tr` / `br-br` / `br-bl` | per-corner radius | `br-tl=12px` |
+| `br-b` / `br-t` / `br-r` / `br-l` | two-corner radius | `br-b=12px` |
 | `outline-offset` | `outline-offset` | `outline-offset=4px` |
 | `gap` | `gap` | `gap=16px` |
 | `space-x` | margin between children (horizontal) | `space-x=8px` |
@@ -394,8 +543,8 @@ The value goes verbatim into the property. Always include the unit.
 child after the first (`> * + *`), so they work on any container, not just
 flex/grid. Both accept a negative value.
 
-`radius` accepts a compact four-corner list with `|`:
-`radius=1px|2px|3px|4px` → `border-radius:1px 2px 3px 4px`.
+`br` accepts a compact four-corner list with `|`:
+`br=1px|2px|3px|4px` → `border-radius:1px 2px 3px 4px`.
 
 Shorthands that expand into two properties:
 
@@ -490,28 +639,27 @@ axis:
 Class="border-width-t=1px border-color-t=line"
 ```
 
-The older `border-t-width` / `border-t-color` spelling still works as an
-alias, but the side-at-the-end form is the documented one.
+The side-at-the-end form is the only supported spelling.
 
 ## Shadow
 
-`shadow` takes one of three forms. Two of them are single values, the third is
+`sh` takes one of three forms. Two of them are single values, the third is
 the compact list.
 
 Single value, a color (default geometry `0 4px 8px`):
 
 ```
-shadow=slate-20       # box-shadow: 0 4px 8px rgb(20,20,20)
-shadow=red-5          # box-shadow: 0 4px 8px rgb(247,152,152)
-shadow=#00000066      # box-shadow: 0 4px 8px #00000066
+sh=slate-20       # box-shadow: 0 4px 8px rgb(20,20,20)
+sh=red-5          # box-shadow: 0 4px 8px rgb(247,152,152)
+sh=#00000066      # box-shadow: 0 4px 8px #00000066
 ```
 
 Single value, a length (the **Y offset**; default blur `8px`, default color
 `rgba(0,0,0,0.15)`):
 
 ```
-shadow=1rem           # box-shadow: 0 1rem 8px rgba(0,0,0,0.15)
-shadow=8px            # box-shadow: 0 8px 8px rgba(0,0,0,0.15)
+sh=1rem           # box-shadow: 0 1rem 8px rgba(0,0,0,0.15)
+sh=8px            # box-shadow: 0 8px 8px rgba(0,0,0,0.15)
 ```
 
 Compact list, when you want full control. Separate values with a pipe `|`; the
@@ -522,20 +670,18 @@ offset-x  offset-y  blur-radius  spread-radius  color
 ```
 
 ```
-shadow=0|2px|4px|rgba(0,0,0,0.3)      # box-shadow: 0 2px 4px rgba(0,0,0,0.3)
-shadow=2px|2px|6px|2px|rgb(0,0,0)     # box-shadow: 2px 2px 6px 2px rgb(0,0,0)
-shadow=0|0|0|2px|rgb(0,0,0)           # box-shadow: 0 0 0 2px rgb(0,0,0)  (ring)
-shadow=5px|4px|16px|1px|orange-13     # palette color works in the list
-shadow=-4|10px|8px|3px|slate-12       # bare numbers get px: -4px ...
-shadow=none                           # box-shadow: none
+sh=0|2px|4px|rgba(0,0,0,0.3)      # box-shadow: 0 2px 4px rgba(0,0,0,0.3)
+sh=2px|2px|6px|2px|rgb(0,0,0)     # box-shadow: 2px 2px 6px 2px rgb(0,0,0)
+sh=0|0|0|2px|rgb(0,0,0)           # box-shadow: 0 0 0 2px rgb(0,0,0)  (ring)
+sh=5px|4px|16px|1px|orange-13     # palette color works in the list
+sh=-4|10px|8px|3px|slate-12       # bare numbers get px: -4px ...
+sh=none                           # box-shadow: none
 ```
 
 How the form is chosen: a palette key, a `#` hex or a color function is
 color-only; a lone number-with-unit is a length; anything else is a compact
 list. In the compact list the last value may be any palette key (e.g.
-`orange-13`) or raw color. The old dash form (`0-2px-4px-rgba(...)`) is still
-accepted for backward compatibility, but it cannot hold palette names because a
-dash means space. Bare numbers in the compact list are given a `px` unit
+`orange-13`) or raw color. Bare numbers in the compact list are given a `px` unit
 (`-4` -> `-4px`); `0` stays unitless.
 
 Several shadows on one element use `;` as the layer separator (a comma would
@@ -544,11 +690,11 @@ is parsed like a single shadow and the layers are joined with a comma in the
 output:
 
 ```
-shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
+sh=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff
 # box-shadow: 7px 7px 14px 0 #c6cbd0, -7px -7px 14px 0 #ffffff
 ```
 
-The same `;` separator works for `text-shadow` and for `bg-gradient`
+The same `;` separator works for `t-shadow` and for `bg-gradient`
 (multiple gradients stack as background layers).
 
 CSS has no longhands for `box-shadow`, so QuickDesign exposes component
@@ -558,21 +704,21 @@ does not matter:
 
 | Utility | Default |
 | :--- | :--- |
-| `shadow-x=2px` | `0` |
-| `shadow-y=4px` | `4px` |
-| `shadow-blur=8px` | `8px` |
-| `shadow-spread=0` | `0` |
-| `shadow-color=line` | `rgba(0,0,0,0.15)` |
+| `sh-x=2px` | `0` |
+| `sh-y=4px` | `4px` |
+| `sh-blur=8px` | `8px` |
+| `sh-spread=0` | `0` |
+| `sh-color=line` | `rgba(0,0,0,0.15)` |
 
 ```python
-Class="shadow-x=0 shadow-y=6px shadow-blur=18px shadow-color=slate-12"
+Class="sh-x=0 sh-y=6px sh-blur=18px sh-color=slate-12"
 ```
 
-Do not combine these with the `shadow=` shorthand on the same element; the
+Do not combine these with the `sh=` shorthand on the same element; the
 shorthand writes `box-shadow` directly and wins over the composed value.
 
-`text-shadow` has the same component utilities: `text-shadow-x`,
-`text-shadow-y`, `text-shadow-blur`, `text-shadow-color`.
+`t-shadow` has the same component utilities: `t-shadow-x`,
+`t-shadow-y`, `t-shadow-blur`, `t-shadow-color`.
 
 ## Container
 
@@ -622,14 +768,14 @@ x.aside(Class="col=2 flex=col")
 x.ul(Class="flex=col flex-gap=0.25rem")
 ```
 
-For multi-column text, `text-column` is the `columns` shorthand. Its longhands
+For multi-column text, `t-column` is the `columns` shorthand. Its longhands
 are available separately:
 
 | Class | CSS |
 | :--- | :--- |
-| `text-column=2\|16px` | `columns:2 16px` |
-| `text-column-count=2` | `column-count:2` |
-| `text-column-width=16px` | `column-width:16px` |
+| `t-column=2\|16px` | `columns:2 16px` |
+| `t-column-count=2` | `column-count:2` |
+| `t-column-width=16px` | `column-width:16px` |
 
 ## Flex
 
@@ -679,6 +825,11 @@ Columns:
 | `flex=col-center-center` | center | center |
 | `flex=col-end-evenly` | end | evenly |
 
+Row and column presets include `flex-wrap:wrap` and set
+`align-content:flex-start`, so wrapped lines stay packed at the start instead
+of stretching across a fixed height. Override with `flex-content=...` when
+needed.
+
 For a fixed 12-column width, compose the primitive with the flex container:
 
 ```python
@@ -688,6 +839,28 @@ x.div(Class="col=6 flex=col-start-start")
 Invalid combinations return nothing, matching the source grids: for a row the
 Y token only accepts `start/center/end`, and for a column the X token only
 accepts `start/center/end`.
+
+### Stretching a child to the parent height
+
+`flex=row` defaults to `align-items:flex-start`, so children keep their own
+height. To make one child fill the row's height (for example, a column that
+should match its taller sibling), add `flex-self=stretch` to that child:
+
+```python
+with x.div(Class="flex=row"):
+    with x.div(Class="col=6 flex=col-center-center p=4rem"):
+        ...
+    with x.div(Class="col=6 flex=col-center-center flex-self=stretch"):
+        x.img(src="/static/logo.png", Class="w=400px")
+```
+
+`flex-self=stretch` maps to `align-self:stretch`, which fills the flex line's
+cross size without touching the parent or the sibling.
+
+Do not use `h=100%` for this. Percentage height resolves against a definite
+parent height; here the row's height is `auto` (driven by the tallest child),
+so `h=100%` collapses to `auto`. `align-self:stretch` is flex-native and needs
+no definite parent height.
 
 ### Flex properties
 
@@ -774,74 +947,97 @@ x.div(Class="grid-col=2 grid-row=1")
 
 ## Typography
 
-All typography utilities share the `text-*` prefix. `fs` and `lh` were removed;
-use `text-size` and `text-leading`.
+All typography utilities share the `t-*` prefix. `fs` and `lh` were removed;
+use `t-size` and `t-leading`.
 
 | Utility | CSS property | Example |
 | :--- | :--- | :--- |
-| `text` | shorthand: size / color / weight / style / line-height / family | `text=18px\|slate-20\|600` |
-| `text-font` | `font-family` | `text-font=Vazirmatn` |
-| `text-size` | `font-size` | `text-size=18px` |
-| `text-weight` | `font-weight` | `text-weight=600` |
-| `text-style` | `font-style` | `text-style=italic` |
-| `text-variant` | `font-variant` | `text-variant=small-caps` |
-| `text-stretch` | `font-stretch` | `text-stretch=condensed` |
-| `text-leading` | `line-height` | `text-leading=1.8` |
+| `t` | shorthand: size / color / weight / style / line-height / family | `t=18px\|slate-20\|600` |
+| `t-font` | `font-family` | `t-font=Vazirmatn` |
+| `t-size` | `font-size` | `t-size=18px` |
+| `t-weight` | `font-weight` | `t-weight=600` |
+| `t-style` | `font-style` | `t-style=italic` |
+| `t-variant` | `font-variant` | `t-variant=small-caps` |
+| `t-stretch` | `font-stretch` | `t-stretch=condensed` |
+| `t-leading` | `line-height` | `t-leading=1.8` |
 
-Inside the `text=` shorthand each `|` part is classified automatically:
+Inside the `t=` shorthand each `|` part is classified automatically:
 a palette/hex/rgb value is `color`, a length (`18px`, `1.2rem`) is `font-size`,
-a bare number is `line-height` (`text=1.5`) unless it is a valid weight
-(`100`–`900` step 100, e.g. `text=700`), weight keywords (`bold`, `light`, …)
+a bare number is `line-height` (`t=1.5`) unless it is a valid weight
+(`100`–`900` step 100, e.g. `t=700`), weight keywords (`bold`, `light`, …)
 are `font-weight`, `italic`/`oblique` are `font-style`, and anything else is
 `font-family`.
-| `text-tracking` | `letter-spacing` | `text-tracking=0.5px` |
-| `text-word-spacing` | `word-spacing` | `text-word-spacing=2px` |
-| `text-align` | `text-align` + `vertical-align` | `text-align=center` |
-| `text-align-x` | `text-align` | `text-align-x=center` |
-| `text-align-y` | `vertical-align` | `text-align-y=top` |
-| `text-align-last` | `text-align-last` | `text-align-last=justify` |
-| `text-valign` | `vertical-align` | `text-valign=center` |
-| `text-indent` | `text-indent` | `text-indent=2rem` |
-| `text-transform` | `text-transform` | `text-transform=uppercase` |
-| `text-decoration` | shorthand: line / style / color / thickness | `text-decoration=underline\|dashed\|teal-6\|2px` |
-| `text-decoration-line` | `text-decoration-line` | `text-decoration-line=underline` |
-| `text-decoration-style` | `text-decoration-style` | `text-decoration-style=dashed` |
-| `text-decoration-color` | `text-decoration-color` | `text-decoration-color=teal-6` |
-| `text-decoration-thickness` | `text-decoration-thickness` | `text-decoration-thickness=2px` |
-| `text-underline` | underline line + position / color / offset | `text-underline=under\|teal-6\|3px` |
-| `text-underline-position` | `text-underline-position` | `text-underline-position=under` |
-| `text-underline-color` | `text-decoration-color` | `text-underline-color=red-5` |
-| `text-underline-offset` | `text-underline-offset` | `text-underline-offset=3px` |
-| `text-overflow` | `text-overflow` | `text-overflow=ellipsis` |
-| `text-white-space` | `white-space` | `text-white-space=nowrap` |
-| `text-break` | `word-break` | `text-break=break-all` |
-| `text-wrap` | `text-wrap` | `text-wrap=balance` |
-| `text-overflow-wrap` | `overflow-wrap` | `text-overflow-wrap=anywhere` |
-| `text-hyphens` | `hyphens` | `text-hyphens=auto` |
-| `text-dir` | `direction` | `text-dir=rtl` |
-| `text-bidi` | `unicode-bidi` | `text-bidi=isolate` |
-| `text-writing` | `writing-mode` | `text-writing=vertical-rl` |
-| `text-color` | `color` | `text-color=navy` |
-| `text-shadow` | `text-shadow` | `text-shadow=1px\|1px\|2px\|slate-12` |
-| `text-shadow-x/y/blur/color` | `text-shadow` components | `text-shadow-blur=4px` |
-| `text-rendering` | `text-rendering` | `text-rendering=optimizeLegibility` |
-| `text-feature` | `font-feature-settings` | `text-feature="ss01"` |
-| `text-tab` | `tab-size` | `text-tab=4` |
-| `text-truncate` | ellipsis truncation | `text-truncate=1` |
-| `text-clamp` | line clamp | `text-clamp=2` |
-| `text-selection` | `::selection` color | `text-selection=blue-5` |
-| `text-numeric` | `font-variant-numeric` | `text-numeric=tabular-nums` |
-| `text-column` | `columns` | `text-column=2\|16px` |
-| `text-orient` | `text-orientation` | `text-orient=upright` |
+
+Because class tokens are whitespace-separated, a multi-word family name uses
+`_` for spaces, and `;` separates fallback families:
+
+```python
+x.bodyTag.attribute["class"] = "t-font=DejaVu_Sans;sans-serif"
+# font-family:DejaVu Sans, sans-serif;
+```
+
+To load a font file from disk, declare it with `font-face` (family, path,
+optional weight and style) and then reference the family with `t-font`:
+
+```python
+x.bodyTag.attribute["class"] = (
+    "font-face=Vazirmatn|/static/fonts/Vazirmatn.woff2;"
+    "t-font=Vazirmatn"
+)
+# @font-face{font-family:Vazirmatn;src:url("/static/fonts/Vazirmatn.woff2");font-display:swap;}
+```
+
+`font-face=Family|/path.woff2|700|italic` also accepts optional weight and
+style.
+
+| `t-tracking` | `letter-spacing` | `t-tracking=0.5px` |
+| `t-word-spacing` | `word-spacing` | `t-word-spacing=2px` |
+| `t-align` | `text-align` + `vertical-align` | `t-align=center` |
+| `t-align-x` | `text-align` | `t-align-x=center` |
+| `t-align-y` | `vertical-align` | `t-align-y=top` |
+| `t-align-last` | `text-align-last` | `t-align-last=justify` |
+| `t-valign` | `vertical-align` | `t-valign=center` |
+| `t-indent` | `text-indent` | `t-indent=2rem` |
+| `t-transform` | `text-transform` | `t-transform=uppercase` |
+| `t-decoration` | shorthand: line / style / color / thickness | `t-decoration=underline\|dashed\|teal-6\|2px` |
+| `t-decoration-line` | `text-decoration-line` | `t-decoration-line=underline` |
+| `t-decoration-style` | `text-decoration-style` | `t-decoration-style=dashed` |
+| `t-decoration-color` | `text-decoration-color` | `t-decoration-color=teal-6` |
+| `t-decoration-thickness` | `text-decoration-thickness` | `t-decoration-thickness=2px` |
+| `t-underline` | underline line + position / color / offset | `t-underline=under\|teal-6\|3px` |
+| `t-underline-position` | `text-underline-position` | `t-underline-position=under` |
+| `t-underline-color` | `text-decoration-color` | `t-underline-color=red-5` |
+| `t-underline-offset` | `text-underline-offset` | `t-underline-offset=3px` |
+| `t-overflow` | `text-overflow` | `t-overflow=ellipsis` |
+| `t-white-space` | `white-space` | `t-white-space=nowrap` |
+| `t-break` | `word-break` | `t-break=break-all` |
+| `t-wrap` | `text-wrap` | `t-wrap=balance` |
+| `t-overflow-wrap` | `overflow-wrap` | `t-overflow-wrap=anywhere` |
+| `t-hyphens` | `hyphens` | `t-hyphens=auto` |
+| `t-dir` | `direction` | `t-dir=rtl` |
+| `t-bidi` | `unicode-bidi` | `t-bidi=isolate` |
+| `t-writing` | `writing-mode` | `t-writing=vertical-rl` |
+| `t-color` | `color` | `t-color=navy` |
+| `t-shadow` | `text-shadow` | `t-shadow=1px\|1px\|2px\|slate-12` |
+| `t-shadow-x/y/blur/color` | `text-shadow` components | `t-shadow-blur=4px` |
+| `t-rendering` | `text-rendering` | `t-rendering=optimizeLegibility` |
+| `t-feature` | `font-feature-settings` | `t-feature="ss01"` |
+| `t-tab` | `tab-size` | `t-tab=4` |
+| `t-truncate` | ellipsis truncation | `t-truncate=1` |
+| `t-clamp` | line clamp | `t-clamp=2` |
+| `t-selection` | `::selection` color | `t-selection=blue-5` |
+| `t-numeric` | `font-variant-numeric` | `t-numeric=tabular-nums` |
+| `t-column` | `columns` | `t-column=2\|16px` |
+| `t-orient` | `text-orientation` | `t-orient=upright` |
 | `placeholder` | `::placeholder` color/size | `placeholder=pink-10\|1rem` |
 
-`text-align` takes `x-y` in fixed order: X first, then Y (like flex):
+`t-align` takes `x-y` in fixed order: X first, then Y (like flex):
 
 ```
-text-align=center            # text-align:center
-text-align=start-top         # text-align:start; vertical-align:top
-text-align=end-bottom        # text-align:end; vertical-align:bottom
-text-align=center-center     # text-align:center; vertical-align:middle
+t-align=center            # text-align:center
+t-align=start-top         # text-align:start; vertical-align:top
+t-align=end-bottom        # text-align:end; vertical-align:bottom
+t-align=center-center     # text-align:center; vertical-align:middle
 ```
 
 X tokens: `start` `end` `left` `right` `center`. Y tokens: `top` `center`
@@ -851,9 +1047,9 @@ value (e.g. `justify`) is passed straight to `text-align`.
 Compact shorthands use `|` and are order-independent:
 
 ```python
-x.p("متن", Class="text=18px|slate-20|600")
-x.a("لینک", Class="text-decoration=underline|dashed|teal-6|2px")
-x.a("لینک", Class="text-underline=under|teal-6|3px")
+x.p("متن", Class="t=18px|slate-20|600")
+x.a("لینک", Class="t-decoration=underline|dashed|teal-6|2px")
+x.a("لینک", Class="t-underline=under|teal-6|3px")
 ```
 
 ## Display
@@ -885,6 +1081,7 @@ x.div(Class="d=inline-flex flex-items=center flex-justify=between")
 | `object` | `object-fit` + `object-position` | `object=cover-center-30%` |
 | `object-fit` | `object-fit` | `object-fit=cover` |
 | `object-pos` | `object-position` | `object-pos=center` |
+| `circle` | fixed circle with centered content | `circle=3rem` |
 | `reader` | visually hidden / visible | `reader=screen-only` |
 
 `d=flow-root` works like any other display value.
@@ -898,6 +1095,8 @@ x.div(Class="inset=0")                 # inset:0
 x.div(Class="inset=0|0|0|0")           # inset:0 0 0 0
 x.div(Class="inset-x=0")               # left:0;right:0
 x.img(Class="aspect=16/9 object=cover-center-30%")
+x.img(Class="circle=3rem object=cover")
+x.button("+", Class="btn=blue-8 circle=3rem")
 x.div(Class="clip=circle-50%")
 x.div(Class="clip=polygon|0|0|100%|0|100%|80%|0|100%")
 x.div(Class="clip=inset-0|round|12px")
@@ -912,19 +1111,102 @@ clip=circle-50%
 clip=inset-0|round|12px
 ```
 
+`circle=<length>` sets `width` and `height` to the same value, adds
+`aspect-ratio:1/1`, `border-radius:50%`, `overflow:hidden`, and centers the
+content on both axes with `display:inline-flex`. It works on `div`, `button`,
+`img` and any other element. `circle=auto` only applies the aspect ratio and
+rounding, so you can size it with `w=` or `h=`.
+
+```python
+x.div(Class="circle=4rem bg=blue-4 d=inline-flex")
+x.button("A", Class="btn=blue-8 circle=3rem")
+x.img(Class="circle=3rem object=cover")
+```
+
+## Popups
+
+`popup=<position>` adds a triangle pointer to a container. The triangle
+inherits the container's `background-color` and is drawn with a `::before`
+pseudo-element, so it works with any `bg=` color.
+
+Positions use QuickEvent-style names:
+
+| Position | Triangle edge |
+| :--- | :--- |
+| `start-top` / `center-top` / `end-top` | top edge |
+| `start-center` / `end-center` | left / right edge |
+| `start-bottom` / `center-bottom` / `end-bottom` | bottom edge |
+
+Short forms `top`, `bottom`, `left`, `right` are centered on that edge.
+`start-start`, `start-center`, `start-end`, `center-start`, `center-end`,
+`end-start`, `end-center`, `end-end` are also accepted.
+
+```python
+x.div(Class="popup=center-top bg=surface p=1rem br=0.5rem")
+x.div(Class="popup=start-center bg=blue-8 p=1rem br=0.5rem")
+x.div(Class="popup=end-bottom bg=surface p=1rem popup-size=1rem popup-offset=1.2rem")
+```
+
+`popup-size` sets the triangle size (default `0.6rem`) and `popup-offset`
+sets its distance from the corner for corner positions (default `0.75rem`).
+
 ## Dividers & rings
 
 | Utility | CSS | Example |
 | :--- | :--- | :--- |
 | `divide` / `divide-y` | `border-top` between children | `divide=1px\|slate-6` |
 | `divide-x` | `border-left` between children | `divide-x=1px\|slate-6` |
+| `hr` | horizontal rule (filled block) | `hr=2px\|80%\|blue-6\|solid` |
+| `vr` | vertical rule (filled block) | `vr=2px\|60%\|blue-6\|solid` |
+| `hr-gradient` | override `hr` color with a gradient | `hr-gradient=linear\|to-right\|blue-6\|pink-6` |
+| `vr-gradient` | override `vr` color with a gradient | `vr-gradient=linear\|to-bottom\|blue-6\|pink-6` |
+| `hr-shadow` | shadow on the line (same syntax as `sh`) | `hr-shadow=0\|2px\|8px\|rgba(0,0,0,0.25)` |
+| `vr-shadow` | shadow on the line (same syntax as `sh`) | `vr-shadow=blue-6` |
 | `ring` | `box-shadow` ring | `ring=2px\|blue-5` |
 | `ring-width` | ring width | `ring-width=2px` |
 | `ring-color` | ring color | `ring-color=blue-5` |
 
+`hr` and `vr` draw a standalone line on a `div` or container. The value is
+`thickness|length|color|style`, where `length` is `width` for `hr` and
+`height` for `vr`. Parts are detected, so they may be given in any order and
+any tail may be omitted. Defaults: thickness `1px`, length `100%`, color
+`line`, style `solid`. Style accepts any CSS border style plus the aliases
+`dash` (`dashed`) and `dot` (`dotted`).
+
+The default `solid` style is painted as a filled block (`background-color`)
+with `border:0`, so it pairs cleanly with `br=` and gradients. Non-solid
+styles (`dashed`, `dotted`, …) are drawn with a `border-top`/`border-left`
+instead.
+
+```python
+x.div(Class="hr=2px|80%|blue-6|solid")     # 2px line, 80% wide
+x.div(Class="vr=2px|60%|blue-6|dashed")    # 2px line, 60% tall
+x.div(Class="hr=blue-6")                    # 1px solid, full width
+```
+
+`hr-gradient` / `vr-gradient` are not part of the shorthand; pair them with
+`hr` / `vr` to replace the line color with a gradient (drawn via
+`background-image`, so `br=` still rounds the line ends). They use the same
+gradient syntax as `bg-gradient`:
+
+```python
+x.div(Class="hr=2px|80% hr-gradient=linear|to-right|blue-6|pink-6")
+x.div(Class="vr=2px|60% vr-gradient=linear|to-bottom|blue-6|pink-6")
+```
+
+`hr-shadow` / `vr-shadow` accept the same values as `sh` (a color, a length or
+a `|` compact list) and set `box-shadow` on the line. To round the line ends,
+compose `hr`/`vr` with `br=` (it sets `border-radius`; works with both solid
+lines and gradients):
+
+```python
+x.div(Class="hr=2px|80%|blue-6 br=999px")                   # rounded ends
+x.div(Class="hr=2px|80%|blue-6 br=999px hr-shadow=blue-6")  # rounded + shadow
+```
+
 `ring` is a layout-safe highlight drawn with `box-shadow` (it does not take
 space like a border). It is useful for focus/hover highlights. Since it uses
-`box-shadow`, a later `shadow` or `ring` class overrides an earlier one.
+`box-shadow`, a later `sh` or `ring` class overrides an earlier one.
 Use either `ring=` or the `ring-width`/`ring-color` pair, not both.
 
 ```python
@@ -975,7 +1257,7 @@ The component emits descendant rules from the single table class, e.g.
 `table-strip` and `table-hover` have equal selector specificity, so write
 `table-hover` after `table-strip` (in the `Class` value) to let hover win.
 
-The base component sets `overflow:hidden`, so `radius=1rem` on the same
+The base component sets `overflow:hidden`, so `br=1rem` on the same
 `<table>` actually clips the header and row backgrounds into rounded corners.
 `w=50%` also works: utilities are emitted after the component base, so they
 override its default `width:100%`.
@@ -989,11 +1271,11 @@ type comes first, direction is optional, and each color may carry an optional
 | Utility | CSS | Example |
 | :--- | :--- | :--- |
 | `bg-gradient` | `background-image` | `bg-gradient=linear\|to-right\|teal-4\|teal-12` |
-| `text-gradient` | `background-image` + `background-clip:text` | `text-gradient=linear\|to-right\|teal-4\|teal-12` |
+| `t-gradient` | `background-image` + `background-clip:text` | `t-gradient=linear\|to-right\|teal-4\|teal-12` |
 | `border-gradient` | `background-clip:border-area` ring (+ fallback) | `border-gradient=3px\|linear\|to-right\|teal-4\|teal-12` |
 
 Types: `linear` `radial` `conic` `repeat-linear` `repeat-radial`
-`repeat-conic` (also `linear-repeat` etc. as aliases).
+`repeat-conic`.
 
 Direction is any token that is not a color or `stop:color`; dashes become
 spaces:
@@ -1007,8 +1289,8 @@ x.div(Class="bg-gradient=linear|to-right|teal-4|teal-12")
 x.div(Class="bg-gradient=linear|45deg|0%:teal-4|100%:teal-12")
 x.div(Class="bg-gradient=radial|circle|at-center|orange-3|orange-13")
 x.div(Class="bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5")
-x.h1("Title", Class="text-gradient=linear|to-right|teal-4|teal-12")
-x.div(Class="border-gradient=3px|linear|to-right|teal-4|teal-12 radius=16px")
+x.h1("Title", Class="t-gradient=linear|to-right|teal-4|teal-12")
+x.div(Class="border-gradient=3px|linear|to-right|teal-4|teal-12 br=16px")
 ```
 
 `border-gradient` respects `border-radius` and works on transparent surfaces.
@@ -1025,11 +1307,11 @@ element. Each writes its layer to a CSS variable (`--qd-gradient`,
 So the border ring, the background image and the background gradient stack
 correctly and class order does not matter.
 
-`text-gradient` sets `color:transparent` plus `background-clip:text`. A later
-`text-color` overrides it back to solid text (predictable "later wins"), so put
-`text-gradient` last when both are used.
+`t-gradient` sets `color:transparent` plus `background-clip:text`. A later
+`t-color` overrides it back to solid text (predictable "later wins"), so put
+`t-gradient` last when both are used.
 
-`outline-gradient`, `shadow-gradient` and `text-shadow-gradient` are not
+`outline-gradient`, `sh-gradient` and `t-shadow-gradient` are not
 supported because CSS has no native gradient color for those properties. Use
 `border-gradient` instead of an outline gradient.
 
@@ -1037,11 +1319,70 @@ supported because CSS has no native gradient color for those properties. Use
 
 | Utility | CSS property | Example |
 | :--- | :--- | :--- |
-| `text-select` | `user-select` | `text-select=none` |
+| `t-select` | `user-select` | `t-select=none` |
 | `cursor` | `cursor` | `cursor=pointer` |
 | `opacity` | `opacity` | `opacity=0.6` |
+| `pointer` | `pointer-events` | `pointer=none` |
+| `zoom` | `zoom` | `zoom=1.1` |
+| `transition` | `transition` | `transition=fast` |
 
-`text-select` values: `none` `text` `all` `auto` `contain`.
+### `zoom` (real size change)
+
+`zoom` changes the element's **actual layout size**: unlike `scale`, which
+only scales the visual rendering and leaves the surrounding layout untouched,
+`zoom` makes the element take up more or less space. Use `zoom` when you want
+the layout to reflow around the resized element (for example, to shrink a
+whole card or a form), and `scale` when you only want a visual effect.
+
+Accepted values are a bare number (`zoom=1.1` → `zoom:1.1`) or a percentage
+(`zoom=90%` → `zoom:90%`). It works with variants too:
+
+```python
+x.div(Class="zoom=1.1")
+x.div(Class="zoom=90%")
+x.div(Class="hover:zoom=1.05")
+```
+
+`zoom` also participates in `response-scale` (bare numbers are left as-is,
+percentages are untouched).
+
+**Browser support:**
+
+| Browser | Supported from |
+| :--- | :--- |
+| Chrome | 1 |
+| Edge (Chromium) | 79 |
+| Safari | 3.1 (prefixed `-webkit-zoom` in old versions; unprefixed in modern versions) |
+| Firefox | 126 (May 2024) |
+| Opera | 15 (Chromium) |
+| Internet Explorer | 5.5 |
+
+`zoom` is now standardized in the CSS Viewport Module Level 1, but older
+Firefox versions (before 126) ignore it completely. If you need visual
+scaling on those browsers, use `scale` instead.
+
+`transition` has presets and a custom form. Presets:
+
+`none`, `fast` (150ms), `normal` (200ms), `slow` (300ms), `all`,
+`colors` (color, background-color, border-color, box-shadow), `transform`,
+`shadow`, `opacity`.
+
+Custom form is `property|duration|easing|delay` (duration/easing/delay may be
+omitted). Several transitions are separated with `;`. QuickDesign aliases
+`bg`, `t`, `sh`, `br` map to `background-color`, `color`, `box-shadow`,
+`border-radius`. The group names `colors` and `transform` expand in custom
+form too: `transition=colors|1s|ease` animates color, background-color,
+border-color and box-shadow; `transition=transform|1s|ease` animates
+transform, scale, rotate and translate.
+
+```python
+x.button(Class="btn=blue-8 transition=fast")
+x.div(Class="bg=surface transition=bg|0.2s|ease-out")
+x.div(Class="transition=transform|300ms|cubic-bezier(0.4,0,0.2,1)|50ms")
+x.div(Class="transition=bg|0.2s|ease;transform|0.3s|ease-out")
+```
+
+`t-select` values: `none` `text` `all` `auto` `contain`.
 
 ## Transforms
 
@@ -1148,6 +1489,52 @@ filter=brightness--0.5 # brightness(-0.5)
 filter=drop-shadow-2px--2px-4px-black  # drop-shadow(2px -2px 4px black)
 ```
 
+## Masks & SVG icons
+
+An `<img src="...svg">` cannot be recolored with CSS: the SVG is a separate
+document. Use `svg-url` instead, which paints the SVG as a CSS mask over a
+`currentColor` background, so the icon inherits `color` (and `t-color`,
+`hover:t-color`, ...).
+
+| Utility | CSS | Example |
+| :--- | :--- | :--- |
+| `mask` | `mask-image` (+ webkit), `no-repeat`, `center`, `contain` | `mask=/static/icon/home.svg` |
+| `svg-url` | `mask` + `background-color:currentColor` + `inline-block` + `1em` size | `svg-url=/static/icon/home.svg` |
+| `svg-color` | like `svg-url`, accepts a URL, `var(...)`, or `*` for `var(--svg-url)` | `svg-color=*` |
+| `svg-w` | `width` | `svg-w=24px` |
+| `svg-h` | `height` | `svg-h=24px` |
+| `svg-size` | `width` + `height` | `svg-size=24px&24px` or `svg-size=1rem` |
+| `svg-fill` / `svg-stroke` | `background-color` (mask tint) | `svg-fill=blue-6` |
+
+`svg-fill` and `svg-stroke` both tint the masked icon (a mask has one color);
+use whichever matches the icon style.
+For an inline `<svg>` element, use the plain `fill=` / `stroke=` utilities.
+
+```python
+# Icon inside a link; color inherits from the link and changes on hover.
+with x.a(href="/", Class="flex=row-center-center gap=0.5rem t-color=blue-14 hover:t-color=blue-6"):
+    x.span(Class="svg-url=/static/icon/home-40.svg svg-size=30px&30px")
+    x.span("Home")
+```
+
+`svg-size` accepts a single length (sets both width and height) or two lengths
+separated by `&` or `|`. `svg-url` defaults to `1em` so the icon follows the
+font size until overridden by `svg-w`/`svg-h`.
+
+`svg-color` is the dynamic-friendly form. Use `svg-color=*` (or `1`) and set
+the URL through the `--svg-url` custom property, which can be built with an
+f-string because it lives in `style`, not in `Class`:
+
+```python
+x.span(
+    Class="svg-color=* svg-size=30px t-color=red",
+    style=f"--svg-url:url('/static/icon/{i[2]}')",
+)
+```
+
+You can also pass a URL directly (`svg-color=/static/icon/home.svg`) or a
+custom variable (`svg-color=var(--icon)` with `style=f"--icon:url(...)"`).
+
 ## Inheritance
 
 `inherit` and `no-inherit` set CSS properties to `inherit` and `initial`
@@ -1159,16 +1546,16 @@ properties are looked up from the registry), or `*`/`all` for every
 | :--- | :--- |
 | `inherit=*` / `inherit=all` | `font:inherit; color:inherit; ...` |
 | `no-inherit=*` / `no-inherit=all` | `font:initial; color:initial; ...` |
-| `inherit=text-color\|bg\|m\|shadow\|border` | `color`, `background-color`, `margin`, `box-shadow`, `border` all `inherit` |
+| `inherit=t-color\|bg\|m\|sh\|border` | `color`, `background-color`, `margin`, `box-shadow`, `border` all `inherit` |
 | `no-inherit=bg\|m` | `background-color:initial;margin:initial` |
 
 ```python
-x.div(Class="inherit=text-color|bg")
-x.div(Class="no-inherit=shadow|border")
+x.div(Class="inherit=t-color|bg")
+x.div(Class="no-inherit=sh|border")
 ```
 
 `*`/`all` deliberately targets only typographic inheritable properties (font,
-color, line-height, text-*, visibility, cursor, ...). It does **not** use
+color, line-height, t-*, visibility, cursor, ...). It does **not** use
 `all:initial`, so layout properties such as `display`, `width` and `position`
 are preserved — an `h1` stays block-level instead of collapsing to inline.
 Direction (`rtl`/`ltr`) is also preserved.
@@ -1185,20 +1572,13 @@ x.button("Save", Class="btn=red-14")
 x.a("Link", Class="btn=blue-8")
 ```
 
-Four sizes are available. `md` (no suffix) is the normal size:
-
-| Utility | Size |
-| :--- | :--- |
-| `btn-sm` | small |
-| `btn` | normal |
-| `btn-lg` | large |
-| `btn-xl` | extra large |
+Button sizing is controlled by `btn-size=<length>` (default `1rem`). Padding,
+gap and radius use `em`, so changing the font size scales the whole button:
 
 ```python
-x.button("Small", Class="btn-sm=blue-8")
-x.button("Normal", Class="btn=blue-8")
-x.button("Large", Class="btn-lg=blue-8")
-x.button("Extra large", Class="btn-xl=blue-8")
+x.button("Normal", Class="btn=blue-8")              # 1rem
+x.button("Large", Class="btn=blue-8 btn-size=1.2rem")
+x.button("Compact", Class="btn=blue-8 btn-size=14px")
 ```
 
 `btn=<color>` accepts a palette key (`red-14`, `blue-8`, `slate-2`) or any raw
@@ -1206,7 +1586,7 @@ CSS color (`#7c3aed`). It generates:
 
 - base: inline-flex layout, padding, radius, border, font, cursor, transition,
   background, contrast text color and a soft shadow
-- `:hover`: darker background, slight lift and stronger shadow
+- `:hover`: darker background and stronger shadow (no movement)
 - `:active`: pressed state
 - `:focus-visible`: colored outline ring
 - `:disabled`: dimmed, `not-allowed` cursor
@@ -1223,21 +1603,76 @@ x.button("Disabled", Class="btn=blue-8", disabled=True)
 
 ### Glass button
 
-`btn-glass=<color>` is a frosted-glass variant: translucent tint, backdrop
-blur, and a hover that only changes opacity/blur (not the hue).
+`btn-glass=<color>` keeps the normal button skeleton (padding, radius, shadow,
+focus, disabled) and only changes the background. The border uses the chosen
+color and the text uses the theme foreground.
+
+`btn-glass` with no number has a transparent background and no blur. Add a
+level `1`–`10` for a frosted background: `btn-glass-<level>=<color>`. The level
+raises the blur (`level * 0.35px`) and saturation (`100% + level * 10%`), while a
+very light tint of the chosen color is applied to the background.
 
 ```python
-x.button("Glass", Class="btn-glass=blue-4")
-x.button("Glass small", Class="btn-glass-sm=blue-4")
-x.button("Glass large", Class="btn-glass-lg=blue-4")
+x.button("Outline glass", Class="btn-glass=blue-4")      # no background, no blur
+x.button("Glass", Class="btn-glass-5=blue-4")            # blur(1.75px)
+x.button("Heavy glass", Class="btn-glass-10=blue-4")     # blur(3.5px)
 ```
 
-It also uses `text-decoration:none`, so it works on `<a>` without an underline.
+On hover the background gets a light tint of the chosen color and the text
+switches to that color. It also uses `text-decoration:none`, so it works on
+`<a>` without an underline.
+
+### Neumorphic button
+
+`btn-neu=<1..10>` draws a raised (convex) button and `btn-neu-inset=<1..10>`
+draws an inset (concave) one. The
+value may also be any CSS length (for example `btn-neu=1rem`); a number `1..10`
+is treated as that many `px`. The distance controls the shadow size
+(`offset = distance`, `blur = distance * 2`).
+
+The background is transparent so the parent surface shows through; the button
+is defined by its shadow and highlight. Shadow colors come from the theme
+tokens `neu-shadow` and `neu-highlight`, so light and dark themes
+(`data-theme="dark"`) switch automatically. On hover the shadows compress; on
+press the raised variant becomes inset. There is no movement transform.
+
+```python
+x.button("Raised", Class="btn-neu=3")
+x.button("Inset", Class="btn-neu-inset=3")
+x.button("Rem", Class="btn-neu=1rem")
+x.button("Soft", Class="btn-neu=1")
+x.button("Deep", Class="btn-neu=10")
+```
+
+### Surface components (`neu` / `glass`)
+
+For cards, sections and containers, use `neu=<1..10>` (neumorphic) and
+`glass=<1..10>` (glassmorphic). Both are skins: they set border radius,
+background, shadow/backdrop-filter and transition, but no padding or layout.
+Utilities such as `p=...`, `br=...` and `bg=...` override their defaults.
+
+`neu` uses the same shadow tokens as `btn-neu`, keeps the background
+transparent, and accepts a number `1..10` or any CSS length. `neu-inset` draws
+the concave variant.
+
+```python
+x.div(Class="neu=3 p=1.5rem")
+x.div(Class="neu-inset=2 p=1.5rem")
+```
+
+`glass` uses a translucent surface token, a soft border and a backdrop blur
+that grows with the level (`level * 0.35px`, saturation `100% + level * 10%`).
+It adapts to light/dark themes through `--qd-surface` and `--qd-line`.
+
+```python
+x.div(Class="glass=5 p=1.5rem")
+```
 
 ### Form controls
 
-Form controls share the button design language: same radius, font scale, focus
-ring and transition. The value is the accent color (palette key or raw color).
+Form controls share the button design language: colored border (where
+applicable), a small shadow, a tinted focus ring and `em`-based sizing. The
+value is the accent color (palette key or raw color).
 
 | Utility | Element | Example |
 | :--- | :--- | :--- |
@@ -1251,13 +1686,14 @@ ring and transition. The value is the accent color (palette key or raw color).
 | `input-file` | `<input type="file">` | `input-file=pink-10` |
 | `input-color` | `<input type="color">` | `input-color=pink-10` |
 
-All of them accept `-sm`, `-lg` and `-xl` suffixes:
+All of them are sized with `input-<kind>-size=<length>` (default `1rem`).
+Padding, radius and toggle dimensions use `em`, so changing the size scales the
+whole control:
 
 ```python
-x.input(type="text", Class="input-text-sm=pink-10")
 x.input(type="text", Class="input-text=pink-10")
-x.input(type="text", Class="input-text-lg=pink-10")
-x.input(type="text", Class="input-text-xl=pink-10")
+x.input(type="text", Class="input-text=pink-10 input-text-size=1.2rem")
+x.input(type="text", Class="input-text=pink-10 input-text-size=14px")
 ```
 
 ```python
@@ -1271,10 +1707,42 @@ x.input(type="file", Class="input-file=pink-10")
 x.input(type="color", Class="input-color=pink-10")
 ```
 
-Text-like controls get `:focus` border + ring, placeholder styling and disabled
-state. Check/radio/switch use `appearance:none` with a custom checkmark/dot/knob.
-Range styles the thumb for WebKit and Firefox. File styles
-`::file-selector-button`.
+Every control also has glass and neumorphic variants, mirroring the buttons:
+
+| Variant | Example |
+| :--- | :--- |
+| `input-<kind>-glass=<color>` | transparent background, colored border, no blur |
+| `input-<kind>-glass-1` … `-10=<color>` | frosted tint + blur levels |
+| `input-<kind>-neu=<1..10 or length>` | raised neumorphic |
+| `input-<kind>-neu-inset=...` | inset neumorphic |
+
+```python
+x.input(Class="input-text-glass-5=pink")
+x.input(Class="input-text-neu=1rem")
+x.select(Class="input-select-neu-inset=3")
+x.input(type="radio", Class="input-radio-neu=3")
+x.input(type="checkbox", Class="input-check-neu=3")
+x.input(type="checkbox", Class="input-switch-neu=3")
+x.textarea(Class="input-area-glass=pink")
+```
+
+Text-like controls get a tinted `:focus` ring plus the small shadow,
+placeholder styling and disabled state. For neumorphic controls, a raised
+control becomes inset on focus and an inset control gets stronger shadows.
+Check/radio/switch use `appearance:none` with a custom checkmark/dot/knob.
+In neumorphic mode, checking a checkbox, radio or switch does not add color:
+it swaps the shadow between raised and inset (a raised control becomes inset
+when checked, and an inset control becomes raised), while the switch knob still
+slides. Radio/checkbox/switch are sized with `input-<kind>-size=<length>` just
+like the text input (e.g. `input-radio-size=1rem`), which scales their `em`
+dimensions. Select styles its dropdown container, options and option groups
+(`::picker(select)`, `option`, `option:hover`, `option:checked`, `optgroup`) with the accent
+color. In glass mode the picker keeps a translucent tinted background and
+backdrop blur; in neumorphic mode it uses the theme surface with an inset
+shadow. Range styles the thumb
+for WebKit and Firefox. File styles `::file-selector-button`. In neumorphic
+mode the range thumb uses the theme surface with the neu shadow instead of the
+accent color, and the file button is an inset neu button.
 
 ## Examples
 
@@ -1287,17 +1755,17 @@ x.div(Class="flex=row-between-center gap=12px")
 
 # two half columns in a row
 x.div(Class="flex=row gap=16px")
-x.div(Class="col=6 flex=col-start-start bg=slate-1 p=16px radius=10px")
-x.div(Class="col=6 flex=col-center-end bg=slate-3 p=16px radius=10px")
+x.div(Class="col=6 flex=col-start-start bg=slate-1 p=16px br=10px")
+x.div(Class="col=6 flex=col-center-end bg=slate-3 p=16px br=10px")
 
 # a card
-x.div(Class="bg=#fff border=1px border=slate-6 radius=12px shadow=0-2px-8px-rgba(0,0,0,0.15) p=18px")
+x.div(Class="bg=#fff border=1px border=slate-6 br=12px sh=0|2px|8px|rgba(0,0,0,0.15) p=18px")
 
 # button with horizontal padding and states
-x.button(Class="bg=blue-6 text-color=#fff radius=8px px=18px py=10px hover:bg=blue-8")
+x.button(Class="bg=blue-6 t-color=#fff br=8px px=18px py=10px hover:bg=blue-8")
 
 # responsive heading
-x.h1("Title", Class="text-color=navy text-size=28px sm:text-size=40px hover:text-color=blue-5")
+x.h1("Title", Class="t-color=navy t-size=28px sm:t-size=40px hover:t-color=blue-5")
 ```
 
 Example output:
@@ -1307,10 +1775,10 @@ Example output:
 .flex\=row-between-center{display:flex;flex-direction:row;flex-wrap:wrap;width:100%;justify-content:space-between;align-items:center;}
 .col\=6{flex:0 0 50.000000%;width:50.000000%;max-width:50.000000%;min-width:0;box-sizing:border-box;}
 .flex\=col-start-start{display:flex;flex-direction:column;flex:0 0 auto;width:auto;max-width:none;min-width:0;box-sizing:border-box;justify-content:flex-start;align-items:flex-start;}
-.radius\=10px{border-radius:10px;}
-.shadow\=0-2px-8px-rgba(0,0,0,0.15){box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+.br\=10px{border-radius:10px;}
+.sh\=0\|2px\|8px\|rgba(0,0,0,0.15){box-shadow:0 2px 8px rgba(0,0,0,0.15);}
 @media (min-width:768px){.md\:container\=lg{width:100%;max-width:1024px;margin-left:auto;margin-right:auto;}}
-@media (min-width:640px){.sm\:text-size\=40px{font-size:40px;}}
+@media (min-width:640px){.sm\:t-size\=40px{font-size:40px;}}
 ```
 
 ## How it runs

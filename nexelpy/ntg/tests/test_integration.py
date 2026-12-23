@@ -15,6 +15,7 @@ from unittest.mock import MagicMock
 
 from starlette.requests import Request
 
+from nexelpy import View
 from nexelpy.mediator.request_proxy.request_object import (
     reset_request,
     set_request,
@@ -179,3 +180,38 @@ def test_build_is_idempotent(tmp_path):
     second = NTG(tmp_path / "main.py", verbose=False)
     assert second.built == []
     assert tmp_path / "page.py" in second.unchanged
+
+
+def test_widget_renders_into_passed_view(tmp_path):
+    (tmp_path / ".nexelpy").touch()
+    (tmp_path / "main.py").write_text(
+        "from nexelpy import NTG\nNTG(__file__)\n", encoding="utf-8"
+    )
+    (tmp_path / "widget.ntg").write_text(
+        'Widget:(lang, count=2)\n'
+        "section:\n"
+        '    p: "Hello {lang}"\n'
+        '    callFunc:badge(label="new")\n'
+        "\n"
+        "def badge(label):\n"
+        '    strong: "{label}"\n',
+        encoding="utf-8",
+    )
+
+    NTG(tmp_path / "main.py", verbose=False)
+    generated = (tmp_path / "widget.py").read_text(encoding="utf-8")
+    assert "def widget(view, lang, count=2):" in generated
+    assert "from nexelpy import Plugin" not in generated
+
+    token = set_request(_make_request(tmp_path))
+    try:
+        module = _import(tmp_path / "widget.py", "ntg_itest_widget")
+        view = View(str(tmp_path / "widget.py"))
+        returned = module.widget(view, lang="en")
+        html = view.elementsContainer.build_tag
+    finally:
+        reset_request(token)
+        sys.modules.pop("ntg_itest_widget", None)
+
+    assert returned is view
+    assert "<section><p>Hello en</p><strong>new</strong></section>" in html

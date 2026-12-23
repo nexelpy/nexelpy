@@ -31,15 +31,15 @@ class ResetTests(unittest.TestCase):
         self.assertEqual(properties_for("bg"), ["background-color"])
         self.assertEqual(properties_for("mx"), ["margin-left", "margin-right"])
         self.assertEqual(properties_for("border-x"), ["border-left", "border-right"])
-        self.assertEqual(properties_for("shadow"), ["box-shadow"])
-        self.assertEqual(properties_for("shadow-color"), ["box-shadow"])
-        self.assertEqual(properties_for("text-shadow-blur"), ["text-shadow"])
-        self.assertEqual(properties_for("text-align"), ["text-align", "vertical-align"])
+        self.assertEqual(properties_for("sh"), ["box-shadow"])
+        self.assertEqual(properties_for("sh-color"), ["box-shadow"])
+        self.assertEqual(properties_for("t-shadow-blur"), ["text-shadow"])
+        self.assertEqual(properties_for("t-align"), ["text-align", "vertical-align"])
         self.assertEqual(properties_for("rotate-x"), ["rotate"])
         self.assertEqual(properties_for("inset-x"), ["left", "right"])
         self.assertEqual(properties_for("inset-y"), ["top", "bottom"])
         self.assertEqual(
-            properties_for("text-underline"),
+            properties_for("t-underline"),
             [
                 "text-decoration-line",
                 "text-underline-position",
@@ -48,7 +48,7 @@ class ResetTests(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            properties_for("text"),
+            properties_for("t"),
             [
                 "font-size",
                 "color",
@@ -68,7 +68,7 @@ class ResetTests(unittest.TestCase):
         self.assertIsNone(inherit_body("", "inherit"))
 
     def test_pipe_separated_and_deduplicated(self):
-        out = inherit_body("bg|bg|text-color", "initial")
+        out = inherit_body("bg|bg|t-color", "initial")
         self.assertEqual(out, "background-color:initial;color:initial;")
 
 

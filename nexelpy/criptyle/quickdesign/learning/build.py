@@ -18,7 +18,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path.insert(0, str(REPO.parent))
-sys.path.insert(0, str(REPO))
 
 from quickdesign.converter import generate_css  # noqa: E402
 from quickdesign.maps.colors import COLORS, HUES  # noqa: E402
@@ -220,8 +219,8 @@ def page_index():
 {h2("quick", "یک نگاه سریع")}
 <p>یک کادر ساده با پس‌زمینه، فاصله‌ی داخلی، گوشه‌ی گرد و متن تیره:</p>
 {ex(
-    '<div class="bg=teal-4 p=16px radius=8px text=slate-20">سلام QuickDesign!</div>',
-    '<div class="bg=teal-4 p=16px radius=8px text=slate-20">سلام QuickDesign!</div>',
+    '<div class="bg=teal-4 p=16px br=8px t=slate-20">سلام QuickDesign!</div>',
+    '<div class="bg=teal-4 p=16px br=8px t=slate-20">سلام QuickDesign!</div>',
 )}
 <p>همان کلاس‌ها را می‌شود روی هر عنصری گذاشت: <code>div</code>، <code>p</code>،
 <code>button</code> و... . فقط کافی است رشته‌ی کلاس‌ها را در <code>Class="..."</code> بنویسید.</p>
@@ -277,8 +276,8 @@ def page_getting_started():
     "    x.link(parent=x.headTag, rel='stylesheet',\n"
     "           href='static/css/quickdesign.css')\n\n"
     "    with x.div(Class='container=lg p=20px'):\n"
-    "        x.h1('سلام دنیا', Class='text=navy text-size=32px')\n"
-    "        x.p('اولین صفحه‌ی من.', Class='text=slate-14')\n"
+    "        x.h1('سلام دنیا', Class='t=navy t-size=32px')\n"
+    "        x.p('اولین صفحه‌ی من.', Class='t=slate-14')\n"
     "    return x.RESPONSE()\n\n"
     "app.run()",
     "<p style='margin:0;color:#495057'>این کد یک تیتر آبی‌تیره و یک متن خاکستری داخل یک کانتینر می‌سازد.</p>",
@@ -409,7 +408,7 @@ def page_macros():
 متغیر CSS). نام کلاس در HTML دست‌نخورده می‌ماند:</p>
 {ex(
     "__QDvar__ = {'@color1': '#fff', '@size1': '27px'}\n\n"
-    "x.h1('سلام', Class='text=@color1')\n"
+    "x.h1('سلام', Class='t=@color1')\n"
     "x.div(Class='p=@size1')",
     "<h1 style='margin:0;color:#fff;background:#263447;padding:8px;border-radius:8px'>سلام</h1>",
     lang="PYTHON",
@@ -423,7 +422,7 @@ def page_macros():
 می‌تواند متغیر و حتی ماکروی دیگر را صدا بزند:</p>
 {ex(
     "__QDmacro__ = {\n"
-    "    '@@btn': 'bg=red-4 text=red-20 hover:bg=red-6 p=12px radius=8px',\n"
+    "    '@@btn': 'bg=red-4 t=red-20 hover:bg=red-6 p=12px br=8px',\n"
     "}\n\n"
     "x.button('برو', Class='@@btn')\n"
     "x.div(Class='p=2 @@btn m=1')   # کلاس‌های اضافه کنار ماکرو آزادند",
@@ -467,7 +466,7 @@ def page_macros():
 {ex(
     "Quickdesign(\n"
     "    __file__,\n"
-    "    macros={'@@card': 'bg=surface border=line radius=12px p=16px'},\n"
+    "    macros={'@@card': 'bg=surface border=line br=12px p=16px'},\n"
     "    variables={'@gap': '16px'},\n"
     "    dark={'surface': 'slate-18'},\n"
     "    preflight=True,\n"
@@ -503,15 +502,15 @@ def page_syntax():
 )}
 <p>مثلاً:</p>
 {ex(
-    '<div class="bg=blue-6 text=#fff p=16px">متن سفید روی آبی</div>',
-    '<div class="bg=blue-6 text=#fff p=16px">متن سفید روی آبی</div>',
+    '<div class="bg=blue-6 t=#fff p=16px">متن سفید روی آبی</div>',
+    '<div class="bg=blue-6 t=#fff p=16px">متن سفید روی آبی</div>',
 )}
 {callout("warn", "در QuickDesign «کلاس ساده» وجود ندارد. یعنی نمی‌توانید فقط بنویسید <code>flex</code> یا <code>center</code>؛ همیشه باید شکل <code>ویژگی=مقدار</code> باشد.")}
 {h2("multiple", "چند کلاس در یک Class")}
 <p>کلاس‌ها را با <strong>فاصله</strong> از هم جدا کنید. هر کلاس مستقل است:</p>
 {ex(
-    '<div class="bg=orange-3 border=2px border=orange-14 radius=10px p=14px">چند ویژگی با هم</div>',
-    '<div class="bg=orange-3 border=2px border=orange-14 radius=10px p=14px">چند ویژگی با هم</div>',
+    '<div class="bg=orange-3 border=2px border=orange-14 br=10px p=14px">چند ویژگی با هم</div>',
+    '<div class="bg=orange-3 border=2px border=orange-14 br=10px p=14px">چند ویژگی با هم</div>',
 )}
 {h2("pipe", "مقدارهای چندبخشی با |")}
 <p>مقدار یک کلاس نمی‌تواند فاصله‌ی واقعی داشته باشد، چون فاصله یعنی «کلاس بعدی».
@@ -547,28 +546,28 @@ def page_syntax():
 فقط ویژگی‌هایی که منفی برایشان معنی دارد (margin، inset، translate، rotate،
 skew، scale، z، order، space-x/space-y و tracking) قبول می‌شوند:</p>
 {ex(
-    '<div class="bg=blue-3 ml=20px -mt=10px p=10px radius=6px">ml=20px و -mt=10px</div>\n'
-    '<div class="bg=teal-3 m=-8px p=10px radius=6px">m=-8px</div>',
-    '<div class="bg=blue-3 ml=20px -mt=10px p=10px radius=6px">ml=20px و -mt=10px</div>'
-    '<div class="bg=teal-3 m=-8px p=10px radius=6px">m=-8px</div>',
+    '<div class="bg=blue-3 ml=20px -mt=10px p=10px br=6px">ml=20px و -mt=10px</div>\n'
+    '<div class="bg=teal-3 m=-8px p=10px br=6px">m=-8px</div>',
+    '<div class="bg=blue-3 ml=20px -mt=10px p=10px br=6px">ml=20px و -mt=10px</div>'
+    '<div class="bg=teal-3 m=-8px p=10px br=6px">m=-8px</div>',
 )}
 <h3>important</h3>
 <p>اگر بخواهید یک مقدار بر همه‌چیز غلبه کند، <code>!</code> را قبل از مقدار یا
 بعد از نام ویژگی بگذارید:</p>
 {ex(
-    '<div class="bg=blue-2 bg=!red-6 p=10px radius=6px">bg=!red-6 برنده می‌شود</div>\n'
-    '<div class="bg=blue-2 bg!=green-6 p=10px radius=6px mt=8px">bg!=green-6</div>',
-    '<div class="bg=blue-2 bg=!red-6 p=10px radius=6px">bg=!red-6 برنده می‌شود</div>'
-    '<div class="bg=blue-2 bg!=green-6 p=10px radius=6px mt=8px">bg!=green-6</div>',
+    '<div class="bg=blue-2 bg=!red-6 p=10px br=6px">bg=!red-6 برنده می‌شود</div>\n'
+    '<div class="bg=blue-2 bg!=green-6 p=10px br=6px mt=8px">bg!=green-6</div>',
+    '<div class="bg=blue-2 bg=!red-6 p=10px br=6px">bg=!red-6 برنده می‌شود</div>'
+    '<div class="bg=blue-2 bg!=green-6 p=10px br=6px mt=8px">bg!=green-6</div>',
 )}
 <h3>calc، min، max و clamp</h3>
 <p>داخل این توابع نمی‌توانید فاصله‌ی واقعی بگذارید؛ به‌جای فاصله از <code>_</code>
 استفاده کنید و QuickDesign آن را به فاصله تبدیل می‌کند:</p>
 {ex(
-    '<div class="w=calc(100%_-_2rem) bg=violet-3 p=10px radius=6px">w=calc(100% - 2rem)</div>\n'
-    '<div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px radius=6px mt=8px">clamp(120px, 40%, 260px)</div>',
-    '<div class="w=calc(100%_-_2rem) bg=violet-3 p=10px radius=6px">w=calc(100% - 2rem)</div>'
-    '<div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px radius=6px mt=8px">clamp(120px, 40%, 260px)</div>',
+    '<div class="w=calc(100%_-_2rem) bg=violet-3 p=10px br=6px">w=calc(100% - 2rem)</div>\n'
+    '<div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px br=6px mt=8px">clamp(120px, 40%, 260px)</div>',
+    '<div class="w=calc(100%_-_2rem) bg=violet-3 p=10px br=6px">w=calc(100% - 2rem)</div>'
+    '<div class="w=clamp(120px,_40%,_260px) bg=violet-5 p=10px br=6px mt=8px">clamp(120px, 40%, 260px)</div>',
 )}
 {callout("tip", "اعداد فارسی و عربی هم در مقدارها خودکار به انگلیسی تبدیل می‌شوند؛ مثلاً <code>p=۱۲px</code> مثل <code>p=12px</code> است.")}
 {h2("summary", "خلاصه")}
@@ -627,10 +626,10 @@ def page_colors():
     ],
 )}
 {ex(
-    '<div class="bg=transparent border=1px|solid|slate-8 p=10px radius=6px">bg=transparent</div>\n'
-    '<div class="text-color=teal-10 bg=current p=10px radius=6px mt=8px">bg=current (هم‌رنگ متن)</div>',
-    '<div class="bg=transparent border=1px|solid|slate-8 p=10px radius=6px">bg=transparent</div>'
-    '<div class="text-color=teal-10 bg=current p=10px radius=6px mt=8px">bg=current (هم‌رنگ متن)</div>',
+    '<div class="bg=transparent border=1px|solid|slate-8 p=10px br=6px">bg=transparent</div>\n'
+    '<div class="t-color=teal-10 bg=current p=10px br=6px mt=8px">bg=current (هم‌رنگ متن)</div>',
+    '<div class="bg=transparent border=1px|solid|slate-8 p=10px br=6px">bg=transparent</div>'
+    '<div class="t-color=teal-10 bg=current p=10px br=6px mt=8px">bg=current (هم‌رنگ متن)</div>',
 )}
 {callout("tip", "<code>bg=none</code> هم دقیقاً معادل <code>bg=transparent</code> است؛ برای دکمه‌های شفاف از آن استفاده کنید.")}
 {h2("utilities", "کلاس‌های رنگ")}
@@ -639,32 +638,32 @@ def page_colors():
     ["کلاس", "ویژگی CSS", "مثال"],
     [
         [c("bg"), "background-color", c("bg=teal-4")],
-        [c("text-color"), "color", c("text-color=navy")],
+        [c("t-color"), "color", c("t-color=navy")],
         [c("fill"), "fill", c("fill=red-10")],
         [c("stroke"), "stroke", c("stroke=#123")],
         [c("caret"), "caret-color", c("caret=blue-12")],
         [c("accent"), "accent-color", c("accent=violet")],
     ],
 )}
-{callout("info", "<code>text</code> حالا یک شورتکات تایپوگرافی است و می‌تواند رنگ، اندازه، وزن و فونت را با هم بگیرد. برای رنگ خالص از <code>text-color</code> استفاده کنید. جزئیات در بخش <a href='text.html'>متن و تایپوگرافی</a>.")}
+{callout("info", "<code>t</code> یک شورتکات تایپوگرافی است و می‌تواند رنگ، اندازه، وزن و فونت را با هم بگیرد. برای رنگ خالص از <code>t-color</code> استفاده کنید. جزئیات در بخش <a href='text.html'>متن و تایپوگرافی</a>.")}
 {h2("examples", "مثال‌ها")}
 <p>سه پله از یک رنگ:</p>
 {ex(
-    '<div class="bg=blue-2 p=12px radius=6px">blue-2 روشن</div>\n'
-    '<div class="bg=blue-10 p=12px radius=6px mt=8px">blue-10 میانی</div>\n'
-    '<div class="bg=blue-18 p=12px radius=6px mt=8px text-color=#fff">blue-18 تیره</div>',
-    '<div class="bg=blue-2 p=12px radius=6px">blue-2 روشن</div>'
-    '<div class="bg=blue-10 p=12px radius=6px mt=8px">blue-10 میانی</div>'
-    '<div class="bg=blue-18 p=12px radius=6px mt=8px text-color=#fff">blue-18 تیره</div>',
+    '<div class="bg=blue-2 p=12px br=6px">blue-2 روشن</div>\n'
+    '<div class="bg=blue-10 p=12px br=6px mt=8px">blue-10 میانی</div>\n'
+    '<div class="bg=blue-18 p=12px br=6px mt=8px t-color=#fff">blue-18 تیره</div>',
+    '<div class="bg=blue-2 p=12px br=6px">blue-2 روشن</div>'
+    '<div class="bg=blue-10 p=12px br=6px mt=8px">blue-10 میانی</div>'
+    '<div class="bg=blue-18 p=12px br=6px mt=8px t-color=#fff">blue-18 تیره</div>',
 )}
 <p>رنگ متن:</p>
 {ex(
-    '<p class="text-color=green-12 text-size=18px m=0">متن سبز</p>\n'
-    '<p class="text-color=red-14 text-size=18px m=0">متن قرمز</p>\n'
-    '<p class="text-color=slate-8 text-size=18px m=0">متن خاکستری</p>',
-    '<p class="text-color=green-12 text-size=18px m=0">متن سبز</p>'
-    '<p class="text-color=red-14 text-size=18px m=0">متن قرمز</p>'
-    '<p class="text-color=slate-8 text-size=18px m=0">متن خاکستری</p>',
+    '<p class="t-color=green-12 t-size=18px m=0">متن سبز</p>\n'
+    '<p class="t-color=red-14 t-size=18px m=0">متن قرمز</p>\n'
+    '<p class="t-color=slate-8 t-size=18px m=0">متن خاکستری</p>',
+    '<p class="t-color=green-12 t-size=18px m=0">متن سبز</p>'
+    '<p class="t-color=red-14 t-size=18px m=0">متن قرمز</p>'
+    '<p class="t-color=slate-8 t-size=18px m=0">متن خاکستری</p>',
 )}
 {h2("other", "fill، stroke، caret و accent")}
 <p>چهار کلاس رنگ دیگر برای موارد خاص:</p>
@@ -674,41 +673,57 @@ def page_colors():
   <li><code>accent</code> رنگ چک‌باکس، رادیو و نوار لغزنده را عوض می‌کند.</li>
 </ul>
 {ex(
-    '<input class="caret=red-10 border=1px p=6px radius=6px" value="متن نمونه">\n'
+    '<input class="caret=red-10 border=1px p=6px br=6px" value="متن نمونه">\n'
     '<label class="d=inline-flex flex-items=center flex-gap=6px m=0 mr=12px">\n'
     '  <input type="checkbox" class="accent=blue-8" checked> فعال\n'
     '</label>\n'
     '<svg width="54" height="54" viewBox="0 0 54 54" class="fill=teal-5 stroke=navy-12">\n'
     '  <circle cx="27" cy="27" r="20" stroke-width="3"></circle>\n'
     '</svg>',
-    '<input class="caret=red-10 border=1px p=6px radius=6px" value="متن نمونه">'
+    '<input class="caret=red-10 border=1px p=6px br=6px" value="متن نمونه">'
     '<label class="d=inline-flex flex-items=center flex-gap=6px m=0 mr=12px">'
     '<input type="checkbox" class="accent=blue-8" checked> فعال</label>'
     '<svg width="54" height="54" viewBox="0 0 54 54" class="fill=teal-5 stroke=navy-12">'
     '<circle cx="27" cy="27" r="20" stroke-width="3"></circle></svg>',
 )}
+
+{h2("svg-color", "رنگ‌آمیزی SVG با svg-color")}
+<p>اگر SVG را با <code>&lt;img&gt;</code> لود کنید، <code>fill</code> روی آن
+اثر ندارد چون SVG داخل <code>img</code> یک سند جداست. برای آیکون‌های SVG
+از <code>svg-url</code> یا <code>svg-color</code> استفاده کنید؛ این‌ها SVG را
+به‌صورت mask می‌کشند و رنگش را از <code>currentColor</code> می‌گیرند:</p>
+{ex(
+    '<span class="svg-color=/static/icon/home.svg svg-size=30px t-color=red"></span>\n'
+    '<span class="svg-color=* svg-size=30px t-color=blue-8"\n'
+    '      style="--svg-url:url(\'/static/icon/home.svg\')"></span>',
+    '<span class="svg-color=/static/icon/home.svg svg-size=30px t-color=red"></span>'
+    '<span class="svg-color=* svg-size=30px t-color=blue-8" '
+    'style="--svg-url:url(\'/static/icon/home.svg\')"></span>',
+)}
+{callout("info", "برای مسیر داینامیک (مثل <code>f\"/static/icon/{{i[2]}}\"</code>) از <code>svg-color=*</code> استفاده کنید و آدرس را در <code>style</code> با متغیر <code>--svg-url</code> بدهید؛ چون <code>Class</code> ثابت می‌ماند و اسکنر QuickDesign آن را می‌بیند.")}
+
 {h2("transparent", "پس‌زمینه‌ی شفاف (bg=none)")}
 <p>مقدار ویژه‌ی <code>none</code> پس‌زمینه را کاملاً شفاف می‌کند
 (<code>background-color:transparent</code>). برای دکمه‌های شفاف، کارت‌های روی تصویر
 یا حذف پس‌زمینه‌ی پیش‌فرض به کار می‌رود:</p>
 {ex(
-    '<div class="bg=slate-3 p=14px radius=8px">\n'
-    '  <div class="bg=none border=1px|dashed|slate-10 p=10px radius=6px">پس‌زمینه شفاف</div>\n'
+    '<div class="bg=slate-3 p=14px br=8px">\n'
+    '  <div class="bg=none border=1px|dashed|slate-10 p=10px br=6px">پس‌زمینه شفاف</div>\n'
     '</div>',
-    '<div class="bg=slate-3 p=14px radius=8px">'
-    '<div class="bg=none border=1px|dashed|slate-10 p=10px radius=6px">پس‌زمینه شفاف</div>'
+    '<div class="bg=slate-3 p=14px br=8px">'
+    '<div class="bg=none border=1px|dashed|slate-10 p=10px br=6px">پس‌زمینه شفاف</div>'
     '</div>',
 )}
 {h2("raw", "رنگ خام (بدون پالت)")}
 <p>هر مقدار رنگی CSS هم مستقیم پذیرفته می‌شود. اگر مقدار در پالت نباشد،
 همان‌طور که نوشته‌اید در CSS قرار می‌گیرد:</p>
 {ex(
-    '<div class="bg=#0d6efd text=#fff p=12px radius=6px">bg=#0d6efd</div>\n'
-    '<div class="bg=rgb(111,66,193) text=#fff p=12px radius=6px mt=8px">bg=rgb(111,66,193)</div>\n'
-    '<div class="bg=hsl(176,62%,45%) text=#fff p=12px radius=6px mt=8px">bg=hsl(176,62%,45%)</div>',
-    '<div class="bg=#0d6efd text=#fff p=12px radius=6px">bg=#0d6efd</div>'
-    '<div class="bg=rgb(111,66,193) text=#fff p=12px radius=6px mt=8px">bg=rgb(111,66,193)</div>'
-    '<div class="bg=hsl(176,62%,45%) text=#fff p=12px radius=6px mt=8px">bg=hsl(176,62%,45%)</div>',
+    '<div class="bg=#0d6efd t=#fff p=12px br=6px">bg=#0d6efd</div>\n'
+    '<div class="bg=rgb(111,66,193) t=#fff p=12px br=6px mt=8px">bg=rgb(111,66,193)</div>\n'
+    '<div class="bg=hsl(176,62%,45%) t=#fff p=12px br=6px mt=8px">bg=hsl(176,62%,45%)</div>',
+    '<div class="bg=#0d6efd t=#fff p=12px br=6px">bg=#0d6efd</div>'
+    '<div class="bg=rgb(111,66,193) t=#fff p=12px br=6px mt=8px">bg=rgb(111,66,193)</div>'
+    '<div class="bg=hsl(176,62%,45%) t=#fff p=12px br=6px mt=8px">bg=hsl(176,62%,45%)</div>',
 )}
 {callout("tip", "برای طراحی سریع و یکدست، اول از پالت استفاده کنید. رنگ خام را برای برند یا مقدار دقیق نگه دارید.")}
 {callout("info", "علاوه بر پالت، توکن‌های تم مثل <code>bg</code>، <code>fg</code>، <code>surface</code> و <code>line</code> هم به‌عنوان رنگ پذیرفته می‌شوند. صفحه‌ی <a href='theme.html'>تم روشن/تاریک</a> را ببینید.")}
@@ -741,53 +756,53 @@ def page_sizing():
     ],
 )}
 {ex(
-    '<div class="bg=sky-3 w=240px h=60px radius=6px">w=240px h=60px</div>\n'
-    '<div class="bg=violet-3 w=50% h=60px radius=6px mt=10px">w=50%</div>\n'
-    '<div class="bg=green-3 mw=320px h=60px radius=6px mt=10px">mw=320px</div>',
-    '<div class="bg=sky-3 w=240px h=60px radius=6px">w=240px h=60px</div>'
-    '<div class="bg=violet-3 w=50% h=60px radius=6px mt=10px">w=50%</div>'
-    '<div class="bg=green-3 mw=320px h=60px radius=6px mt=10px">mw=320px</div>',
+    '<div class="bg=sky-3 w=240px h=60px br=6px">w=240px h=60px</div>\n'
+    '<div class="bg=violet-3 w=50% h=60px br=6px mt=10px">w=50%</div>\n'
+    '<div class="bg=green-3 mw=320px h=60px br=6px mt=10px">mw=320px</div>',
+    '<div class="bg=sky-3 w=240px h=60px br=6px">w=240px h=60px</div>'
+    '<div class="bg=violet-3 w=50% h=60px br=6px mt=10px">w=50%</div>'
+    '<div class="bg=green-3 mw=320px h=60px br=6px mt=10px">mw=320px</div>',
 )}
 <p><code>min-w</code> و <code>min-h</code> کف اندازه را تعیین می‌کنند و
 <code>mh</code> سقف ارتفاع است. کادر زیر با <code>min-w=220px</code> از این
 عرض کوچک‌تر نمی‌شود:</p>
 {ex(
-    '<div class="bg=orange-3 min-w=220px min-h=70px p=10px radius=6px">min-w=220px min-h=70px</div>\n'
-    '<div class="bg=slate-3 mh=60px overflow=auto p=10px radius=6px mt=10px text-leading=1.8">mh=60px<br>خط دوم<br>خط سوم<br>خط چهارم</div>',
-    '<div class="bg=orange-3 min-w=220px min-h=70px p=10px radius=6px">min-w=220px min-h=70px</div>'
-    '<div class="bg=slate-3 mh=60px overflow=auto p=10px radius=6px mt=10px text-leading=1.8">mh=60px<br>خط دوم<br>خط سوم<br>خط چهارم</div>',
+    '<div class="bg=orange-3 min-w=220px min-h=70px p=10px br=6px">min-w=220px min-h=70px</div>\n'
+    '<div class="bg=slate-3 mh=60px overflow=auto p=10px br=6px mt=10px t-leading=1.8">mh=60px<br>خط دوم<br>خط سوم<br>خط چهارم</div>',
+    '<div class="bg=orange-3 min-w=220px min-h=70px p=10px br=6px">min-w=220px min-h=70px</div>'
+    '<div class="bg=slate-3 mh=60px overflow=auto p=10px br=6px mt=10px t-leading=1.8">mh=60px<br>خط دوم<br>خط سوم<br>خط چهارم</div>',
 )}
-{callout("info", "اندازه‌ی فونت و فاصله‌ی خط حالا بخشی از کلاس‌های متن هستند: <code>text-size</code> و <code>text-leading</code>. جزئیات در <a href='text.html'>متن و تایپوگرافی</a>.")}
+{callout("info", "اندازه‌ی فونت و فاصله‌ی خط حالا بخشی از کلاس‌های متن هستند: <code>t-size</code> و <code>t-leading</code>. جزئیات در <a href='text.html'>متن و تایپوگرافی</a>.")}
 {h2("radius", "گردی گوشه‌ها")}
 {ex(
-    '<div class="bg=teal-4 w=120px h=70px radius=0">radius=0</div>\n'
-    '<div class="bg=teal-4 w=120px h=70px radius=12px mt=10px">radius=12px</div>\n'
-    '<div class="bg=teal-4 w=120px h=70px radius=999px mt=10px">radius=999px</div>',
-    '<div class="bg=teal-4 w=120px h=70px radius=0">radius=0</div>'
-    '<div class="bg=teal-4 w=120px h=70px radius=12px mt=10px">radius=12px</div>'
-    '<div class="bg=teal-4 w=120px h=70px radius=999px mt=10px">radius=999px</div>',
+    '<div class="bg=teal-4 w=120px h=70px br=0">br=0</div>\n'
+    '<div class="bg=teal-4 w=120px h=70px br=12px mt=10px">br=12px</div>\n'
+    '<div class="bg=teal-4 w=120px h=70px br=999px mt=10px">br=999px</div>',
+    '<div class="bg=teal-4 w=120px h=70px br=0">br=0</div>'
+    '<div class="bg=teal-4 w=120px h=70px br=12px mt=10px">br=12px</div>'
+    '<div class="bg=teal-4 w=120px h=70px br=999px mt=10px">br=999px</div>',
 )}
-<p>هر گوشه را هم می‌توان جدا داد: <code>radius-tl</code>، <code>radius-tr</code>،
-<code>radius-br</code> و <code>radius-bl</code>. فرم چهارمقداری با <code>|</code>
+<p>هر گوشه را هم می‌توان جدا داد: <code>br-tl</code>، <code>br-tr</code>،
+<code>br-br</code> و <code>br-bl</code>. فرم چهارمقداری با <code>|</code>
 هم پذیرفته می‌شود:</p>
 {ex(
-    '<div class="bg=orange-4 w=120px h=70px radius-tl=24px radius-br=24px">tl و br</div>\n'
-    '<div class="bg=orange-6 w=120px h=70px radius=4px|16px|4px|16px mt=10px">radius=4|16|4|16</div>',
-    '<div class="bg=orange-4 w=120px h=70px radius-tl=24px radius-br=24px">tl و br</div>'
-    '<div class="bg=orange-6 w=120px h=70px radius=4px|16px|4px|16px mt=10px">radius=4|16|4|16</div>',
+    '<div class="bg=orange-4 w=120px h=70px br-tl=24px br-br=24px">tl و br</div>\n'
+    '<div class="bg=orange-6 w=120px h=70px br=4px|16px|4px|16px mt=10px">br=4|16|4|16</div>',
+    '<div class="bg=orange-4 w=120px h=70px br-tl=24px br-br=24px">tl و br</div>'
+    '<div class="bg=orange-6 w=120px h=70px br=4px|16px|4px|16px mt=10px">br=4|16|4|16</div>',
 )}
 {h2("flex-gap", "فاصله‌ی بین آیتم‌ها")}
 <p><code>flex-gap</code> فاصله‌ی بین فرزندان یک فلکس را تنظیم می‌کند:</p>
 {ex(
     '<div class="d=flex flex-gap=16px">\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">یک</div>\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">دو</div>\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">سه</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">یک</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">دو</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">سه</div>\n'
     '</div>',
     '<div class="d=flex flex-gap=16px">'
-    '<div class="bg=blue-3 p=12px radius=6px">یک</div>'
-    '<div class="bg=blue-3 p=12px radius=6px">دو</div>'
-    '<div class="bg=blue-3 p=12px radius=6px">سه</div>'
+    '<div class="bg=blue-3 p=12px br=6px">یک</div>'
+    '<div class="bg=blue-3 p=12px br=6px">دو</div>'
+    '<div class="bg=blue-3 p=12px br=6px">سه</div>'
     "</div>",
 )}
 {h2("space", "فاصله با space-x و space-y")}
@@ -795,23 +810,23 @@ def page_sizing():
 <code>space-y</code> به هر فرزندی بعد از اولی margin می‌دهند و روی هر کانتینری
 کار می‌کنند:</p>
 {ex(
-    '<div class="space-x=12px bg=slate-2 p=10px radius=6px">\n'
-    '  <span class="bg=green-4 p=8px radius=4px">یک</span>\n'
-    '  <span class="bg=green-4 p=8px radius=4px">دو</span>\n'
-    '  <span class="bg=green-4 p=8px radius=4px">سه</span>\n'
+    '<div class="space-x=12px bg=slate-2 p=10px br=6px">\n'
+    '  <span class="bg=green-4 p=8px br=4px">یک</span>\n'
+    '  <span class="bg=green-4 p=8px br=4px">دو</span>\n'
+    '  <span class="bg=green-4 p=8px br=4px">سه</span>\n'
     '</div>\n'
-    '<div class="space-y=8px bg=slate-2 p=10px radius=6px mt=8px">\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">ردیف ۱</div>\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">ردیف ۲</div>\n'
+    '<div class="space-y=8px bg=slate-2 p=10px br=6px mt=8px">\n'
+    '  <div class="bg=teal-4 p=8px br=4px">ردیف ۱</div>\n'
+    '  <div class="bg=teal-4 p=8px br=4px">ردیف ۲</div>\n'
     '</div>',
-    '<div class="space-x=12px bg=slate-2 p=10px radius=6px">'
-    '<span class="bg=green-4 p=8px radius=4px">یک</span>'
-    '<span class="bg=green-4 p=8px radius=4px">دو</span>'
-    '<span class="bg=green-4 p=8px radius=4px">سه</span>'
+    '<div class="space-x=12px bg=slate-2 p=10px br=6px">'
+    '<span class="bg=green-4 p=8px br=4px">یک</span>'
+    '<span class="bg=green-4 p=8px br=4px">دو</span>'
+    '<span class="bg=green-4 p=8px br=4px">سه</span>'
     '</div>'
-    '<div class="space-y=8px bg=slate-2 p=10px radius=6px mt=8px">'
-    '<div class="bg=teal-4 p=8px radius=4px">ردیف ۱</div>'
-    '<div class="bg=teal-4 p=8px radius=4px">ردیف ۲</div>'
+    '<div class="space-y=8px bg=slate-2 p=10px br=6px mt=8px">'
+    '<div class="bg=teal-4 p=8px br=4px">ردیف ۱</div>'
+    '<div class="bg=teal-4 p=8px br=4px">ردیف ۲</div>'
     '</div>',
 )}
 {callout("tip", "برای فاصله‌ی بین فرزندان فلکس/گرید، <code>flex-gap</code> ساده‌تر است. وقتی کانتینر فلکس نیست یا می‌خواهید فقط یک جهت فاصله بگیرد، <code>space-x</code> یا <code>space-y</code> را انتخاب کنید.")}
@@ -834,11 +849,11 @@ def page_spacing():
 <p><strong>padding</strong> فاصله‌ی <em>داخل</em> کادر است (بین محتوا و حاشیه).
 <strong>margin</strong> فاصله‌ی <em>بیرون</em> کادر است (بین این کادر و بقیه).</p>
 {ex(
-    '<div class="bg=slate-2 p=16px radius=6px">\n'
-    '  <div class="bg=yellow-4 p=24px radius=6px">padding=24px</div>\n'
+    '<div class="bg=slate-2 p=16px br=6px">\n'
+    '  <div class="bg=yellow-4 p=24px br=6px">padding=24px</div>\n'
     '</div>',
-    '<div class="bg=slate-2 p=16px radius=6px">'
-    '<div class="bg=yellow-4 p=24px radius=6px">padding=24px</div>'
+    '<div class="bg=slate-2 p=16px br=6px">'
+    '<div class="bg=yellow-4 p=24px br=6px">padding=24px</div>'
     "</div>",
 )}
 {h2("utilities", "کلاس‌های فاصله")}
@@ -869,18 +884,18 @@ def page_spacing():
     ],
 )}
 {ex(
-    '<div class="bg=green-2 px=28px py=14px radius=6px">px=28px py=14px</div>',
-    '<div class="bg=green-2 px=28px py=14px radius=6px">px=28px py=14px</div>',
+    '<div class="bg=green-2 px=28px py=14px br=6px">px=28px py=14px</div>',
+    '<div class="bg=green-2 px=28px py=14px br=6px">px=28px py=14px</div>',
 )}
 <p>هر طرف را هم می‌توان جدا تنظیم کرد. کادر زیر <code>pt</code>، <code>pr</code> و
 <code>pb</code> متفاوت دارد و با <code>my</code> از بالا و پایین فاصله گرفته است:</p>
 {ex(
-    '<div class="bg=sky-2 pt=28px pr=8px pb=8px pl=8px radius=6px">pt=28px pr=8px pb=8px</div>\n'
-    '<div class="bg=sky-4 my=16px p=10px radius=6px">my=16px</div>\n'
-    '<div class="bg=sky-2 p=10px radius=6px">کادر بعدی</div>',
-    '<div class="bg=sky-2 pt=28px pr=8px pb=8px pl=8px radius=6px">pt=28px pr=8px pb=8px</div>'
-    '<div class="bg=sky-4 my=16px p=10px radius=6px">my=16px</div>'
-    '<div class="bg=sky-2 p=10px radius=6px">کادر بعدی</div>',
+    '<div class="bg=sky-2 pt=28px pr=8px pb=8px pl=8px br=6px">pt=28px pr=8px pb=8px</div>\n'
+    '<div class="bg=sky-4 my=16px p=10px br=6px">my=16px</div>\n'
+    '<div class="bg=sky-2 p=10px br=6px">کادر بعدی</div>',
+    '<div class="bg=sky-2 pt=28px pr=8px pb=8px pl=8px br=6px">pt=28px pr=8px pb=8px</div>'
+    '<div class="bg=sky-4 my=16px p=10px br=6px">my=16px</div>'
+    '<div class="bg=sky-2 p=10px br=6px">کادر بعدی</div>',
 )}
 {h2("gap", "فاصله‌ی بین آیتم‌های فلکس/گرید")}
 <p><code>gap</code> هم‌زمان فاصله‌ی افقی و عمودی می‌دهد؛ <code>gap-x</code> فقط
@@ -894,22 +909,22 @@ def page_spacing():
     ],
 )}
 {ex(
-    '<div class="d=flex flex-wrap=wrap gap-x=12px gap-y=8px bg=slate-2 p=12px radius=6px">\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">یک</div>\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">دو</div>\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">سه</div>\n'
+    '<div class="d=flex flex-wrap=wrap gap-x=12px gap-y=8px bg=slate-2 p=12px br=6px">\n'
+    '  <div class="bg=teal-4 p=8px br=4px">یک</div>\n'
+    '  <div class="bg=teal-4 p=8px br=4px">دو</div>\n'
+    '  <div class="bg=teal-4 p=8px br=4px">سه</div>\n'
     '</div>',
-    '<div class="d=flex flex-wrap=wrap gap-x=12px gap-y=8px bg=slate-2 p=12px radius=6px">'
-    '<div class="bg=teal-4 p=8px radius=4px">یک</div>'
-    '<div class="bg=teal-4 p=8px radius=4px">دو</div>'
-    '<div class="bg=teal-4 p=8px radius=4px">سه</div>'
+    '<div class="d=flex flex-wrap=wrap gap-x=12px gap-y=8px bg=slate-2 p=12px br=6px">'
+    '<div class="bg=teal-4 p=8px br=4px">یک</div>'
+    '<div class="bg=teal-4 p=8px br=4px">دو</div>'
+    '<div class="bg=teal-4 p=8px br=4px">سه</div>'
     '</div>',
 )}
 {h2("center", "وسط‌چین کردن با margin")}
 <p>برای وسط‌چین افقی یک کادر با عرض مشخص، از <code>mx=auto</code> استفاده کنید:</p>
 {ex(
-    '<div class="bg=navy-3 w=220px mx=auto p=14px radius=6px text=navy-16">وسط‌چین</div>',
-    '<div class="bg=navy-3 w=220px mx=auto p=14px radius=6px text=navy-16">وسط‌چین</div>',
+    '<div class="bg=navy-3 w=220px mx=auto p=14px br=6px t=navy-16">وسط‌چین</div>',
+    '<div class="bg=navy-3 w=220px mx=auto p=14px br=6px t=navy-16">وسط‌چین</div>',
 )}
 {callout("tip", "برای فاصله‌گذاری بین بخش‌ها معمولاً <code>mb</code> روی هر بخش کافی است. برای فاصله‌ی داخلی کارت‌ها از <code>p</code> استفاده کنید.")}
 """
@@ -927,301 +942,301 @@ def page_spacing():
 # --------------------------------------------------------------------------
 def page_text():
     body = f"""
-<p>کلاس‌های <code>text-*</code> همه‌ی کارهای مربوط به متن را پوشش می‌دهند:
+<p>کلاس‌های <code>t-*</code> همه‌ی کارهای مربوط به متن را پوشش می‌دهند:
 اندازه، وزن، فونت، تراز، تزئین، شکستن خط، جهت و سایه. بیشترشان مقدار خام
 می‌گیرند؛ یعنی مقدار را همان‌طور که در CSS می‌نویسید وارد می‌کنید.</p>
-{callout("info", "<strong>نکته:</strong> <code>text</code> یک شورتکات است و می‌تواند اندازه، رنگ، وزن و خانواده‌ی فونت را با هم بگیرد. اگر فقط رنگ می‌خواهید از <code>text-color</code> و اگر فقط اندازه می‌خواهید از <code>text-size</code> استفاده کنید.")}
+{callout("info", "<strong>نکته:</strong> <code>t</code> یک شورتکات است و می‌تواند اندازه، رنگ، وزن و خانواده‌ی فونت را با هم بگیرد. اگر فقط رنگ می‌خواهید از <code>t-color</code> و اگر فقط اندازه می‌خواهید از <code>t-size</code> استفاده کنید.")}
 
-{h2("shorthand", "شورتکات text")}
-<p>در <code>text=...</code> بخش‌ها را با <code>|</code> جدا کنید. ترتیب مهم نیست و
+{h2("shorthand", "شورتکات t")}
+<p>در <code>t=...</code> بخش‌ها را با <code>|</code> جدا کنید. ترتیب مهم نیست و
 QuickDesign خودش هر بخش را تشخیص می‌دهد:</p>
 {table(
     ["بخش", "چه چیزی می‌نویسید", "مثال"],
     [
-        ["اندازه", "عدد + واحد", c("text=20px")],
-        ["رنگ", "نام پالت یا رنگ CSS", c("text=navy")],
-        ["وزن", "عدد", c("text=700")],
-        ["خانواده", "نام فونت", c("text=monospace")],
-        ["ترکیب", "بخش‌ها با |", c("text=18px|700|navy")],
+        ["اندازه", "عدد + واحد", c("t=20px")],
+        ["رنگ", "نام پالت یا رنگ CSS", c("t=navy")],
+        ["وزن", "عدد", c("t=700")],
+        ["خانواده", "نام فونت", c("t=monospace")],
+        ["ترکیب", "بخش‌ها با |", c("t=18px|700|navy")],
     ],
 )}
 {ex(
-    '<p class="text=28px m=0">تیتر با اندازه‌ی ۲۸ پیکسل</p>\n'
-    '<p class="text=16px|700|navy m=0 mt=6px">۱۶ پیکسل، ضخیم، سرمه‌ای</p>\n'
-    '<p class="text=14px|slate-12 m=0 mt=6px">۱۴ پیکسل خاکستری</p>',
-    '<p class="text=28px m=0">تیتر با اندازه‌ی ۲۸ پیکسل</p>'
-    '<p class="text=16px|700|navy m=0 mt=6px">۱۶ پیکسل، ضخیم، سرمه‌ای</p>'
-    '<p class="text=14px|slate-12 m=0 mt=6px">۱۴ پیکسل خاکستری</p>',
+    '<p class="t=28px m=0">تیتر با اندازه‌ی ۲۸ پیکسل</p>\n'
+    '<p class="t=16px|700|navy m=0 mt=6px">۱۶ پیکسل، ضخیم، سرمه‌ای</p>\n'
+    '<p class="t=14px|slate-12 m=0 mt=6px">۱۴ پیکسل خاکستری</p>',
+    '<p class="t=28px m=0">تیتر با اندازه‌ی ۲۸ پیکسل</p>'
+    '<p class="t=16px|700|navy m=0 mt=6px">۱۶ پیکسل، ضخیم، سرمه‌ای</p>'
+    '<p class="t=14px|slate-12 m=0 mt=6px">۱۴ پیکسل خاکستری</p>',
 )}
 
 {h2("font", "فونت، اندازه و وزن")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-font"), "font-family", c("text-font=monospace")],
-        [c("text-size"), "font-size", c("text-size=20px")],
-        [c("text-weight"), "font-weight", c("text-weight=700")],
-        [c("text-style"), "font-style", c("text-style=italic")],
-        [c("text-variant"), "font-variant", c("text-variant=small-caps")],
-        [c("text-stretch"), "font-stretch", c("text-stretch=condensed")],
+        [c("t-font"), "font-family", c("t-font=monospace")],
+        [c("t-size"), "font-size", c("t-size=20px")],
+        [c("t-weight"), "font-weight", c("t-weight=700")],
+        [c("t-style"), "font-style", c("t-style=italic")],
+        [c("t-variant"), "font-variant", c("t-variant=small-caps")],
+        [c("t-stretch"), "font-stretch", c("t-stretch=condensed")],
     ],
 )}
 {ex(
-    '<p class="text-size=24px text-weight=700 m=0">اندازه و وزن</p>\n'
-    '<p class="text-style=italic m=0 mt=6px">This is italic English text.</p>\n'
-    '<p class="text-variant=small-caps m=0 mt=6px">Quick Design</p>\n'
-    '<p class="text-font=monospace m=0 mt=6px">const x = 1;</p>',
-    '<p class="text-size=24px text-weight=700 m=0">اندازه و وزن</p>'
-    '<p class="text-style=italic m=0 mt=6px">This is italic English text.</p>'
-    '<p class="text-variant=small-caps m=0 mt=6px">Quick Design</p>'
-    '<p class="text-font=monospace m=0 mt=6px">const x = 1;</p>',
+    '<p class="t-size=24px t-weight=700 m=0">اندازه و وزن</p>\n'
+    '<p class="t-style=italic m=0 mt=6px">This is italic English text.</p>\n'
+    '<p class="t-variant=small-caps m=0 mt=6px">Quick Design</p>\n'
+    '<p class="t-font=monospace m=0 mt=6px">const x = 1;</p>',
+    '<p class="t-size=24px t-weight=700 m=0">اندازه و وزن</p>'
+    '<p class="t-style=italic m=0 mt=6px">This is italic English text.</p>'
+    '<p class="t-variant=small-caps m=0 mt=6px">Quick Design</p>'
+    '<p class="t-font=monospace m=0 mt=6px">const x = 1;</p>',
 )}
 
 {h2("spacing", "فاصله‌ی خطوط و حروف")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-leading"), "line-height", c("text-leading=1.8")],
-        [c("text-tracking"), "letter-spacing", c("text-tracking=2px")],
-        [c("text-word-spacing"), "word-spacing", c("text-word-spacing=8px")],
-        [c("text-indent"), "text-indent", c("text-indent=24px")],
+        [c("t-leading"), "line-height", c("t-leading=1.8")],
+        [c("t-tracking"), "letter-spacing", c("t-tracking=2px")],
+        [c("t-word-spacing"), "word-spacing", c("t-word-spacing=8px")],
+        [c("t-indent"), "text-indent", c("t-indent=24px")],
     ],
 )}
 {ex(
-    '<p class="text-leading=2 m=0">این پاراگراف فاصله‌ی خط بیشتری دارد و خواندنش راحت‌تر است.</p>\n'
-    '<p class="text-tracking=3px m=0 mt=6px">QuickDesign</p>\n'
-    '<p class="text-word-spacing=10px m=0 mt=6px">Quick Design Learning</p>\n'
-    '<p class="text-indent=28px m=0 mt=6px">خط اول این پاراگراف تو رفته است.</p>',
-    '<p class="text-leading=2 m=0">این پاراگراف فاصله‌ی خط بیشتری دارد و خواندنش راحت‌تر است.</p>'
-    '<p class="text-tracking=3px m=0 mt=6px">QuickDesign</p>'
-    '<p class="text-word-spacing=10px m=0 mt=6px">Quick Design Learning</p>'
-    '<p class="text-indent=28px m=0 mt=6px">خط اول این پاراگراف تو رفته است.</p>',
+    '<p class="t-leading=2 m=0">این پاراگراف فاصله‌ی خط بیشتری دارد و خواندنش راحت‌تر است.</p>\n'
+    '<p class="t-tracking=3px m=0 mt=6px">QuickDesign</p>\n'
+    '<p class="t-word-spacing=10px m=0 mt=6px">Quick Design Learning</p>\n'
+    '<p class="t-indent=28px m=0 mt=6px">خط اول این پاراگراف تو رفته است.</p>',
+    '<p class="t-leading=2 m=0">این پاراگراف فاصله‌ی خط بیشتری دارد و خواندنش راحت‌تر است.</p>'
+    '<p class="t-tracking=3px m=0 mt=6px">QuickDesign</p>'
+    '<p class="t-word-spacing=10px m=0 mt=6px">Quick Design Learning</p>'
+    '<p class="t-indent=28px m=0 mt=6px">خط اول این پاراگراف تو رفته است.</p>',
 )}
 
 {h2("align", "تراز متن")}
-<p><code>text-align=x-y</code> هم‌زمان تراز افقی (X) و عمودی (Y) را می‌گیرد.
+<p><code>t-align=x-y</code> هم‌زمان تراز افقی (X) و عمودی (Y) را می‌گیرد.
 توکن اول X است و توکن دوم Y؛ مثل بقیه‌ی QuickDesign.</p>
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-align"), "text-align + vertical-align", c("text-align=center-middle")],
-        [c("text-align-x"), "text-align", c("text-align-x=center")],
-        [c("text-align-y"), "vertical-align", c("text-align-y=middle")],
-        [c("text-valign"), "vertical-align", c("text-valign=bottom")],
-        [c("text-align-last"), "text-align-last", c("text-align-last=center")],
+        [c("t-align"), "text-align + vertical-align", c("t-align=center-middle")],
+        [c("t-align-x"), "text-align", c("t-align-x=center")],
+        [c("t-align-y"), "vertical-align", c("t-align-y=middle")],
+        [c("t-valign"), "vertical-align", c("t-valign=bottom")],
+        [c("t-align-last"), "text-align-last", c("t-align-last=center")],
     ],
 )}
 {ex(
-    '<div class="bg=slate-2 p=10px radius=6px text-align=center">وسط‌چین</div>\n'
-    '<div class="bg=slate-2 p=10px radius=6px text-align=left mt=6px">چپ‌چین</div>\n'
-    '<div class="bg=slate-2 p=10px radius=6px text-size=18px text-leading=5rem mt=6px">\n'
-    '  <span class="text-leading=normal text-valign=top bg=blue-3">بالا</span>\n'
-    '  <span class="text-leading=normal text-valign=center bg=blue-4">وسط</span>\n'
-    '  <span class="text-leading=normal text-valign=bottom bg=blue-5">پایین</span>\n'
+    '<div class="bg=slate-2 p=10px br=6px t-align=center">وسط‌چین</div>\n'
+    '<div class="bg=slate-2 p=10px br=6px t-align=left mt=6px">چپ‌چین</div>\n'
+    '<div class="bg=slate-2 p=10px br=6px t-size=18px t-leading=5rem mt=6px">\n'
+    '  <span class="t-leading=normal t-valign=top bg=blue-3">بالا</span>\n'
+    '  <span class="t-leading=normal t-valign=center bg=blue-4">وسط</span>\n'
+    '  <span class="t-leading=normal t-valign=bottom bg=blue-5">پایین</span>\n'
     '</div>',
-    '<div class="bg=slate-2 p=10px radius=6px text-align=center">وسط‌چین</div>'
-    '<div class="bg=slate-2 p=10px radius=6px text-align=left mt=6px">چپ‌چین</div>'
-    '<div class="bg=slate-2 p=10px radius=6px text-size=18px text-leading=5rem mt=6px">'
-    '<span class="text-leading=normal text-valign=top bg=blue-3">بالا</span>'
-    '<span class="text-leading=normal text-valign=center bg=blue-4">وسط</span>'
-    '<span class="text-leading=normal text-valign=bottom bg=blue-5">پایین</span>'
+    '<div class="bg=slate-2 p=10px br=6px t-align=center">وسط‌چین</div>'
+    '<div class="bg=slate-2 p=10px br=6px t-align=left mt=6px">چپ‌چین</div>'
+    '<div class="bg=slate-2 p=10px br=6px t-size=18px t-leading=5rem mt=6px">'
+    '<span class="t-leading=normal t-valign=top bg=blue-3">بالا</span>'
+    '<span class="t-leading=normal t-valign=center bg=blue-4">وسط</span>'
+    '<span class="t-leading=normal t-valign=bottom bg=blue-5">پایین</span>'
     "</div>",
 )}
-{callout("warn", "<strong>چرا <code>vertical-align</code> گاهی اثری ندارد؟</strong> این ویژگی فقط روی عناصر <code>inline</code> یا <code>table-cell</code> اثر می‌گذارد و نسبت به ارتفاع خط (line box) تراز می‌کند. اگر همه‌ی عناصر هم‌ارتفاع باشند یا خط به اندازه‌ی خودشان باشد، تفاوتی دیده نمی‌شود. در مثال بالا خط کانتینر را با <code>text-leading=5rem</code> بلند کرده‌ایم و <code>line-height</code> خود spanها را <code>normal</code> گذاشته‌ایم تا تفاوت دیده شود. ضمناً <code>height</code> روی یک span معمولی (inline) اثری ندارد.")}
-<p>با <code>text-align-last</code> می‌توانید فقط خط آخر را تراز کنید:</p>
+{callout("warn", "<strong>چرا <code>vertical-align</code> گاهی اثری ندارد؟</strong> این ویژگی فقط روی عناصر <code>inline</code> یا <code>table-cell</code> اثر می‌گذارد و نسبت به ارتفاع خط (line box) تراز می‌کند. اگر همه‌ی عناصر هم‌ارتفاع باشند یا خط به اندازه‌ی خودشان باشد، تفاوتی دیده نمی‌شود. در مثال بالا خط کانتینر را با <code>t-leading=5rem</code> بلند کرده‌ایم و <code>line-height</code> خود spanها را <code>normal</code> گذاشته‌ایم تا تفاوت دیده شود. ضمناً <code>height</code> روی یک span معمولی (inline) اثری ندارد.")}
+<p>با <code>t-align-last</code> می‌توانید فقط خط آخر را تراز کنید:</p>
 {ex(
-    '<p class="text-align=justify text-align-last=center w=280px m=0">این یک متن چندخطی است که خطوط آن دو طرف تراز شده‌اند اما خط آخر وسط‌چین می‌شود.</p>',
-    '<p class="text-align=justify text-align-last=center w=280px m=0">این یک متن چندخطی است که خطوط آن دو طرف تراز شده‌اند اما خط آخر وسط‌چین می‌شود.</p>',
+    '<p class="t-align=justify t-align-last=center w=280px m=0">این یک متن چندخطی است که خطوط آن دو طرف تراز شده‌اند اما خط آخر وسط‌چین می‌شود.</p>',
+    '<p class="t-align=justify t-align-last=center w=280px m=0">این یک متن چندخطی است که خطوط آن دو طرف تراز شده‌اند اما خط آخر وسط‌چین می‌شود.</p>',
 )}
 
 {h2("transform", "تبدیل حروف و تزئین")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-transform"), "text-transform", c("text-transform=uppercase")],
-        [c("text-decoration"), "line|style|color|thickness", c("text-decoration=underline|wavy|red-10|2px")],
-        [c("text-decoration-line"), "text-decoration-line", c("text-decoration-line=line-through")],
-        [c("text-decoration-style"), "text-decoration-style", c("text-decoration-style=dotted")],
-        [c("text-decoration-color"), "text-decoration-color", c("text-decoration-color=blue-8")],
-        [c("text-decoration-thickness"), "text-decoration-thickness", c("text-decoration-thickness=2px")],
-        [c("text-underline"), "position|color|offset", c("text-underline=under|blue-8|4px")],
-        [c("text-underline-position"), "text-underline-position", c("text-underline-position=under")],
-        [c("text-underline-color"), "text-decoration-color", c("text-underline-color=red-8")],
-        [c("text-underline-offset"), "text-underline-offset", c("text-underline-offset=3px")],
+        [c("t-transform"), "text-transform", c("t-transform=uppercase")],
+        [c("t-decoration"), "line|style|color|thickness", c("t-decoration=underline|wavy|red-10|2px")],
+        [c("t-decoration-line"), "text-decoration-line", c("t-decoration-line=line-through")],
+        [c("t-decoration-style"), "text-decoration-style", c("t-decoration-style=dotted")],
+        [c("t-decoration-color"), "text-decoration-color", c("t-decoration-color=blue-8")],
+        [c("t-decoration-thickness"), "text-decoration-thickness", c("t-decoration-thickness=2px")],
+        [c("t-underline"), "position|color|offset", c("t-underline=under|blue-8|4px")],
+        [c("t-underline-position"), "text-underline-position", c("t-underline-position=under")],
+        [c("t-underline-color"), "text-decoration-color", c("t-underline-color=red-8")],
+        [c("t-underline-offset"), "text-underline-offset", c("t-underline-offset=3px")],
     ],
 )}
 {ex(
-    '<p class="text-transform=uppercase m=0">quick design</p>\n'
-    '<p class="text-decoration=underline|wavy|red-10|2px m=0 mt=8px">خط موجی قرمز</p>\n'
-    '<p class="text-decoration=line-through m=0 mt=8px">خط‌خورده</p>\n'
-    '<p class="text-underline=under|blue-8|4px m=0 mt=8px">زیرخط آبی با فاصله</p>',
-    '<p class="text-transform=uppercase m=0">quick design</p>'
-    '<p class="text-decoration=underline|wavy|red-10|2px m=0 mt=8px">خط موجی قرمز</p>'
-    '<p class="text-decoration=line-through m=0 mt=8px">خط‌خورده</p>'
-    '<p class="text-underline=under|blue-8|4px m=0 mt=8px">زیرخط آبی با فاصله</p>',
+    '<p class="t-transform=uppercase m=0">quick design</p>\n'
+    '<p class="t-decoration=underline|wavy|red-10|2px m=0 mt=8px">خط موجی قرمز</p>\n'
+    '<p class="t-decoration=line-through m=0 mt=8px">خط‌خورده</p>\n'
+    '<p class="t-underline=under|blue-8|4px m=0 mt=8px">زیرخط آبی با فاصله</p>',
+    '<p class="t-transform=uppercase m=0">quick design</p>'
+    '<p class="t-decoration=underline|wavy|red-10|2px m=0 mt=8px">خط موجی قرمز</p>'
+    '<p class="t-decoration=line-through m=0 mt=8px">خط‌خورده</p>'
+    '<p class="t-underline=under|blue-8|4px m=0 mt=8px">زیرخط آبی با فاصله</p>',
 )}
 <p>هر بخش تزئین را هم می‌توان جدا داد:</p>
 {ex(
-    '<p class="text-decoration-line=underline text-decoration-style=dotted text-decoration-color=blue-8 text-decoration-thickness=3px m=0">زیرخط نقطه‌چین آبی ضخیم</p>\n'
-    '<p class="text-decoration-line=underline text-underline-position=under text-underline-color=red-8 text-underline-offset=6px m=0 mt=8px">زیرخط قرمز با فاصله‌ی ۶px</p>',
-    '<p class="text-decoration-line=underline text-decoration-style=dotted text-decoration-color=blue-8 text-decoration-thickness=3px m=0">زیرخط نقطه‌چین آبی ضخیم</p>'
-    '<p class="text-decoration-line=underline text-underline-position=under text-underline-color=red-8 text-underline-offset=6px m=0 mt=8px">زیرخط قرمز با فاصله‌ی ۶px</p>',
+    '<p class="t-decoration-line=underline t-decoration-style=dotted t-decoration-color=blue-8 t-decoration-thickness=3px m=0">زیرخط نقطه‌چین آبی ضخیم</p>\n'
+    '<p class="t-decoration-line=underline t-underline-position=under t-underline-color=red-8 t-underline-offset=6px m=0 mt=8px">زیرخط قرمز با فاصله‌ی ۶px</p>',
+    '<p class="t-decoration-line=underline t-decoration-style=dotted t-decoration-color=blue-8 t-decoration-thickness=3px m=0">زیرخط نقطه‌چین آبی ضخیم</p>'
+    '<p class="t-decoration-line=underline t-underline-position=under t-underline-color=red-8 t-underline-offset=6px m=0 mt=8px">زیرخط قرمز با فاصله‌ی ۶px</p>',
 )}
 
 {h2("overflow", "شکستن و سرریز متن")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-overflow"), "text-overflow", c("text-overflow=ellipsis")],
-        [c("text-white-space"), "white-space", c("text-white-space=nowrap")],
-        [c("text-break"), "word-break", c("text-break=break-all")],
-        [c("text-wrap"), "text-wrap", c("text-wrap=balance")],
-        [c("text-overflow-wrap"), "overflow-wrap", c("text-overflow-wrap=anywhere")],
-        [c("text-hyphens"), "hyphens", c("text-hyphens=auto")],
+        [c("t-overflow"), "text-overflow", c("t-overflow=ellipsis")],
+        [c("t-white-space"), "white-space", c("t-white-space=nowrap")],
+        [c("t-break"), "word-break", c("t-break=break-all")],
+        [c("t-wrap"), "text-wrap", c("t-wrap=balance")],
+        [c("t-overflow-wrap"), "overflow-wrap", c("t-overflow-wrap=anywhere")],
+        [c("t-hyphens"), "hyphens", c("t-hyphens=auto")],
     ],
 )}
 {ex(
-    '<div class="bg=slate-2 p=8px radius=6px w=220px text-white-space=nowrap text-overflow=ellipsis" style="overflow:hidden">یک متن خیلی طولانی که باید با سه‌نقطه کوتاه شود</div>\n'
-    '<div class="bg=slate-2 p=8px radius=6px w=180px text-break=break-all mt=8px">Supercalifragilisticexpialidocious</div>',
-    '<div class="bg=slate-2 p=8px radius=6px w=220px text-white-space=nowrap text-overflow=ellipsis" style="overflow:hidden">یک متن خیلی طولانی که باید با سه‌نقطه کوتاه شود</div>'
-    '<div class="bg=slate-2 p=8px radius=6px w=180px text-break=break-all mt=8px">Supercalifragilisticexpialidocious</div>',
+    '<div class="bg=slate-2 p=8px br=6px w=220px t-white-space=nowrap t-overflow=ellipsis" style="overflow:hidden">یک متن خیلی طولانی که باید با سه‌نقطه کوتاه شود</div>\n'
+    '<div class="bg=slate-2 p=8px br=6px w=180px t-break=break-all mt=8px">Supercalifragilisticexpialidocious</div>',
+    '<div class="bg=slate-2 p=8px br=6px w=220px t-white-space=nowrap t-overflow=ellipsis" style="overflow:hidden">یک متن خیلی طولانی که باید با سه‌نقطه کوتاه شود</div>'
+    '<div class="bg=slate-2 p=8px br=6px w=180px t-break=break-all mt=8px">Supercalifragilisticexpialidocious</div>',
 )}
-{callout("tip", "برای اینکه <code>text-overflow=ellipsis</code> کار کند، عنصر باید عرض محدود، <code>text-white-space=nowrap</code> و <code>overflow:hidden</code> داشته باشد.")}
+{callout("tip", "برای اینکه <code>t-overflow=ellipsis</code> کار کند، عنصر باید عرض محدود، <code>t-white-space=nowrap</code> و <code>overflow:hidden</code> داشته باشد.")}
 
 {h2("direction", "جهت و حالت نوشتار")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-dir"), "direction", c("text-dir=rtl")],
-        [c("text-bidi"), "unicode-bidi", c("text-bidi=isolate")],
-        [c("text-writing"), "writing-mode", c("text-writing=vertical-rl")],
-        [c("text-orient"), "text-orientation", c("text-orient=upright")],
+        [c("t-dir"), "direction", c("t-dir=rtl")],
+        [c("t-bidi"), "unicode-bidi", c("t-bidi=isolate")],
+        [c("t-writing"), "writing-mode", c("t-writing=vertical-rl")],
+        [c("t-orient"), "text-orientation", c("t-orient=upright")],
     ],
 )}
 {ex(
-    '<div class="text-dir=ltr bg=slate-2 p=8px radius=6px">English text, left to right.</div>\n'
-    '<div class="text-writing=vertical-rl text-orient=upright bg=slate-2 p=8px radius=6px h=140px mt=8px">متن عمودی</div>',
-    '<div class="text-dir=ltr bg=slate-2 p=8px radius=6px">English text, left to right.</div>'
-    '<div class="text-writing=vertical-rl text-orient=upright bg=slate-2 p=8px radius=6px h=140px mt=8px">متن عمودی</div>',
+    '<div class="t-dir=ltr bg=slate-2 p=8px br=6px">English text, left to right.</div>\n'
+    '<div class="t-writing=vertical-rl t-orient=upright bg=slate-2 p=8px br=6px h=140px mt=8px">متن عمودی</div>',
+    '<div class="t-dir=ltr bg=slate-2 p=8px br=6px">English text, left to right.</div>'
+    '<div class="t-writing=vertical-rl t-orient=upright bg=slate-2 p=8px br=6px h=140px mt=8px">متن عمودی</div>',
 )}
 
 {h2("truncate", "کوتاه‌سازی و برش متن")}
-<p><code>text-truncate</code> یک خط را با سه‌نقطه کوتاه می‌کند و
-<code>text-clamp</code> تعداد خط را محدود می‌کند:</p>
+<p><code>t-truncate</code> یک خط را با سه‌نقطه کوتاه می‌کند و
+<code>t-clamp</code> تعداد خط را محدود می‌کند:</p>
 {table(
     ["کلاس", "نتیجه"],
     [
-        [c("text-truncate=1"), "یک خط، با سه‌نقطه"],
-        [c("text-clamp=2"), "حداکثر ۲ خط، بقیه بریده"],
+        [c("t-truncate=1"), "یک خط، با سه‌نقطه"],
+        [c("t-clamp=2"), "حداکثر ۲ خط، بقیه بریده"],
     ],
 )}
 {ex(
-    '<div class="text-truncate=1 bg=slate-2 p=8px radius=6px w=240px">این یک متن خیلی طولانی است که در یک خط با سه‌نقطه کوتاه می‌شود.</div>\n'
-    '<div class="text-clamp=2 bg=slate-2 p=8px radius=6px w=240px mt=8px">این یک متن چندخطی است که فقط دو خط اول آن نمایش داده می‌شود و بقیه‌ی متن بریده می‌شود تا ارتفاع کادر ثابت بماند.</div>',
-    '<div class="text-truncate=1 bg=slate-2 p=8px radius=6px w=240px">این یک متن خیلی طولانی است که در یک خط با سه‌نقطه کوتاه می‌شود.</div>'
-    '<div class="text-clamp=2 bg=slate-2 p=8px radius=6px w=240px mt=8px">این یک متن چندخطی است که فقط دو خط اول آن نمایش داده می‌شود و بقیه‌ی متن بریده می‌شود تا ارتفاع کادر ثابت بماند.</div>',
+    '<div class="t-truncate=1 bg=slate-2 p=8px br=6px w=240px">این یک متن خیلی طولانی است که در یک خط با سه‌نقطه کوتاه می‌شود.</div>\n'
+    '<div class="t-clamp=2 bg=slate-2 p=8px br=6px w=240px mt=8px">این یک متن چندخطی است که فقط دو خط اول آن نمایش داده می‌شود و بقیه‌ی متن بریده می‌شود تا ارتفاع کادر ثابت بماند.</div>',
+    '<div class="t-truncate=1 bg=slate-2 p=8px br=6px w=240px">این یک متن خیلی طولانی است که در یک خط با سه‌نقطه کوتاه می‌شود.</div>'
+    '<div class="t-clamp=2 bg=slate-2 p=8px br=6px w=240px mt=8px">این یک متن چندخطی است که فقط دو خط اول آن نمایش داده می‌شود و بقیه‌ی متن بریده می‌شود تا ارتفاع کادر ثابت بماند.</div>',
 )}
-{callout("tip", "برای <code>text-truncate</code> و <code>text-clamp</code> عنصر باید عرض محدود داشته باشد؛ وگرنه متنی برای کوتاه‌کردن باقی نمی‌ماند.")}
+{callout("tip", "برای <code>t-truncate</code> و <code>t-clamp</code> عنصر باید عرض محدود داشته باشد؛ وگرنه متنی برای کوتاه‌کردن باقی نمی‌ماند.")}
 
-{h2("selection", "رنگ انتخاب متن (text-selection)")}
+{h2("selection", "رنگ انتخاب متن (t-selection)")}
 <p>رنگ پس‌زمینه‌ی متنی که با ماوس انتخاب می‌شود را تعیین می‌کند و رنگ متن را
 خودکار با کنتراست مناسب انتخاب می‌کند. متن زیر را انتخاب کنید:</p>
 {ex(
-    '<p class="text-selection=blue-5 m=0">این متن را با ماوس انتخاب کنید تا رنگ انتخاب را ببینید.</p>\n'
-    '<p class="text-selection=pink-10 m=0 mt=8px">انتخاب با رنگ صورتی.</p>',
-    '<p class="text-selection=blue-5 m=0">این متن را با ماوس انتخاب کنید تا رنگ انتخاب را ببینید.</p>'
-    '<p class="text-selection=pink-10 m=0 mt=8px">انتخاب با رنگ صورتی.</p>',
+    '<p class="t-selection=blue-5 m=0">این متن را با ماوس انتخاب کنید تا رنگ انتخاب را ببینید.</p>\n'
+    '<p class="t-selection=pink-10 m=0 mt=8px">انتخاب با رنگ صورتی.</p>',
+    '<p class="t-selection=blue-5 m=0">این متن را با ماوس انتخاب کنید تا رنگ انتخاب را ببینید.</p>'
+    '<p class="t-selection=pink-10 m=0 mt=8px">انتخاب با رنگ صورتی.</p>',
 )}
 
 {h2("numeric", "اعداد جدولی (text-numeric)")}
-<p><code>text-numeric=tabular-nums</code> عرض ارقام را یکسان می‌کند تا اعداد
+<p><code>t-numeric=tabular-nums</code> عرض ارقام را یکسان می‌کند تا اعداد
 در ستون‌ها هم‌تراز شوند:</p>
 {ex(
-    '<div class="text-numeric=tabular-nums text-size=18px text-leading=1.6 d=inline-block bg=slate-2 p=10px radius=6px">\n'
+    '<div class="t-numeric=tabular-nums t-size=18px t-leading=1.6 d=inline-block bg=slate-2 p=10px br=6px">\n'
     '  1111<br>9999<br>1000<br>8888\n'
     '</div>',
-    '<div class="text-numeric=tabular-nums text-size=18px text-leading=1.6 d=inline-block bg=slate-2 p=10px radius=6px">'
+    '<div class="t-numeric=tabular-nums t-size=18px t-leading=1.6 d=inline-block bg=slate-2 p=10px br=6px">'
     '1111<br>9999<br>1000<br>8888</div>',
 )}
 
 {h2("columns", "متن چندستونی (text-column)")}
 <p>فرم <code>تعداد|فاصله</code>؛ متن بین ستون‌ها تقسیم می‌شود:</p>
 {ex(
-    '<div class="text-column=2|16px bg=slate-2 p=10px radius=6px">این متن به دو ستون تقسیم می‌شود و فاصله‌ی بین ستون‌ها ۱۶ پیکسل است. محتوای بیشتر باعث می‌شود ستون‌ها پرتر شوند و خواندن متن‌های طولانی راحت‌تر شود.</div>',
-    '<div class="text-column=2|16px bg=slate-2 p=10px radius=6px">این متن به دو ستون تقسیم می‌شود و فاصله‌ی بین ستون‌ها ۱۶ پیکسل است. محتوای بیشتر باعث می‌شود ستون‌ها پرتر شوند و خواندن متن‌های طولانی راحت‌تر شود.</div>',
+    '<div class="t-column=2|16px bg=slate-2 p=10px br=6px">این متن به دو ستون تقسیم می‌شود و فاصله‌ی بین ستون‌ها ۱۶ پیکسل است. محتوای بیشتر باعث می‌شود ستون‌ها پرتر شوند و خواندن متن‌های طولانی راحت‌تر شود.</div>',
+    '<div class="t-column=2|16px bg=slate-2 p=10px br=6px">این متن به دو ستون تقسیم می‌شود و فاصله‌ی بین ستون‌ها ۱۶ پیکسل است. محتوای بیشتر باعث می‌شود ستون‌ها پرتر شوند و خواندن متن‌های طولانی راحت‌تر شود.</div>',
 )}
 <p>برای کنترل جداگانه‌ی تعداد و عرض ستون‌ها:</p>
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-column-count"), "column-count", c("text-column-count=3")],
-        [c("text-column-width"), "column-width", c("text-column-width=200px")],
+        [c("t-column-count"), "column-count", c("t-column-count=3")],
+        [c("t-column-width"), "column-width", c("t-column-width=200px")],
     ],
 )}
 
 {h2("select", "انتخاب متن")}
-<p><code>text-select</code> کنترل می‌کند کاربر بتواند متن را با ماوس انتخاب کند یا نه.
+<p><code>t-select</code> کنترل می‌کند کاربر بتواند متن را با ماوس انتخاب کند یا نه.
 این ویژگی در CSS با نام <code>user-select</code> شناخته می‌شود.</p>
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-select"), "user-select", c("text-select=none")],
+        [c("t-select"), "user-select", c("t-select=none")],
     ],
 )}
 <p>مقدارهای رایج: <code>auto</code>، <code>text</code>، <code>none</code>،
 <code>all</code> و <code>contain</code>.</p>
 {ex(
-    '<div class="bg=slate-2 p=10px radius=6px text-select=none">این متن قابل انتخاب نیست.</div>\n'
-    '<div class="bg=slate-2 p=10px radius=6px text-select=all mt=6px">با یک کلیک کل این متن انتخاب می‌شود.</div>\n'
-    '<div class="bg=slate-2 p=10px radius=6px text-select=text mt=6px">این متن مثل معمول قابل انتخاب است.</div>',
-    '<div class="bg=slate-2 p=10px radius=6px text-select=none">این متن قابل انتخاب نیست.</div>'
-    '<div class="bg=slate-2 p=10px radius=6px text-select=all mt=6px">با یک کلیک کل این متن انتخاب می‌شود.</div>'
-    '<div class="bg=slate-2 p=10px radius=6px text-select=text mt=6px">این متن مثل معمول قابل انتخاب است.</div>',
+    '<div class="bg=slate-2 p=10px br=6px t-select=none">این متن قابل انتخاب نیست.</div>\n'
+    '<div class="bg=slate-2 p=10px br=6px t-select=all mt=6px">با یک کلیک کل این متن انتخاب می‌شود.</div>\n'
+    '<div class="bg=slate-2 p=10px br=6px t-select=text mt=6px">این متن مثل معمول قابل انتخاب است.</div>',
+    '<div class="bg=slate-2 p=10px br=6px t-select=none">این متن قابل انتخاب نیست.</div>'
+    '<div class="bg=slate-2 p=10px br=6px t-select=all mt=6px">با یک کلیک کل این متن انتخاب می‌شود.</div>'
+    '<div class="bg=slate-2 p=10px br=6px t-select=text mt=6px">این متن مثل معمول قابل انتخاب است.</div>',
 )}
-{callout("tip", "برای دکمه‌ها، برچسب‌ها و متن‌هایی که انتخاب‌شدنشان مزاحم است از <code>text-select=none</code> استفاده کنید.")}
+{callout("tip", "برای دکمه‌ها، برچسب‌ها و متن‌هایی که انتخاب‌شدنشان مزاحم است از <code>t-select=none</code> استفاده کنید.")}
 
 {h2("color", "رنگ و سایه‌ی متن")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-color"), "color", c("text-color=navy")],
-        [c("text-shadow"), "text-shadow", c("text-shadow=red-10")],
+        [c("t-color"), "color", c("t-color=navy")],
+        [c("t-shadow"), "text-shadow", c("t-shadow=red-10")],
     ],
 )}
 {ex(
-    '<p class="text-color=navy text-size=24px text-weight=700 m=0">متن سرمه‌ای</p>\n'
-    '<p class="text-shadow=red-10 text-size=28px text-weight=700 m=0 mt=8px">سایه‌ی رنگی</p>\n'
-    '<p class="text-shadow=0|1px|2px|rgba(0,0,0,0.45) text-size=28px m=0 mt=8px">سایه‌ی دقیق</p>',
-    '<p class="text-color=navy text-size=24px text-weight=700 m=0">متن سرمه‌ای</p>'
-    '<p class="text-shadow=red-10 text-size=28px text-weight=700 m=0 mt=8px">سایه‌ی رنگی</p>'
-    '<p class="text-shadow=0|1px|2px|rgba(0,0,0,0.45) text-size=28px m=0 mt=8px">سایه‌ی دقیق</p>',
+    '<p class="t-color=navy t-size=24px t-weight=700 m=0">متن سرمه‌ای</p>\n'
+    '<p class="t-shadow=red-10 t-size=28px t-weight=700 m=0 mt=8px">سایه‌ی رنگی</p>\n'
+    '<p class="t-shadow=0|1px|2px|rgba(0,0,0,0.45) t-size=28px m=0 mt=8px">سایه‌ی دقیق</p>',
+    '<p class="t-color=navy t-size=24px t-weight=700 m=0">متن سرمه‌ای</p>'
+    '<p class="t-shadow=red-10 t-size=28px t-weight=700 m=0 mt=8px">سایه‌ی رنگی</p>'
+    '<p class="t-shadow=0|1px|2px|rgba(0,0,0,0.45) t-size=28px m=0 mt=8px">سایه‌ی دقیق</p>',
 )}
 
 {h2("advanced", "موارد پیشرفته")}
 {table(
     ["کلاس", "ویژگی CSS", "مثال"],
     [
-        [c("text-rendering"), "text-rendering", c("text-rendering=optimizeLegibility")],
-        [c("text-feature"), "font-feature-settings", c("text-feature=liga")],
-        [c("text-tab"), "tab-size", c("text-tab=8")],
+        [c("t-rendering"), "text-rendering", c("t-rendering=optimizeLegibility")],
+        [c("t-feature"), "font-feature-settings", c("t-feature=liga")],
+        [c("t-tab"), "tab-size", c("t-tab=8")],
     ],
 )}
 <p>این سه مورد برای کنترل دقیق رندر فونت و فاصله‌ی تب استفاده می‌شوند و در
 بیشتر صفحه‌ها لازم نیستند.</p>
-<p>مثال <code>text-tab</code> روی متن دارای tab:</p>
+<p>مثال <code>t-tab</code> روی متن دارای tab:</p>
 {ex(
-    '<pre class="text-tab=4 bg=slate-2 p=10px radius=6px m=0" style="white-space:pre">a\tb\tc</pre>\n'
-    '<pre class="text-tab=12 bg=slate-2 p=10px radius=6px m=0 mt=8px" style="white-space:pre">a\tb\tc</pre>',
-    '<pre class="text-tab=4 bg=slate-2 p=10px radius=6px m=0" style="white-space:pre">a\tb\tc</pre>'
-    '<pre class="text-tab=12 bg=slate-2 p=10px radius=6px m=0 mt=8px" style="white-space:pre">a\tb\tc</pre>',
+    '<pre class="t-tab=4 bg=slate-2 p=10px br=6px m=0" style="white-space:pre">a\tb\tc</pre>\n'
+    '<pre class="t-tab=12 bg=slate-2 p=10px br=6px m=0 mt=8px" style="white-space:pre">a\tb\tc</pre>',
+    '<pre class="t-tab=4 bg=slate-2 p=10px br=6px m=0" style="white-space:pre">a\tb\tc</pre>'
+    '<pre class="t-tab=12 bg=slate-2 p=10px br=6px m=0 mt=8px" style="white-space:pre">a\tb\tc</pre>',
 )}
 
 {h2("summary", "خلاصه")}
 <ul>
-  <li><code>text=...</code> شورتکات اندازه، رنگ، وزن و خانواده‌ی فونت است.</li>
-  <li>برای هر ویژگی، کلاس اختصاصی همان ویژگی را داریم: <code>text-size</code>، <code>text-weight</code>، <code>text-align</code> و... .</li>
+  <li><code>t=...</code> شورتکات اندازه، رنگ، وزن و خانواده‌ی فونت است.</li>
+  <li>برای هر ویژگی، کلاس اختصاصی همان ویژگی را داریم: <code>t-size</code>، <code>t-weight</code>، <code>t-align</code> و... .</li>
   <li>مقادیر چندبخشی با <code>|</code> جدا می‌شوند.</li>
-  <li>در <code>text-align=x-y</code> اول محور X و بعد محور Y می‌آید.</li>
+  <li>در <code>t-align=x-y</code> اول محور X و بعد محور Y می‌آید.</li>
 </ul>
 """
     return {
@@ -1283,37 +1298,37 @@ def page_borders():
     ],
 )}
 {ex(
-    '<div class="border-width=1px border-style=solid border-color=teal-8 p=12px radius=6px">سه کلاس تک‌پراپرتی</div>\n'
-    '<div class="border-width-b=3px border-style-b=solid border-color-b=red-8 p=12px radius=6px mt=10px">فقط زیر کادر</div>',
-    '<div class="border-width=1px border-style=solid border-color=teal-8 p=12px radius=6px">سه کلاس تک‌پراپرتی</div>'
-    '<div class="border-width-b=3px border-style-b=solid border-color-b=red-8 p=12px radius=6px mt=10px">فقط زیر کادر</div>',
+    '<div class="border-width=1px border-style=solid border-color=teal-8 p=12px br=6px">سه کلاس تک‌پراپرتی</div>\n'
+    '<div class="border-width-b=3px border-style-b=solid border-color-b=red-8 p=12px br=6px mt=10px">فقط زیر کادر</div>',
+    '<div class="border-width=1px border-style=solid border-color=teal-8 p=12px br=6px">سه کلاس تک‌پراپرتی</div>'
+    '<div class="border-width-b=3px border-style-b=solid border-color-b=red-8 p=12px br=6px mt=10px">فقط زیر کادر</div>',
 )}
 {h2("examples", "مثال‌ها")}
 {ex(
-    '<div class="border=slate-12 p=12px radius=6px">border=slate-12</div>\n'
-    '<div class="border=3px p=12px radius=6px mt=10px">border=3px</div>\n'
-    '<div class="border=dashed p=12px radius=6px mt=10px">border=dashed</div>\n'
-    '<div class="border=2px|dotted|teal-10 p=12px radius=6px mt=10px">border=2px|dotted|teal-10</div>',
-    '<div class="border=slate-12 p=12px radius=6px">border=slate-12</div>'
-    '<div class="border=3px p=12px radius=6px mt=10px">border=3px</div>'
-    '<div class="border=dashed p=12px radius=6px mt=10px">border=dashed</div>'
-    '<div class="border=2px|dotted|teal-10 p=12px radius=6px mt=10px">border=2px|dotted|teal-10</div>',
+    '<div class="border=slate-12 p=12px br=6px">border=slate-12</div>\n'
+    '<div class="border=3px p=12px br=6px mt=10px">border=3px</div>\n'
+    '<div class="border=dashed p=12px br=6px mt=10px">border=dashed</div>\n'
+    '<div class="border=2px|dotted|teal-10 p=12px br=6px mt=10px">border=2px|dotted|teal-10</div>',
+    '<div class="border=slate-12 p=12px br=6px">border=slate-12</div>'
+    '<div class="border=3px p=12px br=6px mt=10px">border=3px</div>'
+    '<div class="border=dashed p=12px br=6px mt=10px">border=dashed</div>'
+    '<div class="border=2px|dotted|teal-10 p=12px br=6px mt=10px">border=2px|dotted|teal-10</div>',
 )}
 {h2("outline", "خط دور (outline)")}
 <p><code>outline</code> بیرون از کادر رسم می‌شود و روی چیدمان اثر نمی‌گذارد؛
 برای حالت فوکوس یا برجسته‌کردن مناسب است:</p>
 {ex(
-    '<div class="outline=3px|solid|blue-8 p=12px radius=6px">outline=3px|solid|blue-8</div>\n'
-    '<div class="outline=2px|dashed|red-8 p=12px radius=6px mt=10px">outline=2px|dashed|red-8</div>',
-    '<div class="outline=3px|solid|blue-8 p=12px radius=6px">outline=3px|solid|blue-8</div>'
-    '<div class="outline=2px|dashed|red-8 p=12px radius=6px mt=10px">outline=2px|dashed|red-8</div>',
+    '<div class="outline=3px|solid|blue-8 p=12px br=6px">outline=3px|solid|blue-8</div>\n'
+    '<div class="outline=2px|dashed|red-8 p=12px br=6px mt=10px">outline=2px|dashed|red-8</div>',
+    '<div class="outline=3px|solid|blue-8 p=12px br=6px">outline=3px|solid|blue-8</div>'
+    '<div class="outline=2px|dashed|red-8 p=12px br=6px mt=10px">outline=2px|dashed|red-8</div>',
 )}
 <p><code>outline-offset</code> فاصله‌ی خط دور از کادر را تعیین می‌کند:</p>
 {ex(
-    '<div class="outline=3px|solid|blue-8 outline-offset=4px p=12px radius=6px">outline-offset=4px</div>\n'
-    '<div class="outline=3px|solid|green-8 outline-offset=-4px p=12px radius=6px mt=14px">outline-offset=-4px</div>',
-    '<div class="outline=3px|solid|blue-8 outline-offset=4px p=12px radius=6px">outline-offset=4px</div>'
-    '<div class="outline=3px|solid|green-8 outline-offset=-4px p=12px radius=6px mt=14px">outline-offset=-4px</div>',
+    '<div class="outline=3px|solid|blue-8 outline-offset=4px p=12px br=6px">outline-offset=4px</div>\n'
+    '<div class="outline=3px|solid|green-8 outline-offset=-4px p=12px br=6px mt=14px">outline-offset=-4px</div>',
+    '<div class="outline=3px|solid|blue-8 outline-offset=4px p=12px br=6px">outline-offset=4px</div>'
+    '<div class="outline=3px|solid|green-8 outline-offset=-4px p=12px br=6px mt=14px">outline-offset=-4px</div>',
 )}
 {h2("styles", "نوع‌های خط")}
 <p>مقادیر مجاز برای نوع خط: <code>solid</code>، <code>dashed</code>، <code>dotted</code>،
@@ -1343,32 +1358,32 @@ def page_borders():
 def page_shadows():
     body = f"""
 {h2("forms", "سه شکل سایه")}
-<p><code>shadow</code> سه حالت دارد:</p>
+<p><code>sh</code> سه حالت دارد:</p>
 {table(
     ["نوع مقدار", "رفتار", "مثال"],
     [
-        ["یک رنگ", "سایه‌ی پیش‌فرض با همان رنگ", c("shadow=slate-20")],
-        ["یک طول", "همان مقدار به‌عنوان فاصله‌ی عمودی (Y)", c("shadow=8px")],
-        ["لیست با |", "کنترل کامل: x|y|blur|spread|color", c("shadow=0|2px|4px|rgba(0,0,0,0.3)")],
+        ["یک رنگ", "سایه‌ی پیش‌فرض با همان رنگ", c("sh=slate-20")],
+        ["یک طول", "همان مقدار به‌عنوان فاصله‌ی عمودی (Y)", c("sh=8px")],
+        ["لیست با |", "کنترل کامل: x|y|blur|spread|color", c("sh=0|2px|4px|rgba(0,0,0,0.3)")],
     ],
 )}
 {h2("simple", "سایه‌ی ساده")}
 {ex(
-    '<div class="bg=#fff shadow=slate-20 p=16px radius=8px">shadow=slate-20</div>\n'
-    '<div class="bg=#fff shadow=8px p=16px radius=8px mt=16px">shadow=8px</div>',
-    '<div class="bg=#fff shadow=slate-20 p=16px radius=8px">shadow=slate-20</div>'
-    '<div class="bg=#fff shadow=8px p=16px radius=8px mt=16px">shadow=8px</div>',
+    '<div class="bg=#fff sh=slate-20 p=16px br=8px">sh=slate-20</div>\n'
+    '<div class="bg=#fff sh=8px p=16px br=8px mt=16px">sh=8px</div>',
+    '<div class="bg=#fff sh=slate-20 p=16px br=8px">sh=slate-20</div>'
+    '<div class="bg=#fff sh=8px p=16px br=8px mt=16px">sh=8px</div>',
 )}
 {h2("compact", "سایه‌ی دقیق با لیست")}
 <p>ترتیب مقادیر مثل CSS است: <code>offset-x | offset-y | blur | spread | color</code>.
 آخرین مقدار می‌تواند نام رنگ پالت باشد. عددهای خالی واحد <code>px</code> می‌گیرند:</p>
 {ex(
-    '<div class="bg=#fff shadow=0|2px|8px|rgba(0,0,0,0.15) p=16px radius=8px">سایه‌ی نرم</div>\n'
-    '<div class="bg=#fff shadow=2px|2px|6px|2px|rgb(0,0,0) p=16px radius=8px mt=16px">سایه‌ی پررنگ</div>\n'
-    '<div class="bg=#fff shadow=5px|4px|16px|1px|orange-13 p=16px radius=8px mt=16px">سایه‌ی نارنجی</div>',
-    '<div class="bg=#fff shadow=0|2px|8px|rgba(0,0,0,0.15) p=16px radius=8px">سایه‌ی نرم</div>'
-    '<div class="bg=#fff shadow=2px|2px|6px|2px|rgb(0,0,0) p=16px radius=8px mt=16px">سایه‌ی پررنگ</div>'
-    '<div class="bg=#fff shadow=5px|4px|16px|1px|orange-13 p=16px radius=8px mt=16px">سایه‌ی نارنجی</div>',
+    '<div class="bg=#fff sh=0|2px|8px|rgba(0,0,0,0.15) p=16px br=8px">سایه‌ی نرم</div>\n'
+    '<div class="bg=#fff sh=2px|2px|6px|2px|rgb(0,0,0) p=16px br=8px mt=16px">سایه‌ی پررنگ</div>\n'
+    '<div class="bg=#fff sh=5px|4px|16px|1px|orange-13 p=16px br=8px mt=16px">سایه‌ی نارنجی</div>',
+    '<div class="bg=#fff sh=0|2px|8px|rgba(0,0,0,0.15) p=16px br=8px">سایه‌ی نرم</div>'
+    '<div class="bg=#fff sh=2px|2px|6px|2px|rgb(0,0,0) p=16px br=8px mt=16px">سایه‌ی پررنگ</div>'
+    '<div class="bg=#fff sh=5px|4px|16px|1px|orange-13 p=16px br=8px mt=16px">سایه‌ی نارنجی</div>',
 )}
 {h2("multi", "چند سایه‌ی هم‌زمان")}
 <p>CSS اجازه می‌دهد چند سایه را با کاما روی یک عنصر بگذارید. چون <code>|</code>
@@ -1377,10 +1392,10 @@ def page_shadows():
 را با کاما در خروجی می‌نویسد. این همان الگوی نئومورفیسم است: یک سایه‌ی تیره
 پایین‌راست و یک هایلایت روشن بالا‌چپ:</p>
 {ex(
-    '<div class="bg=#e0e5ec radius=16px p=24px text=#263447"\n'
-    '     shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
-    '<div class="bg=#e0e5ec radius=16px p=24px text=#263447 '
-    'shadow=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
+    '<div class="bg=#e0e5ec br=16px p=24px t=#263447"\n'
+    '     sh=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
+    '<div class="bg=#e0e5ec br=16px p=24px t=#263447 '
+    'sh=7px|7px|14px|0|#c6cbd0;-7px|-7px|14px|0|#ffffff">نئومورفیسم</div>',
 )}
 {callout("tip", "همین شکل برای <code>text-shadow</code> هم کار می‌کند و برای <code>bg-gradient</code> چند لایه‌ی گرادیانت می‌سازد.")}
 {h2("parts", "اجزای سایه")}
@@ -1390,33 +1405,33 @@ QuickDesign هر جزء را جدا می‌دهد و همان سایه‌ی تر
 {table(
     ["کلاس", "جزء"],
     [
-        [c("shadow-x=2px"), "فاصله‌ی افقی"],
-        [c("shadow-y=6px"), "فاصله‌ی عمودی"],
-        [c("shadow-blur=12px"), "میزان محو شدن"],
-        [c("shadow-spread=1px"), "گسترش"],
-        [c("shadow-color=line"), "رنگ سایه (توکن تم هم می‌گیرد)"],
-        [c("text-shadow-x/y/blur/color"), "همان اجزا برای سایه‌ی متن"],
+        [c("sh-x=2px"), "فاصله‌ی افقی"],
+        [c("sh-y=6px"), "فاصله‌ی عمودی"],
+        [c("sh-blur=12px"), "میزان محو شدن"],
+        [c("sh-spread=1px"), "گسترش"],
+        [c("sh-color=line"), "رنگ سایه (توکن تم هم می‌گیرد)"],
+        [c("t-shadow-x/y/blur/color"), "همان اجزا برای سایه‌ی متن"],
     ],
 )}
 {ex(
-    '<div class="bg=#fff shadow-x=0 shadow-y=6px shadow-blur=18px shadow-color=slate-12 p=16px radius=8px">سایه‌ی ترکیبی</div>\n'
-    '<p class="text-size=22px text-weight=700 text-shadow-x=1px text-shadow-y=2px text-shadow-blur=3px text-shadow-color=slate-12 mt=16px mb=0">سایه‌ی متن</p>',
-    '<div class="bg=#fff shadow-x=0 shadow-y=6px shadow-blur=18px shadow-color=slate-12 p=16px radius=8px">سایه‌ی ترکیبی</div>'
-    '<p class="text-size=22px text-weight=700 text-shadow-x=1px text-shadow-y=2px text-shadow-blur=3px text-shadow-color=slate-12 mt=16px mb=0">سایه‌ی متن</p>',
+    '<div class="bg=#fff sh-x=0 sh-y=6px sh-blur=18px sh-color=slate-12 p=16px br=8px">سایه‌ی ترکیبی</div>\n'
+    '<p class="t-size=22px t-weight=700 t-shadow-x=1px t-shadow-y=2px t-shadow-blur=3px t-shadow-color=slate-12 mt=16px mb=0">سایه‌ی متن</p>',
+    '<div class="bg=#fff sh-x=0 sh-y=6px sh-blur=18px sh-color=slate-12 p=16px br=8px">سایه‌ی ترکیبی</div>'
+    '<p class="t-size=22px t-weight=700 t-shadow-x=1px t-shadow-y=2px t-shadow-blur=3px t-shadow-color=slate-12 mt=16px mb=0">سایه‌ی متن</p>',
 )}
-{callout("warn", "این اجزا را با <code>shadow=</code> یا <code>text-shadow=</code> روی همان عنصر ترکیب نکنید؛ شورت‌هند مستقیم مقدار نهایی را می‌نویسد و برنده می‌شود.")}
+{callout("warn", "این اجزا را با <code>sh=</code> یا <code>t-shadow=</code> روی همان عنصر ترکیب نکنید؛ شورت‌هند مستقیم مقدار نهایی را می‌نویسد و برنده می‌شود.")}
 {h2("ring", "حلقه‌ی دور (ring)")}
 <p>اگر blur و spread را طوری بدهید که سایه‌ی صاف دور عنصر بیفتد، یک «حلقه» می‌سازید:</p>
 {ex(
-    '<div class="bg=#fff shadow=0|0|0|3px|blue-5 p=16px radius=8px">shadow=0|0|0|3px|blue-5</div>',
-    '<div class="bg=#fff shadow=0|0|0|3px|blue-5 p=16px radius=8px">shadow=0|0|0|3px|blue-5</div>',
+    '<div class="bg=#fff sh=0|0|0|3px|blue-5 p=16px br=8px">sh=0|0|0|3px|blue-5</div>',
+    '<div class="bg=#fff sh=0|0|0|3px|blue-5 p=16px br=8px">sh=0|0|0|3px|blue-5</div>',
 )}
 {h2("none", "حذف سایه")}
 {ex(
-    '<div class="bg=#fff shadow=none border=1px p=16px radius=8px">shadow=none</div>',
-    '<div class="bg=#fff shadow=none border=1px p=16px radius=8px">shadow=none</div>',
+    '<div class="bg=#fff sh=none border=1px p=16px br=8px">sh=none</div>',
+    '<div class="bg=#fff sh=none border=1px p=16px br=8px">sh=none</div>',
 )}
-{callout("tip", "برای کارت‌ها یک سایه‌ی نرم و کم‌رنگ بهتر از سایه‌ی تیره است: <code>shadow=0|2px|8px|rgba(0,0,0,0.12)</code>.")}
+{callout("tip", "برای کارت‌ها یک سایه‌ی نرم و کم‌رنگ بهتر از سایه‌ی تیره است: <code>sh=0|2px|8px|rgba(0,0,0,0.12)</code>.")}
 """
     return {
         "slug": "shadows",
@@ -1433,19 +1448,19 @@ QuickDesign هر جزء را جدا می‌دهد و همان سایه‌ی تر
 def page_gradients():
     def g(cls, label=""):
         return (
-            f'<div class="{cls} h=96px radius=10px flex=row-center-center '
-            f'text=#fff text-weight=700 text-shadow=0|1px|2px|rgba(0,0,0,0.35)">{label}</div>'
+            f'<div class="{cls} h=96px br=10px flex=row-center-center '
+            f't=#fff t-weight=700 t-shadow=0|1px|2px|rgba(0,0,0,0.35)">{label}</div>'
         )
 
     def tg(cls, label):
         return (
-            '<div class="bg=slate-1 p=18px radius=10px text-align=center">'
-            f'<span class="{cls} text-size=44px text-weight=800">{label}</span></div>'
+            '<div class="bg=slate-1 p=18px br=10px t-align=center">'
+            f'<span class="{cls} t-size=44px t-weight=800">{label}</span></div>'
         )
 
     def bg(cls, label):
         return (
-            f'<div class="{cls} bg=#fff radius=14px p=18px text=slate-14">{label}</div>'
+            f'<div class="{cls} bg=#fff br=14px p=18px t=slate-14">{label}</div>'
         )
 
     body = f"""
@@ -1458,7 +1473,7 @@ def page_gradients():
     ["کلاس", "چه چیزی را رنگ می‌کند", "مثال"],
     [
         [c("bg-gradient"), "پس‌زمینه", c("bg-gradient=linear|to-right|teal-4|teal-12")],
-        [c("text-gradient"), "متن", c("text-gradient=linear|to-right|teal-4|teal-12")],
+        [c("t-gradient"), "متن", c("t-gradient=linear|to-right|teal-4|teal-12")],
         [c("border-gradient"), "حاشیه", c("border-gradient=3px|linear|to-right|teal-4|teal-12")],
     ],
 )}
@@ -1484,50 +1499,50 @@ def page_gradients():
 {h2("linear", "گرادیانت خطی")}
 <p>ساده‌ترین حالت: یک جهت و دو رنگ.</p>
 {ex(
-    '<div class="bg-gradient=linear|to-right|teal-4|teal-12 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=linear|to-right|teal-4|teal-12 h=96px br=10px"></div>',
     g("bg-gradient=linear|to-right|teal-4|teal-12", "to-right"),
 )}
 <p>جهت‌های مختلف:</p>
 {ex(
-    '<div class="bg-gradient=linear|to-bottom|blue-3|blue-12 h=96px radius=10px"></div>\n'
-    '<div class="bg-gradient=linear|to-bottom-right|pink-3|pink-12 h=96px radius=10px mt=8px"></div>',
+    '<div class="bg-gradient=linear|to-bottom|blue-3|blue-12 h=96px br=10px"></div>\n'
+    '<div class="bg-gradient=linear|to-bottom-right|pink-3|pink-12 h=96px br=10px mt=8px"></div>',
     g("bg-gradient=linear|to-bottom|blue-3|blue-12", "to-bottom")
     + g("bg-gradient=linear|to-bottom-right|pink-3|pink-12 mt=8px", "to-bottom-right"),
 )}
 <p>با زاویه:</p>
 {ex(
-    '<div class="bg-gradient=linear|45deg|orange-3|red-10 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=linear|45deg|orange-3|red-10 h=96px br=10px"></div>',
     g("bg-gradient=linear|45deg|orange-3|red-10", "45deg"),
 )}
 <p>بیش از دو رنگ:</p>
 {ex(
-    '<div class="bg-gradient=linear|to-right|red-5|yellow-5|green-5|blue-5 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=linear|to-right|red-5|yellow-5|green-5|blue-5 h=96px br=10px"></div>',
     g("bg-gradient=linear|to-right|red-5|yellow-5|green-5|blue-5", "چهار رنگ"),
 )}
 <p>موقعیت دقیق رنگ‌ها:</p>
 {ex(
-    '<div class="bg-gradient=linear|45deg|0%:teal-4|100%:teal-12 h=96px radius=10px"></div>\n'
-    '<div class="bg-gradient=linear|to-right|0%:red-5|50%:yellow-5|100%:blue-5 h=96px radius=10px mt=8px"></div>',
+    '<div class="bg-gradient=linear|45deg|0%:teal-4|100%:teal-12 h=96px br=10px"></div>\n'
+    '<div class="bg-gradient=linear|to-right|0%:red-5|50%:yellow-5|100%:blue-5 h=96px br=10px mt=8px"></div>',
     g("bg-gradient=linear|45deg|0%:teal-4|100%:teal-12", "0% → 100%")
     + g("bg-gradient=linear|to-right|0%:red-5|50%:yellow-5|100%:blue-5 mt=8px", "سه موقعیت"),
 )}
 <p>توقف سخت (دو نیمه‌ی کاملاً جدا):</p>
 {ex(
-    '<div class="bg-gradient=linear|to-right|0%:red-5|50%:red-5|50%:blue-5|100%:blue-5 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=linear|to-right|0%:red-5|50%:red-5|50%:blue-5|100%:blue-5 h=96px br=10px"></div>',
     g("bg-gradient=linear|to-right|0%:red-5|50%:red-5|50%:blue-5|100%:blue-5", "توقف سخت"),
 )}
 
 {h2("radial", "گرادیانت شعاعی")}
 <p>از یک نقطه به بیرون پخش می‌شود. شکل و موقعیت مرکز را می‌توانید تعیین کنید:</p>
 {ex(
-    '<div class="bg-gradient=radial|circle|at-center|orange-3|orange-13 h=96px radius=10px"></div>\n'
-    '<div class="bg-gradient=radial|ellipse|at-top|purple-3|purple-13 h=96px radius=10px mt=8px"></div>',
+    '<div class="bg-gradient=radial|circle|at-center|orange-3|orange-13 h=96px br=10px"></div>\n'
+    '<div class="bg-gradient=radial|ellipse|at-top|purple-3|purple-13 h=96px br=10px mt=8px"></div>',
     g("bg-gradient=radial|circle|at-center|orange-3|orange-13", "circle")
     + g("bg-gradient=radial|ellipse|at-top|purple-3|purple-13 mt=8px", "ellipse / at-top"),
 )}
 {ex(
-    '<div class="bg-gradient=radial|circle|at-bottom-right|sky-2|navy-14 h=96px radius=10px"></div>\n'
-    '<div class="bg-gradient=radial|circle|at-center|0%:slate-1|70%:blue-8|100%:navy-16 h=96px radius=10px mt=8px"></div>',
+    '<div class="bg-gradient=radial|circle|at-bottom-right|sky-2|navy-14 h=96px br=10px"></div>\n'
+    '<div class="bg-gradient=radial|circle|at-center|0%:slate-1|70%:blue-8|100%:navy-16 h=96px br=10px mt=8px"></div>',
     g("bg-gradient=radial|circle|at-bottom-right|sky-2|navy-14", "at-bottom-right")
     + g("bg-gradient=radial|circle|at-center|0%:slate-1|70%:blue-8|100%:navy-16 mt=8px", "موقعیت رنگ"),
 )}
@@ -1535,75 +1550,75 @@ def page_gradients():
 {h2("conic", "گرادیانت مخروطی")}
 <p>رنگ‌ها دور یک مرکز می‌چرخند؛ برای نمودار دایره‌ای و افکت‌های چرخشی عالی است:</p>
 {ex(
-    '<div class="bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 h=96px br=10px"></div>',
     g("bg-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5", "from-45deg"),
 )}
 {ex(
-    '<div class="bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px radius=999px"></div>',
-    g("bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px radius=999px", "نمودار دایره‌ای"),
+    '<div class="bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px br=999px"></div>',
+    g("bg-gradient=conic|from-0deg|at-center|0%:red-5|25%:yellow-5|50%:green-5|75%:blue-5|100%:red-5 h=140px br=999px", "نمودار دایره‌ای"),
 )}
 {ex(
-    '<div class="bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px radius=999px"></div>',
-    g("bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px radius=999px", "from-90deg"),
+    '<div class="bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px br=999px"></div>',
+    g("bg-gradient=conic|from-90deg|at-center|teal-4|teal-12|teal-4 h=140px br=999px", "from-90deg"),
 )}
 
 {h2("repeat", "گرادیانت تکرارشونده")}
 <p>با <code>repeat-linear</code>، <code>repeat-radial</code> و <code>repeat-conic</code>
 الگو تکرار می‌شود. برای راه‌راه‌شدن، موقعیت‌ها را دقیق بدهید:</p>
 {ex(
-    '<div class="bg-gradient=repeat-linear|to-right|0:teal-4|10px:teal-4|10px:teal-12|20px:teal-12 h=96px radius=10px"></div>',
+    '<div class="bg-gradient=repeat-linear|to-right|0:teal-4|10px:teal-4|10px:teal-12|20px:teal-12 h=96px br=10px"></div>',
     g("bg-gradient=repeat-linear|to-right|0:teal-4|10px:teal-4|10px:teal-12|20px:teal-12", "راه‌راه"),
 )}
 {ex(
-    '<div class="bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px radius=999px"></div>',
-    g("bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px radius=999px", "حلقه‌ها"),
+    '<div class="bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px br=999px"></div>',
+    g("bg-gradient=repeat-radial|circle|at-center|0:blue-3|10px:blue-3|10px:blue-10|20px:blue-10 h=140px br=999px", "حلقه‌ها"),
 )}
 {ex(
-    '<div class="bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px radius=999px"></div>',
-    g("bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px radius=999px", "فطیر مخروطی"),
+    '<div class="bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px br=999px"></div>',
+    g("bg-gradient=repeat-conic|from-0deg|at-center|0:red-5|45deg:red-5|45deg:yellow-5|90deg:yellow-5|90deg:green-5|135deg:green-5|135deg:blue-5|180deg:blue-5|180deg:red-5 h=140px br=999px", "فطیر مخروطی"),
 )}
 
 {h2("text", "متن گرادیانی")}
-<p><code>text-gradient</code> گرادیانت را روی خودِ حروف می‌اندازد. متن باید
+<p><code>t-gradient</code> گرادیانت را روی خودِ حروف می‌اندازد. متن باید
 به‌اندازه‌ی کافی بزرگ و پررنگ باشد تا دیده شود:</p>
 {ex(
-    '<span class="text-gradient=linear|to-right|teal-4|teal-12 text-size=44px text-weight=800">QuickDesign</span>',
-    tg("text-gradient=linear|to-right|teal-4|teal-12", "QuickDesign"),
+    '<span class="t-gradient=linear|to-right|teal-4|teal-12 t-size=44px t-weight=800">QuickDesign</span>',
+    tg("t-gradient=linear|to-right|teal-4|teal-12", "QuickDesign"),
 )}
 {ex(
-    '<span class="text-gradient=linear|45deg|red-5|yellow-5|blue-5 text-size=44px text-weight=800">Gradient</span>',
-    tg("text-gradient=linear|45deg|red-5|yellow-5|blue-5", "Gradient"),
+    '<span class="t-gradient=linear|45deg|red-5|yellow-5|blue-5 t-size=44px t-weight=800">Gradient</span>',
+    tg("t-gradient=linear|45deg|red-5|yellow-5|blue-5", "Gradient"),
 )}
 {ex(
-    '<span class="text-gradient=radial|circle|at-center|orange-3|orange-13 text-size=44px text-weight=800">Radial Text</span>',
-    tg("text-gradient=radial|circle|at-center|orange-3|orange-13", "Radial Text"),
+    '<span class="t-gradient=radial|circle|at-center|orange-3|orange-13 t-size=44px t-weight=800">Radial Text</span>',
+    tg("t-gradient=radial|circle|at-center|orange-3|orange-13", "Radial Text"),
 )}
 {ex(
-    '<span class="text-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 text-size=44px text-weight=800">Conic Text</span>',
-    tg("text-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5", "Conic Text"),
+    '<span class="t-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5 t-size=44px t-weight=800">Conic Text</span>',
+    tg("t-gradient=conic|from-45deg|at-center|red-5|yellow-5|blue-5", "Conic Text"),
 )}
 
 {h2("border", "حاشیه‌ی گرادیانی")}
 <p>اول ضخامت حاشیه (اختیاری، پیش‌فرض <code>2px</code>)، بعد نوع و رنگ‌ها.
-برای گوشه‌ی گرد، <code>radius</code> بدهید:</p>
+برای گوشه‌ی گرد، <code>br</code> بدهید:</p>
 {ex(
-    '<div class="border-gradient=3px|linear|to-right|teal-4|teal-12 radius=14px p=18px bg=#fff">کارت با حاشیه‌ی گرادیانی</div>',
+    '<div class="border-gradient=3px|linear|to-right|teal-4|teal-12 br=14px p=18px bg=#fff">کارت با حاشیه‌ی گرادیانی</div>',
     bg("border-gradient=3px|linear|to-right|teal-4|teal-12", "کارت با حاشیه‌ی گرادیانی"),
 )}
 {ex(
-    '<div class="border-gradient=4px|linear|45deg|red-5|yellow-5|blue-5 radius=14px p=18px bg=#fff">حاشیه‌ی سه‌رنگ</div>',
+    '<div class="border-gradient=4px|linear|45deg|red-5|yellow-5|blue-5 br=14px p=18px bg=#fff">حاشیه‌ی سه‌رنگ</div>',
     bg("border-gradient=4px|linear|45deg|red-5|yellow-5|blue-5", "حاشیه‌ی سه‌رنگ"),
 )}
 {ex(
-    '<div class="border-gradient=2px|radial|circle|at-center|purple-3|purple-13 radius=14px p=18px bg=#fff">حاشیه‌ی شعاعی</div>',
+    '<div class="border-gradient=2px|radial|circle|at-center|purple-3|purple-13 br=14px p=18px bg=#fff">حاشیه‌ی شعاعی</div>',
     bg("border-gradient=2px|radial|circle|at-center|purple-3|purple-13", "حاشیه‌ی شعاعی"),
 )}
 {ex(
-    '<div class="border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 radius=999px p=24px bg=#fff">دایره</div>',
-    bg("border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 radius=999px p=24px", "دایره"),
+    '<div class="border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 br=999px p=24px bg=#fff">دایره</div>',
+    bg("border-gradient=5px|conic|from-45deg|at-center|red-5|yellow-5|blue-5 br=999px p=24px", "دایره"),
 )}
 {ex(
-    '<div class="border-gradient=linear|to-right|teal-4|teal-12 radius=14px p=18px bg=#fff">بدون ضخامت (پیش‌فرض 2px)</div>',
+    '<div class="border-gradient=linear|to-right|teal-4|teal-12 br=14px p=18px bg=#fff">بدون ضخامت (پیش‌فرض 2px)</div>',
     bg("border-gradient=linear|to-right|teal-4|teal-12", "بدون ضخامت (پیش‌فرض 2px)"),
 )}
 {callout("warn", "<code>outline-gradient</code>، <code>shadow-gradient</code> و <code>text-shadow-gradient</code> وجود ندارند، چون CSS رنگ گرادیانی برای این ویژگی‌ها ندارد. اگر حاشیه‌ی گرادیانی می‌خواهید از <code>border-gradient</code> استفاده کنید.")}
@@ -1611,25 +1626,25 @@ def page_gradients():
 {h2("combine", "ترکیب با بقیه‌ی کلاس‌ها")}
 <p>گرادیانت را با گوشه‌ی گرد، سایه، فاصله و بقیه‌ی کلاس‌ها ترکیب کنید:</p>
 {ex(
-    '<div class="bg-gradient=linear|135deg|navy-16|navy-20 radius=14px p=24px shadow=0|10px|30px|rgba(0,0,0,0.25)">\n'
-    '  <h3 class="text=#fff text-size=22px text-weight=700 m=0 mb=8px">کارت گرادیانی</h3>\n'
-    '  <p class="text=slate-4 text-size=14px m=0">پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.</p>\n'
+    '<div class="bg-gradient=linear|135deg|navy-16|navy-20 br=14px p=24px sh=0|10px|30px|rgba(0,0,0,0.25)">\n'
+    '  <h3 class="t=#fff t-size=22px t-weight=700 m=0 mb=8px">کارت گرادیانی</h3>\n'
+    '  <p class="t=slate-4 t-size=14px m=0">پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.</p>\n'
     '</div>',
-    '<div class="bg-gradient=linear|135deg|navy-16|navy-20 radius=14px p=24px shadow=0|10px|30px|rgba(0,0,0,0.25)">'
-    '<h3 class="text=#fff text-size=22px text-weight=700 m=0 mb=8px">کارت گرادیانی</h3>'
-    '<p class="text=slate-4 text-size=14px m=0">پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.</p>'
+    '<div class="bg-gradient=linear|135deg|navy-16|navy-20 br=14px p=24px sh=0|10px|30px|rgba(0,0,0,0.25)">'
+    '<h3 class="t=#fff t-size=22px t-weight=700 m=0 mb=8px">کارت گرادیانی</h3>'
+    '<p class="t=slate-4 t-size=14px m=0">پس‌زمینه‌ی گرادیانی + گوشه‌ی گرد + سایه.</p>'
     "</div>",
 )}
 {ex(
-    '<button class="bg-gradient=linear|to-right|blue-6|violet-8 text=#fff border=none px=22px py=11px radius=8px hover:bg-gradient=linear|to-right|violet-8|blue-6">دکمه‌ی گرادیانی</button>',
-    '<button class="bg-gradient=linear|to-right|blue-6|violet-8 text=#fff border=none px=22px py=11px radius=8px hover:bg-gradient=linear|to-right|violet-8|blue-6">دکمه‌ی گرادیانی</button>',
+    '<button class="bg-gradient=linear|to-right|blue-6|violet-8 t=#fff border=none px=22px py=11px br=8px hover:bg-gradient=linear|to-right|violet-8|blue-6">دکمه‌ی گرادیانی</button>',
+    '<button class="bg-gradient=linear|to-right|blue-6|violet-8 t=#fff border=none px=22px py=11px br=8px hover:bg-gradient=linear|to-right|violet-8|blue-6">دکمه‌ی گرادیانی</button>',
 )}
 {ex(
-    '<div class="border-gradient=3px|linear|45deg|teal-4|violet-8 radius=16px p=24px bg=slate-1 text-align=center">\n'
-    '  <span class="text-gradient=linear|to-right|teal-8|violet-10 text-size=34px text-weight=800">QuickDesign</span>\n'
+    '<div class="border-gradient=3px|linear|45deg|teal-4|violet-8 br=16px p=24px bg=slate-1 t-align=center">\n'
+    '  <span class="t-gradient=linear|to-right|teal-8|violet-10 t-size=34px t-weight=800">QuickDesign</span>\n'
     '</div>',
-    '<div class="border-gradient=3px|linear|45deg|teal-4|violet-8 radius=16px p=24px bg=slate-1 text-align=center">'
-    '<span class="text-gradient=linear|to-right|teal-8|violet-10 text-size=34px text-weight=800">QuickDesign</span>'
+    '<div class="border-gradient=3px|linear|45deg|teal-4|violet-8 br=16px p=24px bg=slate-1 t-align=center">'
+    '<span class="t-gradient=linear|to-right|teal-8|violet-10 t-size=34px t-weight=800">QuickDesign</span>'
     "</div>",
 )}
 
@@ -1638,8 +1653,8 @@ def page_gradients():
   <li>گرادیانت به‌دست‌کم دو رنگ نیاز دارد.</li>
   <li>جهت‌ها با خط تیره نوشته می‌شوند و QuickDesign آن‌ها را به فاصله تبدیل می‌کند: <code>to-right</code> → <code>to right</code>.</li>
   <li>برای موقعیت رنگ از <code>0%:teal-4</code> یا <code>10px:red-5</code> استفاده کنید.</li>
-  <li><code>text-gradient</code> در مرورگرهای مدرن کار می‌کند و به متن بزرگ‌تر بهتر می‌آید.</li>
-  <li><code>border-gradient</code> با یک شبه‌عنصر ساخته می‌شود؛ برای گوشه‌ی گرد، <code>radius</code> بدهید.</li>
+  <li><code>t-gradient</code> در مرورگرهای مدرن کار می‌کند و به متن بزرگ‌تر بهتر می‌آید.</li>
+  <li><code>border-gradient</code> با یک شبه‌عنصر ساخته می‌شود؛ برای گوشه‌ی گرد، <code>br</code> بدهید.</li>
 </ul>
 """
     return {
@@ -1800,14 +1815,14 @@ def page_inheritance():
   <li><code>inherit=...</code> → مقدار ویژگی را <code>inherit</code> می‌کند؛ یعنی «همان مقدار والد».</li>
   <li><code>no-inherit=...</code> → مقدار ویژگی را <code>initial</code> می‌کند؛ یعنی «مقدار پیش‌فرض CSS».</li>
 </ul>
-{callout("info", "مقدار این دو کلاس، <strong>نام ویژگی‌های QuickDesign</strong> است، نه نام ویژگی CSS. مثلاً <code>text-color</code>، <code>bg</code>، <code>m</code>، <code>shadow</code> و <code>border</code>. QuickDesign خودش نام ویژگی CSS هرکدام را پیدا می‌کند.")}
+{callout("info", "مقدار این دو کلاس، <strong>نام ویژگی‌های QuickDesign</strong> است، نه نام ویژگی CSS. مثلاً <code>t-color</code>، <code>bg</code>، <code>m</code>، <code>sh</code> و <code>border</code>. QuickDesign خودش نام ویژگی CSS هرکدام را پیدا می‌کند.")}
 {h2("table", "فهرست")}
 {table(
     ["کلاس", "نتیجه"],
     [
         [c("inherit=*") + " یا " + c("inherit=all"), c("all:inherit")],
         [c("no-inherit=*") + " یا " + c("no-inherit=all"), c("all:initial")],
-        [c("inherit=text-color|bg|m|shadow|border"), "همان ویژگی‌ها با مقدار <code>inherit</code>"],
+        [c("inherit=t-color|bg|m|sh|border"), "همان ویژگی‌ها با مقدار <code>inherit</code>"],
         [c("no-inherit=bg|m"), "همان ویژگی‌ها با مقدار <code>initial</code>"],
     ],
 )}
@@ -1815,47 +1830,47 @@ def page_inheritance():
 <p>چند نام را با <code>|</code> جدا کنید تا فقط همان ویژگی‌ها ارث‌بری کنند.
 در مثال زیر رنگ متن از والد به فرزند می‌رسد:</p>
 {ex(
-    '<div class="text=blue-12 text-size=20px bg=blue-1 p=14px radius=8px">\n'
+    '<div class="t=blue-12 t-size=20px bg=blue-1 p=14px br=8px">\n'
     '  <p class="m=0">این متن رنگ والد را دارد (ارث‌بری طبیعی).</p>\n'
-    '  <p class="m=0 text=red-10 inherit=text-color">این یکی با inherit=text-color هم رنگ والد را می‌گیرد.</p>\n'
-    '  <p class="m=0 text=red-10">این یکی بدون inherit قرمز می‌ماند.</p>\n'
+    '  <p class="m=0 t=red-10 inherit=t-color">این یکی با inherit=t-color هم رنگ والد را می‌گیرد.</p>\n'
+    '  <p class="m=0 t=red-10">این یکی بدون inherit قرمز می‌ماند.</p>\n'
     '</div>',
-    '<div class="text=blue-12 text-size=20px bg=blue-1 p=14px radius=8px">'
+    '<div class="t=blue-12 t-size=20px bg=blue-1 p=14px br=8px">'
     '<p class="m=0">این متن رنگ والد را دارد (ارث‌بری طبیعی).</p>'
-    '<p class="m=0 text=red-10 inherit=text-color">این یکی با inherit=text-color هم رنگ والد را می‌گیرد.</p>'
-    '<p class="m=0 text=red-10">این یکی بدون inherit قرمز می‌ماند.</p>'
+    '<p class="m=0 t=red-10 inherit=t-color">این یکی با inherit=t-color هم رنگ والد را می‌گیرد.</p>'
+    '<p class="m=0 t=red-10">این یکی بدون inherit قرمز می‌ماند.</p>'
     "</div>",
 )}
 <p>پس‌زمینه هم می‌تواند ارث‌بری شود، هرچند در CSS به‌طور طبیعی ارث نمی‌رسد.
 با <code>inherit=bg</code> فرزند همان پس‌زمینه‌ی والد را می‌گیرد:</p>
 {ex(
-    '<div class="bg=teal-4 p=14px radius=8px">\n'
-    '  <div class="inherit=bg p=10px radius=6px">پس‌زمینه‌ی ارث‌بری‌شده</div>\n'
+    '<div class="bg=teal-4 p=14px br=8px">\n'
+    '  <div class="inherit=bg p=10px br=6px">پس‌زمینه‌ی ارث‌بری‌شده</div>\n'
     '</div>',
-    '<div class="bg=teal-4 p=14px radius=8px">'
-    '<div class="inherit=bg p=10px radius=6px">پس‌زمینه‌ی ارث‌بری‌شده</div>'
+    '<div class="bg=teal-4 p=14px br=8px">'
+    '<div class="inherit=bg p=10px br=6px">پس‌زمینه‌ی ارث‌بری‌شده</div>'
     "</div>",
 )}
 {h2("reset", "برگرداندن به مقدار پیش‌فرض")}
 <p><code>no-inherit</code> مقدار را به <code>initial</code> برمی‌گرداند. یعنی حتی اگر
 ویژگی به‌طور طبیعی ارث می‌رسید، دیگر ارث نمی‌رسد:</p>
 {ex(
-    '<div class="text=blue-12 text-size=20px bg=slate-2 p=14px radius=8px">\n'
+    '<div class="t=blue-12 t-size=20px bg=slate-2 p=14px br=8px">\n'
     '  <p class="m=0">رنگ آبی از والد.</p>\n'
-    '  <p class="m=0 no-inherit=text-color">این متن با no-inherit=text-color به مشکی پیش‌فرض برمی‌گردد.</p>\n'
+    '  <p class="m=0 no-inherit=t-color">این متن با no-inherit=t-color به مشکی پیش‌فرض برمی‌گردد.</p>\n'
     '</div>',
-    '<div class="text=blue-12 text-size=20px bg=slate-2 p=14px radius=8px">'
+    '<div class="t=blue-12 t-size=20px bg=slate-2 p=14px br=8px">'
     '<p class="m=0">رنگ آبی از والد.</p>'
-    '<p class="m=0 no-inherit=text-color">این متن با no-inherit=text-color به مشکی پیش‌فرض برمی‌گردد.</p>'
+    '<p class="m=0 no-inherit=t-color">این متن با no-inherit=t-color به مشکی پیش‌فرض برمی‌گردد.</p>'
     "</div>",
 )}
 <p>همین کار برای پس‌زمینه و فاصله هم ممکن است:</p>
 {ex(
-    '<div class="bg=orange-2 p=14px radius=8px">\n'
-    '  <div class="bg=red-5 no-inherit=bg p=10px radius=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div>\n'
+    '<div class="bg=orange-2 p=14px br=8px">\n'
+    '  <div class="bg=red-5 no-inherit=bg p=10px br=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div>\n'
     '</div>',
-    '<div class="bg=orange-2 p=14px radius=8px">'
-    '<div class="bg=red-5 no-inherit=bg p=10px radius=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div>'
+    '<div class="bg=orange-2 p=14px br=8px">'
+    '<div class="bg=red-5 no-inherit=bg p=10px br=6px">no-inherit=bg پس‌زمینه را شفاف می‌کند</div>'
     "</div>",
 )}
 {h2("all", "حالت همه‌چیز: * و all")}
@@ -1863,20 +1878,20 @@ def page_inheritance():
 شورت‌هند CSS یعنی <code>all</code> استفاده می‌شود. این کار روی <strong>همه‌ی</strong>
 ویژگی‌ها اثر می‌گذارد:</p>
 {ex(
-    '<div class="text=purple-12 text-size=22px bg=purple-1 p=14px radius=8px">\n'
+    '<div class="t=purple-12 t-size=22px bg=purple-1 p=14px br=8px">\n'
     '  <span class="inherit=*">inherit=* همه‌چیز را از والد می‌گیرد</span>\n'
     '</div>',
-    '<div class="text=purple-12 text-size=22px bg=purple-1 p=14px radius=8px">'
+    '<div class="t=purple-12 t-size=22px bg=purple-1 p=14px br=8px">'
     '<span class="inherit=*">inherit=* همه‌چیز را از والد می‌گیرد</span>'
     "</div>",
 )}
 {callout("warn", "<strong>احتیاط:</strong> <code>no-inherit=*</code> معادل <code>all:initial</code> است و <code>display</code> و بقیه‌ی ویژگی‌ها را هم بازنشانی می‌کند. اگر فقط می‌خواهید چند ویژگی را برگردانید، از حالت فهرستی مثل <code>no-inherit=bg|m</code> استفاده کنید.")}
 {ex(
-    '<div class="text=green-12 bg=green-1 p=14px radius=8px">\n'
-    '  <span class="text=green-12 bg=green-3 p=6px radius=4px no-inherit=*">no-inherit=*</span>\n'
+    '<div class="t=green-12 bg=green-1 p=14px br=8px">\n'
+    '  <span class="t=green-12 bg=green-3 p=6px br=4px no-inherit=*">no-inherit=*</span>\n'
     '</div>',
-    '<div class="text=green-12 bg=green-1 p=14px radius=8px">'
-    '<span class="text=green-12 bg=green-3 p=6px radius=4px no-inherit=*">no-inherit=*</span>'
+    '<div class="t=green-12 bg=green-1 p=14px br=8px">'
+    '<span class="t=green-12 bg=green-3 p=6px br=4px no-inherit=*">no-inherit=*</span>'
     "</div>",
 )}
 {h2("summary", "خلاصه")}
@@ -1922,23 +1937,23 @@ def page_bg_image():
 <p>اگر مسیر خالی بدهید، خودکار داخل <code>url(...)</code> قرار می‌گیرد.
 <code>none</code> هم تصویر را حذف می‌کند:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg w=260px h=150px radius=10px"></div>',
-    '<div class="bg-img-url=pattern.svg w=260px h=150px radius=10px"></div>',
+    '<div class="bg-img-url=pattern.svg w=260px h=150px br=10px"></div>',
+    '<div class="bg-img-url=pattern.svg w=260px h=150px br=10px"></div>',
 )}
 {ex(
-    '<div class="bg-img-url=url(pattern.svg) w=260px h=150px radius=10px"></div>',
-    '<div class="bg-img-url=url(pattern.svg) w=260px h=150px radius=10px"></div>',
+    '<div class="bg-img-url=url(pattern.svg) w=260px h=150px br=10px"></div>',
+    '<div class="bg-img-url=url(pattern.svg) w=260px h=150px br=10px"></div>',
 )}
 
 {h2("size", "اندازه (bg-img-size)")}
 <p><code>cover</code> کل کادر را پر می‌کند، <code>contain</code> کل تصویر را
 داخل کادر جا می‌دهد و یک طول مثل <code>60px</code> هم پذیرفته می‌شود:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px radius=8px"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px radius=8px bg=slate-2"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px br=8px"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px br=8px bg=slate-2"></div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=12px">'
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px radius=8px"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px radius=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-repeat=no-repeat w=200px h=120px br=8px"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=contain bg-img-repeat=no-repeat w=200px h=120px br=8px bg=slate-2"></div>'
     "</div>",
 )}
 
@@ -1946,15 +1961,15 @@ def page_bg_image():
 <p>مقدارهای ساده مثل <code>center</code>، <code>top</code>، <code>left</code>
 یا یک درصد/طول:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px radius=8px bg=slate-2"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px br=8px bg=slate-2"></div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px">'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px radius=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=center w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=top w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=left w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=60px bg-img-repeat=no-repeat bg-img-pos=20% w=110px h=90px br=8px bg=slate-2"></div>'
     "</div>",
 )}
 
@@ -1971,15 +1986,15 @@ def page_bg_image():
     ],
 )}
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px radius=8px bg=slate-2"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px radius=8px bg=slate-2"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px br=8px bg=slate-2"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px br=8px bg=slate-2"></div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px">'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px radius=8px bg=slate-2"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px radius=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=no-repeat w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-x w=110px h=90px br=8px bg=slate-2"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=40px bg-img-repeat=repeat-y w=110px h=90px br=8px bg=slate-2"></div>'
     "</div>",
 )}
 
@@ -1987,34 +2002,34 @@ def page_bg_image():
 <p><code>scroll</code> (پیش‌فرض)، <code>fixed</code> و <code>local</code>.
 تفاوت <code>fixed</code> وقتی دیده می‌شود که صفحه اسکرول شود:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px radius=10px"></div>',
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px radius=10px"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px br=10px"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-attach=fixed w=100% h=140px br=10px"></div>',
 )}
 
 {h2("clip", "برش (bg-img-clip)")}
 <p><code>border-box</code>، <code>padding-box</code>، <code>content-box</code> و
 <code>text</code>. برای دیدن تفاوت، حاشیه و فاصله‌ی داخلی اضافه کرده‌ایم:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div>\n'
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div>',
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px br=8px"></div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px br=8px"></div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=12px">'
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div>'
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px radius=8px"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=content-box border=10px|solid|slate-3 p=16px w=200px h=140px br=8px"></div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=padding-box border=10px|solid|slate-3 p=16px w=200px h=140px br=8px"></div>'
     "</div>",
 )}
 <p>با <code>text</code> تصویر داخل حروف می‌افتد:</p>
 {ex(
-    '<span class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text text-color=transparent text-size=48px text-weight=800">QuickDesign</span>',
-    '<span class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text text-color=transparent text-size=48px text-weight=800">QuickDesign</span>',
+    '<span class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text t-color=transparent t-size=48px t-weight=800">QuickDesign</span>',
+    '<span class="bg-img-url=pattern.svg bg-img-size=cover bg-img-clip=text t-color=transparent t-size=48px t-weight=800">QuickDesign</span>',
 )}
 
 {h2("combine", "ترکیب کامل")}
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px radius=14px d=flex flex-items=center flex-justify=center">\n'
-    '  <span class="text=#fff text-size=26px text-weight=800 text-shadow=0|2px|6px|rgba(0,0,0,0.5)">پس‌زمینه‌ی تصویری</span>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px br=14px d=flex flex-items=center flex-justify=center">\n'
+    '  <span class="t=#fff t-size=26px t-weight=800 t-shadow=0|2px|6px|rgba(0,0,0,0.5)">پس‌زمینه‌ی تصویری</span>\n'
     '</div>',
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px radius=14px d=flex flex-items=center flex-justify=center">'
-    '<span class="text=#fff text-size=26px text-weight=800 text-shadow=0|2px|6px|rgba(0,0,0,0.5)">پس‌زمینه‌ی تصویری</span>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center bg-img-repeat=no-repeat w=100% h=180px br=14px d=flex flex-items=center flex-justify=center">'
+    '<span class="t=#fff t-size=26px t-weight=800 t-shadow=0|2px|6px|rgba(0,0,0,0.5)">پس‌زمینه‌ی تصویری</span>'
     "</div>",
 )}
 """
@@ -2033,8 +2048,8 @@ def page_bg_image():
 def page_filters():
     def fbox(cls, label):
         return (
-            '<div class="w=120px h=90px radius=10px bg-gradient=linear|135deg|blue-5|violet-8 '
-            f'd=flex flex-items=center flex-justify=center text=#fff text-weight=700 {cls}">{label}</div>'
+            '<div class="w=120px h=90px br=10px bg-gradient=linear|135deg|blue-5|violet-8 '
+            f'd=flex flex-items=center flex-justify=center t=#fff t-weight=700 {cls}">{label}</div>'
         )
 
     def row(*boxes):
@@ -2125,8 +2140,8 @@ def page_filters():
 
 {h2("drop", "سایه‌ی افتاده (drop-shadow)")}
 {ex(
-    '<div class="bg=#fff w=110px h=80px radius=10px filter=drop-shadow-2px-2px-4px-#000 d=flex flex-items=center flex-justify=center text=slate-14">drop-shadow</div>',
-    '<div class="bg=#fff w=110px h=80px radius=10px filter=drop-shadow-2px-2px-4px-#000 d=flex flex-items=center flex-justify=center text=slate-14">drop-shadow</div>',
+    '<div class="bg=#fff w=110px h=80px br=10px filter=drop-shadow-2px-2px-4px-#000 d=flex flex-items=center flex-justify=center t=slate-14">drop-shadow</div>',
+    '<div class="bg=#fff w=110px h=80px br=10px filter=drop-shadow-2px-2px-4px-#000 d=flex flex-items=center flex-justify=center t=slate-14">drop-shadow</div>',
 )}
 {callout("warn", "در <code>drop-shadow</code> رنگ را با <code>#</code> بنویسید. فرم <code>rgba(...)</code> داخل سینتکس compact به‌درستی تبدیل نمی‌شود.")}
 
@@ -2134,32 +2149,32 @@ def page_filters():
 <p><code>backdrop-filter</code> چیزی را که پشت عنصر است تار یا تغییر می‌دهد.
 برای دیدنش، یک کارت نیمه‌شفاف روی تصویر گذاشته‌ایم:</p>
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px">\n'
-    '  <div class="bg=rgba(255,255,255,0.2) backdrop-filter=blur-8px p=20px radius=10px text=#fff text-weight=700">شیشه‌ی مات</div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px">\n'
+    '  <div class="bg=rgba(255,255,255,0.2) backdrop-filter=blur-8px p=20px br=10px t=#fff t-weight=700">شیشه‌ی مات</div>\n'
     '</div>',
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px">'
-    '<div class="bg=rgba(255,255,255,0.2) backdrop-filter=blur-8px p=20px radius=10px text=#fff text-weight=700">شیشه‌ی مات</div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px">'
+    '<div class="bg=rgba(255,255,255,0.2) backdrop-filter=blur-8px p=20px br=10px t=#fff t-weight=700">شیشه‌ی مات</div>'
     "</div>",
 )}
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px mt=12px">\n'
-    '  <div class="bg=rgba(255,255,255,0.15) backdrop-filter=blur-4px|brightness-0.8|saturate-1.5 p=20px radius=10px text=#fff text-weight=700">ترکیب backdrop</div>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px mt=12px">\n'
+    '  <div class="bg=rgba(255,255,255,0.15) backdrop-filter=blur-4px|brightness-0.8|saturate-1.5 p=20px br=10px t=#fff t-weight=700">ترکیب backdrop</div>\n'
     '</div>',
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px mt=12px">'
-    '<div class="bg=rgba(255,255,255,0.15) backdrop-filter=blur-4px|brightness-0.8|saturate-1.5 p=20px radius=10px text=#fff text-weight=700">ترکیب backdrop</div>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px mt=12px">'
+    '<div class="bg=rgba(255,255,255,0.15) backdrop-filter=blur-4px|brightness-0.8|saturate-1.5 p=20px br=10px t=#fff t-weight=700">ترکیب backdrop</div>'
     "</div>",
 )}
 
 {h2("hover", "فیلتر در hover")}
 {ex(
-    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 text=#fff p=18px radius=10px filter=grayscale hover:filter=grayscale-0 cursor=pointer">روی من برو</div>',
-    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 text=#fff p=18px radius=10px filter=grayscale hover:filter=grayscale-0 cursor=pointer">روی من برو</div>',
+    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 t=#fff p=18px br=10px filter=grayscale hover:filter=grayscale-0 cursor=pointer">روی من برو</div>',
+    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 t=#fff p=18px br=10px filter=grayscale hover:filter=grayscale-0 cursor=pointer">روی من برو</div>',
 )}
 
 {h2("none", "حذف فیلتر")}
 {ex(
-    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 text=#fff p=18px radius=10px filter=none">filter=none</div>',
-    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 text=#fff p=18px radius=10px filter=none">filter=none</div>',
+    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 t=#fff p=18px br=10px filter=none">filter=none</div>',
+    '<div class="bg-gradient=linear|135deg|blue-5|violet-8 t=#fff p=18px br=10px filter=none">filter=none</div>',
 )}
 """
     return {
@@ -2177,8 +2192,8 @@ def page_filters():
 def page_transforms():
     def tbox(cls, label=""):
         return (
-            '<div class="w=90px h=70px radius=8px bg=blue-4 d=flex flex-items=center '
-            f'flex-justify=center text=#fff text-weight=700 {cls}">{label}</div>'
+            '<div class="w=90px h=70px br=8px bg=blue-4 d=flex flex-items=center '
+            f'flex-justify=center t=#fff t-weight=700 {cls}">{label}</div>'
         )
 
     def row(*boxes):
@@ -2266,6 +2281,85 @@ def page_transforms():
     ),
 )}
 
+{h2("zoom", "بزرگ‌نمایی واقعی (zoom)")}
+<p><code>zoom</code> بزرگ‌نمایی واقعی عنصر را کنترل می‌کند. برخلاف
+<code>scale</code> که فقط ظاهر را با <code>transform</code> تغییر می‌دهد،
+<code>zoom</code> اندازه‌ی واقعی عنصر را عوض می‌کند و مرورگر چیدمان را
+دوباره محاسبه می‌کند. یعنی عنصر فضای بیشتری (یا کمتری) در صفحه اشغال
+می‌کند و عناصر کناری‌اش جابه‌جا می‌شوند.</p>
+
+<p>مقدار می‌تواند عدد خالی، درصد یا <code>normal</code> باشد:</p>
+{table(
+    ["مقدار", "معنی"],
+    [
+        [c("zoom=1"), "اندازه‌ی عادی (۱۰۰٪)"],
+        [c("zoom=1.2"), "۲۰٪ بزرگ‌تر از اندازه‌ی واقعی"],
+        [c("zoom=0.8"), "۲۰٪ کوچک‌تر از اندازه‌ی واقعی"],
+        [c("zoom=120%"), "معادل درصدی <code>zoom=1.2</code>"],
+        [c("zoom=normal"), "معادل <code>1</code> (اندازه‌ی عادی)"],
+    ],
+)}
+
+<h3 id="zoom-behavior">رفتار دقیق</h3>
+<ul>
+  <li><strong>روی چیدمان اثر دارد:</strong> عرض و ارتفاع واقعی عنصر تغییر
+  می‌کند، عناصر کناری جابه‌جا می‌شوند و نوار اسکرول هم ممکن است عوض شود.</li>
+  <li><strong>محتوای داخل را هم بزرگ می‌کند:</strong> متن، فرزندان، پدینگ،
+  بوردر و فاصله‌های داخلی همگی متناسب با <code>zoom</code> مقیاس می‌شوند.</li>
+  <li><strong>ارث‌بری ندارد:</strong> خود ویژگی <code>zoom</code> به فرزند
+  ارث نمی‌رسد، اما چون عنصر والد بزرگ‌نمایی می‌شود، محتوای داخلش هم بزرگ
+  دیده می‌شود. اگر روی فرزند هم <code>zoom</code> بگذارید، مقیاس‌ها روی هم
+  اعمال می‌شوند (مثلاً والد <code>zoom=2</code> و فرزند <code>zoom=2</code>
+  یعنی ۴ برابر).</li>
+  <li><strong>با واریانت‌ها کار می‌کند:</strong> مثل
+  <code>hover:zoom=1.05</code> یا <code>md:zoom=1.2</code>.</li>
+  <li><strong>با <code>response-scale</code>:</strong> عدد خالی و درصد
+  دست‌نخورده می‌مانند؛ <code>response-scale</code> فقط طول‌های
+  <code>px</code>/<code>rem</code> را مقیاس می‌کند.</li>
+</ul>
+
+<p>نمونه‌ها:</p>
+{ex(
+    '<div class="zoom=1.2 ...">zoom=1.2</div>\n'
+    '<div class="zoom=0.8 ...">zoom=0.8</div>\n'
+    '<div class="zoom=90% ...">zoom=90%</div>',
+    row(
+        tbox("zoom=1.2", "zoom=1.2"),
+        tbox("zoom=0.8", "zoom=0.8"),
+        tbox("zoom=90%", "zoom=90%"),
+    ),
+)}
+
+<h3 id="zoom-vs-scale">تفاوت <code>zoom</code> و <code>scale</code></h3>
+{table(
+    ["ویژگی", "zoom", "scale"],
+    [
+        ["روی چیدمان", "اثر دارد؛ عناصر جابه‌جا می‌شوند", "اثر ندارد؛ جای عنصر ثابت است"],
+        ["فضای اشغال‌شده", "واقعاً تغییر می‌کند", "تغییر نمی‌کند"],
+        ["احتمال هم‌پوشانی", "کم", "زیاد (عنصر روی بقیه می‌افتد)"],
+        ["کیفیت متن", "متن در اندازه‌ی جدید رندر می‌شود", "ممکن است در مقیاس‌های غیرصحیح تار شود"],
+        ["کاربرد", "کوچک/بزرگ کردن واقعی کارت، فرم، بخشی از صفحه", "افکت بصری، انیمیشن hover"],
+    ],
+)}
+{callout("info", "اگر می‌خواهید فقط ظاهر بزرگ شود و چیدمان به‌هم نریزد از <code>scale</code> استفاده کنید؛ اگر می‌خواهید عنصر واقعاً فضای بیشتری بگیرد از <code>zoom</code>.")}
+
+{h2("zoom-support", "پشتیبانی مرورگرها (zoom)")}
+<p><code>zoom</code> امروز در همه‌ی مرورگرهای مدرن پشتیبانی می‌شود و در
+ماژول استاندارد <strong>CSS Viewport Module Level 1</strong> تعریف شده است.
+با این حال، فایرفاکس تا نسخه‌ی نسبتاً جدیدی آن را پشتیبانی نمی‌کرد:</p>
+{table(
+    ["مرورگر", "از نسخه", "توضیح"],
+    [
+        ["Chrome", "1", "بدون پیشوند"],
+        ["Edge (Chromium)", "79", "بدون پیشوند"],
+        ["Safari", "3.1", "نسخه‌های قدیمی با پیشوند <code>-webkit-zoom</code>؛ نسخه‌های جدید بدون پیشوند"],
+        ["Firefox", "126 (مه 2024)", "قبل از ۱۲۶ کاملاً نادیده گرفته می‌شود"],
+        ["Opera", "15", "بر پایه‌ی Chromium"],
+        ["Internet Explorer", "5.5", "پشتیبانی قدیمی"],
+    ],
+)}
+{callout("warn", "در Firefox نسخه‌ی ۱۲۶ و قبل‌تر <code>zoom</code> پشتیبانی نمی‌شود و مرورگر آن را نادیده می‌گیرد. اگر باید در این نسخه‌ها هم بزرگ‌نمایی داشته باشید، از <code>scale</code> استفاده کنید یا با <code>@supports (zoom: 1)</code> پشتیبانی را بررسی کنید.")}
+
 {h2("translate", "جابه‌جایی (translate)")}
 <p>فرم <code>x|y</code>؛ واحد لازم است:</p>
 {ex(
@@ -2318,8 +2412,8 @@ def page_transforms():
 
 {h2("hover", "تبدیل در حالت hover")}
 {ex(
-    '<div class="bg=blue-6 text=#fff p=18px radius=10px cursor=pointer hover:scale=1.05 hover:rotate=2">روی من برو</div>',
-    '<div class="bg=blue-6 text=#fff p=18px radius=10px cursor=pointer hover:scale=1.05 hover:rotate=2">روی من برو</div>',
+    '<div class="bg=blue-6 t=#fff p=18px br=10px cursor=pointer hover:scale=1.05 hover:rotate=2">روی من برو</div>',
+    '<div class="bg=blue-6 t=#fff p=18px br=10px cursor=pointer hover:scale=1.05 hover:rotate=2">روی من برو</div>',
 )}
 {callout("warn", "برای اینکه تغییر نرم باشد به <code>transition</code> نیاز دارید که فعلاً کلاس اختصاصی ندارد؛ می‌توانید با استایل درون‌خطی اضافه کنید.")}
 """
@@ -2338,7 +2432,9 @@ def page_transforms():
 def page_interaction():
     body = f"""
 <p>دو کلاس برای رفتار تعاملی: نشانگر ماوس و شفافیت. انتخاب متن
-(<code>text-select</code>) در بخش <a href="text.html">متن و تایپوگرافی</a> توضیح داده شده است.</p>
+(<code>t-select</code>) در بخش <a href="text.html">متن و تایپوگرافی</a> و
+بزرگ‌نمایی واقعی (<code>zoom</code>) در بخش <a href="transforms.html#zoom">تبدیل‌ها</a>
+توضیح داده شده است.</p>
 
 {h2("cursor", "نشانگر ماوس (cursor)")}
 {table(
@@ -2352,19 +2448,19 @@ def page_interaction():
 <code>wait</code>، <code>help</code>، <code>crosshair</code>، <code>zoom-in</code>،
 <code>zoom-out</code> و <code>none</code>.</p>
 {ex(
-    '<div class="cursor=pointer bg=blue-3 p=10px radius=6px">pointer</div>\n'
-    '<div class="cursor=default bg=blue-3 p=10px radius=6px">default</div>\n'
-    '<div class="cursor=text bg=blue-3 p=10px radius=6px">text</div>\n'
-    '<div class="cursor=move bg=blue-3 p=10px radius=6px">move</div>\n'
-    '<div class="cursor=grab bg=blue-3 p=10px radius=6px">grab</div>\n'
-    '<div class="cursor=not-allowed bg=blue-3 p=10px radius=6px">not-allowed</div>',
+    '<div class="cursor=pointer bg=blue-3 p=10px br=6px">pointer</div>\n'
+    '<div class="cursor=default bg=blue-3 p=10px br=6px">default</div>\n'
+    '<div class="cursor=text bg=blue-3 p=10px br=6px">text</div>\n'
+    '<div class="cursor=move bg=blue-3 p=10px br=6px">move</div>\n'
+    '<div class="cursor=grab bg=blue-3 p=10px br=6px">grab</div>\n'
+    '<div class="cursor=not-allowed bg=blue-3 p=10px br=6px">not-allowed</div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px">'
-    '<div class="cursor=pointer bg=blue-3 p=10px radius=6px">pointer</div>'
-    '<div class="cursor=default bg=blue-3 p=10px radius=6px">default</div>'
-    '<div class="cursor=text bg=blue-3 p=10px radius=6px">text</div>'
-    '<div class="cursor=move bg=blue-3 p=10px radius=6px">move</div>'
-    '<div class="cursor=grab bg=blue-3 p=10px radius=6px">grab</div>'
-    '<div class="cursor=not-allowed bg=blue-3 p=10px radius=6px">not-allowed</div>'
+    '<div class="cursor=pointer bg=blue-3 p=10px br=6px">pointer</div>'
+    '<div class="cursor=default bg=blue-3 p=10px br=6px">default</div>'
+    '<div class="cursor=text bg=blue-3 p=10px br=6px">text</div>'
+    '<div class="cursor=move bg=blue-3 p=10px br=6px">move</div>'
+    '<div class="cursor=grab bg=blue-3 p=10px br=6px">grab</div>'
+    '<div class="cursor=not-allowed bg=blue-3 p=10px br=6px">not-allowed</div>'
     "</div>",
 )}
 {callout("tip", "برای دکمه‌ها <code>cursor=pointer</code> و برای عناصر غیرفعال <code>cursor=not-allowed</code> مناسب است.")}
@@ -2372,24 +2468,29 @@ def page_interaction():
 {h2("opacity", "شفافیت (opacity)")}
 <p>عددی بین <code>0</code> و <code>1</code>. روی کل عنصر و فرزندانش اثر می‌گذارد:</p>
 {ex(
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=1">opacity=1</div>\n'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.75">opacity=0.75</div>\n'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.5">opacity=0.5</div>\n'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.25">opacity=0.25</div>',
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=1">opacity=1</div>\n'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.75">opacity=0.75</div>\n'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.5">opacity=0.5</div>\n'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.25">opacity=0.25</div>',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px">'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=1">opacity=1</div>'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.75">opacity=0.75</div>'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.5">opacity=0.5</div>'
-    '<div class="bg=navy-14 text=#fff p=14px radius=8px opacity=0.25">opacity=0.25</div>'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=1">opacity=1</div>'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.75">opacity=0.75</div>'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.5">opacity=0.5</div>'
+    '<div class="bg=navy-14 t=#fff p=14px br=8px opacity=0.25">opacity=0.25</div>'
     "</div>",
 )}
 
 {h2("hover", "شفافیت در hover")}
 {ex(
-    '<div class="bg=blue-6 text=#fff p=16px radius=8px opacity=1 hover:opacity=0.6">روی من برو</div>',
-    '<div class="bg=blue-6 text=#fff p=16px radius=8px opacity=1 hover:opacity=0.6">روی من برو</div>',
+    '<div class="bg=blue-6 t=#fff p=16px br=8px opacity=1 hover:opacity=0.6">روی من برو</div>',
+    '<div class="bg=blue-6 t=#fff p=16px br=8px opacity=1 hover:opacity=0.6">روی من برو</div>',
 )}
 {callout("info", "اگر می‌خواهید فقط پس‌زمینه شفاف شود و متن نه، از رنگ <code>rgba()</code> استفاده کنید: <code>bg=rgba(13,110,253,0.5)</code>.")}
+
+{h2("zoom", "بزرگ‌نمایی واقعی (zoom)")}
+<p><code>zoom</code> اندازه‌ی واقعی عنصر را تغییر می‌دهد و چیدمان را دوباره
+محاسبه می‌کند. جزئیات کامل، تفاوت با <code>scale</code> و جدول پشتیبانی
+مرورگرها در بخش <a href="transforms.html#zoom">تبدیل‌ها</a> آمده است.</p>
 """
     return {
         "slug": "interaction",
@@ -2443,12 +2544,12 @@ def page_containers():
 <p>معمولاً یک کانتینر دور کل محتوای صفحه می‌گذارید و داخلش بخش‌ها را می‌چینید:</p>
 {ex(
     '<div class="container=lg p=20px bg=slate-1">\n'
-    '  <h2 class="text-size=24px m=0 mb=12px">عنوان صفحه</h2>\n'
-    '  <p class="text=slate-12 m=0">محتوای صفحه اینجا قرار می‌گیرد.</p>\n'
+    '  <h2 class="t-size=24px m=0 mb=12px">عنوان صفحه</h2>\n'
+    '  <p class="t=slate-12 m=0">محتوای صفحه اینجا قرار می‌گیرد.</p>\n'
     '</div>',
     '<div class="container=lg p=20px bg=slate-1">'
-    '<h2 class="text-size=24px m=0 mb=12px">عنوان صفحه</h2>'
-    '<p class="text=slate-12 m=0">محتوای صفحه اینجا قرار می‌گیرد.</p>'
+    '<h2 class="t-size=24px m=0 mb=12px">عنوان صفحه</h2>'
+    '<p class="t=slate-12 m=0">محتوای صفحه اینجا قرار می‌گیرد.</p>'
     "</div>",
 )}
 """
@@ -2496,24 +2597,24 @@ def page_layout():
 <code>fixed</code> و <code>sticky</code>. برای <code>absolute</code> باید والد
 <code>relative</code> باشد تا نسبت به آن جا بگیرد:</p>
 {ex(
-    '<div class="pos=relative h=120px bg=slate-2 radius=8px p=8px">\n'
-    '  <div class="pos=absolute top=8px right=8px bg=blue-8 text=#fff p=6px radius=6px">absolute</div>\n'
-    '  <div class="pos=absolute bottom=8px left=8px bg=teal-8 text=#fff p=6px radius=6px">absolute</div>\n'
+    '<div class="pos=relative h=120px bg=slate-2 br=8px p=8px">\n'
+    '  <div class="pos=absolute top=8px right=8px bg=blue-8 t=#fff p=6px br=6px">absolute</div>\n'
+    '  <div class="pos=absolute bottom=8px left=8px bg=teal-8 t=#fff p=6px br=6px">absolute</div>\n'
     '</div>',
-    '<div class="pos=relative h=120px bg=slate-2 radius=8px p=8px">'
-    '<div class="pos=absolute top=8px right=8px bg=blue-8 text=#fff p=6px radius=6px">absolute</div>'
-    '<div class="pos=absolute bottom=8px left=8px bg=teal-8 text=#fff p=6px radius=6px">absolute</div>'
+    '<div class="pos=relative h=120px bg=slate-2 br=8px p=8px">'
+    '<div class="pos=absolute top=8px right=8px bg=blue-8 t=#fff p=6px br=6px">absolute</div>'
+    '<div class="pos=absolute bottom=8px left=8px bg=teal-8 t=#fff p=6px br=6px">absolute</div>'
     '</div>',
 )}
 <p><code>sticky</code> هنگام اسکرول می‌چسبد. کادر زیر را اسکرول کنید:</p>
 {ex(
-    '<div class="overflow=auto h=140px border=1px|solid|slate-4 radius=8px">\n'
-    '  <div class="pos=sticky top=0 bg=blue-8 text=#fff p=8px">سربرگ چسبیده</div>\n'
-    '  <div class="p=8px text-leading=1.8">خط اول<br>خط دوم<br>خط سوم<br>خط چهارم<br>خط پنجم<br>خط ششم<br>خط هفتم</div>\n'
+    '<div class="overflow=auto h=140px border=1px|solid|slate-4 br=8px">\n'
+    '  <div class="pos=sticky top=0 bg=blue-8 t=#fff p=8px">سربرگ چسبیده</div>\n'
+    '  <div class="p=8px t-leading=1.8">خط اول<br>خط دوم<br>خط سوم<br>خط چهارم<br>خط پنجم<br>خط ششم<br>خط هفتم</div>\n'
     '</div>',
-    '<div class="overflow=auto h=140px border=1px|solid|slate-4 radius=8px">'
-    '<div class="pos=sticky top=0 bg=blue-8 text=#fff p=8px">سربرگ چسبیده</div>'
-    '<div class="p=8px text-leading=1.8">خط اول<br>خط دوم<br>خط سوم<br>خط چهارم<br>خط پنجم<br>خط ششم<br>خط هفتم</div>'
+    '<div class="overflow=auto h=140px border=1px|solid|slate-4 br=8px">'
+    '<div class="pos=sticky top=0 bg=blue-8 t=#fff p=8px">سربرگ چسبیده</div>'
+    '<div class="p=8px t-leading=1.8">خط اول<br>خط دوم<br>خط سوم<br>خط چهارم<br>خط پنجم<br>خط ششم<br>خط هفتم</div>'
     '</div>',
 )}
 
@@ -2521,12 +2622,12 @@ def page_layout():
 <p>عدد بزرگ‌تر بالاتر می‌نشیند. دو کادر روی هم را ببینید:</p>
 {ex(
     '<div class="pos=relative h=100px">\n'
-    '  <div class="pos=absolute top=10px left=10px w=120px h=80px bg=blue-6 radius=8px z=1"></div>\n'
-    '  <div class="pos=absolute top=30px left=60px w=120px h=80px bg=pink-8 radius=8px z=2 text=#fff p=6px">z=2</div>\n'
+    '  <div class="pos=absolute top=10px left=10px w=120px h=80px bg=blue-6 br=8px z=1"></div>\n'
+    '  <div class="pos=absolute top=30px left=60px w=120px h=80px bg=pink-8 br=8px z=2 t=#fff p=6px">z=2</div>\n'
     '</div>',
     '<div class="pos=relative h=100px">'
-    '<div class="pos=absolute top=10px left=10px w=120px h=80px bg=blue-6 radius=8px z=1"></div>'
-    '<div class="pos=absolute top=30px left=60px w=120px h=80px bg=pink-8 radius=8px z=2 text=#fff p=6px">z=2</div>'
+    '<div class="pos=absolute top=10px left=10px w=120px h=80px bg=blue-6 br=8px z=1"></div>'
+    '<div class="pos=absolute top=30px left=60px w=120px h=80px bg=pink-8 br=8px z=2 t=#fff p=6px">z=2</div>'
     '</div>',
 )}
 
@@ -2535,13 +2636,13 @@ def page_layout():
 <code>inset=top|right|bottom|left</code> است و <code>inset-x</code> چپ/راست و
 <code>inset-y</code> بالا/پایین را می‌گیرد:</p>
 {ex(
-    '<div class="pos=relative h=110px bg=slate-2 radius=8px">\n'
-    '  <div class="pos=absolute inset=0 bg=blue-4 radius=8px opacity=0.4"></div>\n'
-    '  <div class="pos=absolute inset-y=0|0 inset-x=20px bg=teal-6 radius=8px"></div>\n'
+    '<div class="pos=relative h=110px bg=slate-2 br=8px">\n'
+    '  <div class="pos=absolute inset=0 bg=blue-4 br=8px opacity=0.4"></div>\n'
+    '  <div class="pos=absolute inset-y=0|0 inset-x=20px bg=teal-6 br=8px"></div>\n'
     '</div>',
-    '<div class="pos=relative h=110px bg=slate-2 radius=8px">'
-    '<div class="pos=absolute inset=0 bg=blue-4 radius=8px opacity=0.4"></div>'
-    '<div class="pos=absolute inset-y=0|0 inset-x=20px bg=teal-6 radius=8px"></div>'
+    '<div class="pos=relative h=110px bg=slate-2 br=8px">'
+    '<div class="pos=absolute inset=0 bg=blue-4 br=8px opacity=0.4"></div>'
+    '<div class="pos=absolute inset-y=0|0 inset-x=20px bg=teal-6 br=8px"></div>'
     '</div>',
 )}
 
@@ -2549,16 +2650,16 @@ def page_layout():
 <p><code>visible</code>، <code>hidden</code>، <code>scroll</code>، <code>auto</code>.
 با <code>overflow-x</code> و <code>overflow-y</code> هر جهت را جدا کنترل می‌کنید:</p>
 {ex(
-    '<div class="overflow=hidden w=180px h=70px bg=slate-2 radius=8px p=8px">این متن طولانی‌تر از کادر است و بخش اضافه‌ی آن بریده می‌شود.</div>\n'
-    '<div class="overflow=auto w=180px h=70px bg=slate-2 radius=8px p=8px mt=8px">این متن طولانی‌تر از کادر است و نوار اسکرول نمایش داده می‌شود.</div>',
-    '<div class="overflow=hidden w=180px h=70px bg=slate-2 radius=8px p=8px">این متن طولانی‌تر از کادر است و بخش اضافه‌ی آن بریده می‌شود.</div>'
-    '<div class="overflow=auto w=180px h=70px bg=slate-2 radius=8px p=8px mt=8px">این متن طولانی‌تر از کادر است و نوار اسکرول نمایش داده می‌شود.</div>',
+    '<div class="overflow=hidden w=180px h=70px bg=slate-2 br=8px p=8px">این متن طولانی‌تر از کادر است و بخش اضافه‌ی آن بریده می‌شود.</div>\n'
+    '<div class="overflow=auto w=180px h=70px bg=slate-2 br=8px p=8px mt=8px">این متن طولانی‌تر از کادر است و نوار اسکرول نمایش داده می‌شود.</div>',
+    '<div class="overflow=hidden w=180px h=70px bg=slate-2 br=8px p=8px">این متن طولانی‌تر از کادر است و بخش اضافه‌ی آن بریده می‌شود.</div>'
+    '<div class="overflow=auto w=180px h=70px bg=slate-2 br=8px p=8px mt=8px">این متن طولانی‌تر از کادر است و نوار اسکرول نمایش داده می‌شود.</div>',
 )}
 {ex(
-    '<div class="overflow-x=auto overflow-y=hidden w=180px h=70px bg=slate-2 radius=8px p=8px">\n'
+    '<div class="overflow-x=auto overflow-y=hidden w=180px h=70px bg=slate-2 br=8px p=8px">\n'
     '  <div class="w=320px">این خط عریض است و فقط افقی اسکرول می‌شود.</div>\n'
     '</div>',
-    '<div class="overflow-x=auto overflow-y=hidden w=180px h=70px bg=slate-2 radius=8px p=8px">'
+    '<div class="overflow-x=auto overflow-y=hidden w=180px h=70px bg=slate-2 br=8px p=8px">'
     '<div class="w=320px">این خط عریض است و فقط افقی اسکرول می‌شود.</div>'
     '</div>',
 )}
@@ -2567,12 +2668,12 @@ def page_layout():
 <p><code>visible=hidden</code> عنصر را نامرئی می‌کند ولی جای آن در چیدمان می‌ماند
 (برخلاف <code>d=none</code> که جا را هم برمی‌دارد):</p>
 {ex(
-    '<span class="bg=blue-4 p=6px radius=6px">قبل</span>\n'
-    '<span class="visible=hidden bg=red-4 p=6px radius=6px">نامرئی</span>\n'
-    '<span class="bg=blue-4 p=6px radius=6px">بعد</span>',
-    '<span class="bg=blue-4 p=6px radius=6px">قبل</span>'
-    '<span class="visible=hidden bg=red-4 p=6px radius=6px">نامرئی</span>'
-    '<span class="bg=blue-4 p=6px radius=6px">بعد</span>',
+    '<span class="bg=blue-4 p=6px br=6px">قبل</span>\n'
+    '<span class="visible=hidden bg=red-4 p=6px br=6px">نامرئی</span>\n'
+    '<span class="bg=blue-4 p=6px br=6px">بعد</span>',
+    '<span class="bg=blue-4 p=6px br=6px">قبل</span>'
+    '<span class="visible=hidden bg=red-4 p=6px br=6px">نامرئی</span>'
+    '<span class="bg=blue-4 p=6px br=6px">بعد</span>',
 )}
 {h2("reader", "پنهان برای چشم، دیده برای screen reader (reader)")}
 <p><code>reader=screen-only</code> محتوا را بصری پنهان می‌کند ولی برای
@@ -2583,18 +2684,18 @@ screen readerها باقی می‌ماند (الگوی sr-only). <code>reader=vi
     '  <span class="reader=screen-only">ذخیره‌ی تغییرات</span>\n'
     '  💾\n'
     '</button>\n'
-    '<span class="reader=visible bg=green-3 p=6px radius=6px ml=10px">متن قابل دیدن</span>',
+    '<span class="reader=visible bg=green-3 p=6px br=6px ml=10px">متن قابل دیدن</span>',
     '<button class="btn=blue-8"><span class="reader=screen-only">ذخیره‌ی تغییرات</span>💾</button>'
-    '<span class="reader=visible bg=green-3 p=6px radius=6px ml=10px">متن قابل دیدن</span>',
+    '<span class="reader=visible bg=green-3 p=6px br=6px ml=10px">متن قابل دیدن</span>',
 )}
 
 {h2("aspect", "نسبت ابعاد (aspect)")}
 <p>ارتفاع خودکار از عرض محاسبه می‌شود:</p>
 {ex(
-    '<div class="aspect=16/9 bg=blue-6 radius=8px w=220px"></div>\n'
-    '<div class="aspect=1/1 bg=teal-6 radius=8px w=120px mt=8px"></div>',
-    '<div class="aspect=16/9 bg=blue-6 radius=8px w=220px"></div>'
-    '<div class="aspect=1/1 bg=teal-6 radius=8px w=120px mt=8px"></div>',
+    '<div class="aspect=16/9 bg=blue-6 br=8px w=220px"></div>\n'
+    '<div class="aspect=1/1 bg=teal-6 br=8px w=120px mt=8px"></div>',
+    '<div class="aspect=16/9 bg=blue-6 br=8px w=220px"></div>'
+    '<div class="aspect=1/1 bg=teal-6 br=8px w=120px mt=8px"></div>',
 )}
 
 {h2("float", "شناور شدن (float و clear)")}
@@ -2603,23 +2704,23 @@ screen readerها باقی می‌ماند (الگوی sr-only). <code>reader=vi
 ارتفاع والد را با شناورها نگه می‌دارد:</p>
 {ex(
     '<div class="d=flow-root">\n'
-    '  <div class="float=left w=70px h=70px bg=blue-6 radius=8px mr=10px"></div>\n'
+    '  <div class="float=left w=70px h=70px bg=blue-6 br=8px mr=10px"></div>\n'
     '  <p class="m=0">این متن دور کادر شناور می‌پیچد و ادامه پیدا می‌کند تا ارتفاع کادر تمام شود.</p>\n'
     '</div>\n'
     '<div class="clear=both"></div>',
     '<div class="d=flow-root">'
-    '<div class="float=left w=70px h=70px bg=blue-6 radius=8px mr=10px"></div>'
+    '<div class="float=left w=70px h=70px bg=blue-6 br=8px mr=10px"></div>'
     '<p class="m=0">این متن دور کادر شناور می‌پیچد و ادامه پیدا می‌کند تا ارتفاع کادر تمام شود.</p>'
     '</div>',
 )}
 <p>اگر بخواهید عنصر بعدی زیر شناورها بیاید، از <code>clear</code> استفاده کنید:</p>
 {ex(
-    '<div class="float=left w=60px h=60px bg=blue-6 radius=8px mr=8px"></div>\n'
-    '<div class="float=right w=60px h=60px bg=pink-6 radius=8px ml=8px"></div>\n'
-    '<div class="clear=both bg=teal-4 p=8px radius=6px">این کادر بعد از پاک‌شدن شناورها می‌آید.</div>',
-    '<div class="float=left w=60px h=60px bg=blue-6 radius=8px mr=8px"></div>'
-    '<div class="float=right w=60px h=60px bg=pink-6 radius=8px ml=8px"></div>'
-    '<div class="clear=both bg=teal-4 p=8px radius=6px">این کادر بعد از پاک‌شدن شناورها می‌آید.</div>',
+    '<div class="float=left w=60px h=60px bg=blue-6 br=8px mr=8px"></div>\n'
+    '<div class="float=right w=60px h=60px bg=pink-6 br=8px ml=8px"></div>\n'
+    '<div class="clear=both bg=teal-4 p=8px br=6px">این کادر بعد از پاک‌شدن شناورها می‌آید.</div>',
+    '<div class="float=left w=60px h=60px bg=blue-6 br=8px mr=8px"></div>'
+    '<div class="float=right w=60px h=60px bg=pink-6 br=8px ml=8px"></div>'
+    '<div class="clear=both bg=teal-4 p=8px br=6px">این کادر بعد از پاک‌شدن شناورها می‌آید.</div>',
 )}
 
 {h2("clip", "برش شکل (clip)")}
@@ -2647,13 +2748,13 @@ screen readerها باقی می‌ماند (الگوی sr-only). <code>reader=vi
 (<code>multiply</code>، <code>screen</code>، <code>overlay</code> و...).
 <code>isolate=1</code> یک لایه‌ی جدا می‌سازد تا ترکیب بیرون نزند:</p>
 {ex(
-    '<div class="pos=relative h=100px bg=slate-2 radius=8px isolate=1">\n'
-    '  <div class="pos=absolute top=15px left=20px w=80px h=70px bg=blue-8 radius=8px"></div>\n'
-    '  <div class="pos=absolute top=15px left=70px w=80px h=70px bg=yellow-8 radius=8px blend=multiply"></div>\n'
+    '<div class="pos=relative h=100px bg=slate-2 br=8px isolate=1">\n'
+    '  <div class="pos=absolute top=15px left=20px w=80px h=70px bg=blue-8 br=8px"></div>\n'
+    '  <div class="pos=absolute top=15px left=70px w=80px h=70px bg=yellow-8 br=8px blend=multiply"></div>\n'
     '</div>',
-    '<div class="pos=relative h=100px bg=slate-2 radius=8px isolate=1">'
-    '<div class="pos=absolute top=15px left=20px w=80px h=70px bg=blue-8 radius=8px"></div>'
-    '<div class="pos=absolute top=15px left=70px w=80px h=70px bg=yellow-8 radius=8px blend=multiply"></div>'
+    '<div class="pos=relative h=100px bg=slate-2 br=8px isolate=1">'
+    '<div class="pos=absolute top=15px left=20px w=80px h=70px bg=blue-8 br=8px"></div>'
+    '<div class="pos=absolute top=15px left=70px w=80px h=70px bg=yellow-8 br=8px blend=multiply"></div>'
     '</div>',
 )}
 
@@ -2670,21 +2771,21 @@ screen readerها باقی می‌ماند (الگوی sr-only). <code>reader=vi
     ],
 )}
 {ex(
-    '<img src="assets/pattern.svg" class="object=cover-center w=150px h=100px radius=8px">\n'
-    '<img src="assets/pattern.svg" class="object=contain w=150px h=100px radius=8px bg=slate-2 ml=10px">\n'
-    '<img src="assets/pattern.svg" class="object=cover-center-30% w=150px h=100px radius=8px ml=10px">',
+    '<img src="assets/pattern.svg" class="object=cover-center w=150px h=100px br=8px">\n'
+    '<img src="assets/pattern.svg" class="object=contain w=150px h=100px br=8px bg=slate-2 ml=10px">\n'
+    '<img src="assets/pattern.svg" class="object=cover-center-30% w=150px h=100px br=8px ml=10px">',
     '<div class="d=flex flex-gap=10px flex-wrap=wrap">'
-    '<img src="assets/pattern.svg" class="object=cover-center w=150px h=100px radius=8px">'
-    '<img src="assets/pattern.svg" class="object=contain w=150px h=100px radius=8px bg=slate-2">'
-    '<img src="assets/pattern.svg" class="object=cover-center-30% w=150px h=100px radius=8px">'
+    '<img src="assets/pattern.svg" class="object=cover-center w=150px h=100px br=8px">'
+    '<img src="assets/pattern.svg" class="object=contain w=150px h=100px br=8px bg=slate-2">'
+    '<img src="assets/pattern.svg" class="object=cover-center-30% w=150px h=100px br=8px">'
     '</div>',
 )}
 {ex(
-    '<img src="assets/pattern.svg" class="object=cover object-pos=top w=150px h=100px radius=8px">\n'
-    '<img src="assets/pattern.svg" class="object=cover object-pos=bottom w=150px h=100px radius=8px ml=10px">',
+    '<img src="assets/pattern.svg" class="object=cover object-pos=top w=150px h=100px br=8px">\n'
+    '<img src="assets/pattern.svg" class="object=cover object-pos=bottom w=150px h=100px br=8px ml=10px">',
     '<div class="d=flex flex-gap=10px flex-wrap=wrap">'
-    '<img src="assets/pattern.svg" class="object=cover object-pos=top w=150px h=100px radius=8px">'
-    '<img src="assets/pattern.svg" class="object=cover object-pos=bottom w=150px h=100px radius=8px">'
+    '<img src="assets/pattern.svg" class="object=cover object-pos=top w=150px h=100px br=8px">'
+    '<img src="assets/pattern.svg" class="object=cover object-pos=bottom w=150px h=100px br=8px">'
     '</div>',
 )}
 {callout("tip", "برای وسط‌چین کردن یک عنصر داخل والد، ترکیب <code>pos=absolute inset=0 m=auto</code> با عرض و ارتفاع مشخص هم کار می‌کند؛ اما برای چیدمان روزمره معمولاً <a href='flex.html'>فلکس</a> ساده‌تر است.")}
@@ -2732,15 +2833,15 @@ Y مقدارهای <code>align-items</code> را می‌گیرد.</p>
 <code>between</code>، <code>around</code>، <code>evenly</code>.
 مقدارهای Y: <code>start</code>، <code>center</code>، <code>end</code>.</p>
 {ex(
-    '<div class="flex=row-between-center bg=slate-2 p=12px radius=6px">\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">چپ</div>\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">وسط</div>\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">راست</div>\n'
+    '<div class="flex=row-between-center bg=slate-2 p=12px br=6px">\n'
+    '  <div class="bg=blue-4 p=10px br=4px">چپ</div>\n'
+    '  <div class="bg=blue-4 p=10px br=4px">وسط</div>\n'
+    '  <div class="bg=blue-4 p=10px br=4px">راست</div>\n'
     '</div>',
-    '<div class="flex=row-between-center bg=slate-2 p=12px radius=6px">'
-    '<div class="bg=blue-4 p=10px radius=4px">چپ</div>'
-    '<div class="bg=blue-4 p=10px radius=4px">وسط</div>'
-    '<div class="bg=blue-4 p=10px radius=4px">راست</div>'
+    '<div class="flex=row-between-center bg=slate-2 p=12px br=6px">'
+    '<div class="bg=blue-4 p=10px br=4px">چپ</div>'
+    '<div class="bg=blue-4 p=10px br=4px">وسط</div>'
+    '<div class="bg=blue-4 p=10px br=4px">راست</div>'
     "</div>",
 )}
 {h2("col", "ستون‌ها")}
@@ -2763,25 +2864,25 @@ Y مقدارهای <code>align-items</code> را می‌گیرد.</p>
 داخل یک <code>flex=row</code> قرار بگیرند:</p>
 {ex(
     '<div class="flex=row">\n'
-    '  <div class="col=4 bg=green-3 p=12px radius=6px">col=4</div>\n'
-    '  <div class="col=4 bg=green-4 p=12px radius=6px">col=4</div>\n'
-    '  <div class="col=4 bg=green-5 p=12px radius=6px">col=4</div>\n'
+    '  <div class="col=4 bg=green-3 p=12px br=6px">col=4</div>\n'
+    '  <div class="col=4 bg=green-4 p=12px br=6px">col=4</div>\n'
+    '  <div class="col=4 bg=green-5 p=12px br=6px">col=4</div>\n'
     '</div>',
     '<div class="flex=row">'
-    '<div class="col=4 bg=green-3 p=12px radius=6px">col=4</div>'
-    '<div class="col=4 bg=green-4 p=12px radius=6px">col=4</div>'
-    '<div class="col=4 bg=green-5 p=12px radius=6px">col=4</div>'
+    '<div class="col=4 bg=green-3 p=12px br=6px">col=4</div>'
+    '<div class="col=4 bg=green-4 p=12px br=6px">col=4</div>'
+    '<div class="col=4 bg=green-5 p=12px br=6px">col=4</div>'
     "</div>",
 )}
 <p>یک ستون نصف‌عرض و یک ستون نصف‌عرض:</p>
 {ex(
     '<div class="flex=row">\n'
-    '  <div class="col=6 bg=violet-3 p=12px radius=6px">col=6</div>\n'
-    '  <div class="col=6 bg=violet-5 p=12px radius=6px">col=6</div>\n'
+    '  <div class="col=6 bg=violet-3 p=12px br=6px">col=6</div>\n'
+    '  <div class="col=6 bg=violet-5 p=12px br=6px">col=6</div>\n'
     '</div>',
     '<div class="flex=row">'
-    '<div class="col=6 bg=violet-3 p=12px radius=6px">col=6</div>'
-    '<div class="col=6 bg=violet-5 p=12px radius=6px">col=6</div>'
+    '<div class="col=6 bg=violet-3 p=12px br=6px">col=6</div>'
+    '<div class="col=6 bg=violet-5 p=12px br=6px">col=6</div>'
     "</div>",
 )}
 {h2("nest", "ترکیب ردیف و ستون")}
@@ -2789,12 +2890,12 @@ Y مقدارهای <code>align-items</code> را می‌گیرد.</p>
 یک محتوای اصلی:</p>
 {ex(
     '<div class="flex=row">\n'
-    '  <div class="col=4 bg=orange-2 p=12px radius=6px">کنار</div>\n'
-    '  <div class="col=8 bg=orange-4 p=12px radius=6px">محتوا</div>\n'
+    '  <div class="col=4 bg=orange-2 p=12px br=6px">کنار</div>\n'
+    '  <div class="col=8 bg=orange-4 p=12px br=6px">محتوا</div>\n'
     '</div>',
     '<div class="flex=row">'
-    '<div class="col=4 bg=orange-2 p=12px radius=6px">کنار</div>'
-    '<div class="col=8 bg=orange-4 p=12px radius=6px">محتوا</div>'
+    '<div class="col=4 bg=orange-2 p=12px br=6px">کنار</div>'
+    '<div class="col=8 bg=orange-4 p=12px br=6px">محتوا</div>'
     "</div>",
 )}
 {callout("warn", "<strong>نکته‌ی مهم:</strong> <code>flex=row</code> به‌طور پیش‌فرض <code>flex-wrap:wrap</code> دارد. اگر به ستون‌های <code>col=*</code> گپ اضافه کنید، مجموع عرض‌ها از ۱۰۰٪ بیشتر می‌شود و ردیف می‌شکند. برای فاصله، از <code>padding</code> داخل ستون‌ها استفاده کنید یا به‌جای <code>flex=row</code> از <code>d=flex</code> با <code>flex-gap</code> استفاده کنید.")}
@@ -2847,156 +2948,156 @@ def page_flex_properties():
 {h2("grow", "رشد و کوچک‌شدن")}
 <p>با <code>flex-grow=1</code> یک آیتم فضای اضافی را پر می‌کند:</p>
 {ex(
-    '<div class="d=flex flex-gap=10px bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">ثابت</div>\n'
-    '  <div class="bg=blue-6 p=10px radius=4px flex-grow=1">رشد می‌کند</div>\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">ثابت</div>\n'
+    '<div class="d=flex flex-gap=10px bg=slate-2 p=10px br=6px">\n'
+    '  <div class="bg=blue-4 p=10px br=4px">ثابت</div>\n'
+    '  <div class="bg=blue-6 p=10px br=4px flex-grow=1">رشد می‌کند</div>\n'
+    '  <div class="bg=blue-4 p=10px br=4px">ثابت</div>\n'
     '</div>',
-    '<div class="d=flex flex-gap=10px bg=slate-2 p=10px radius=6px">'
-    '<div class="bg=blue-4 p=10px radius=4px">ثابت</div>'
-    '<div class="bg=blue-6 p=10px radius=4px flex-grow=1">رشد می‌کند</div>'
-    '<div class="bg=blue-4 p=10px radius=4px">ثابت</div>'
+    '<div class="d=flex flex-gap=10px bg=slate-2 p=10px br=6px">'
+    '<div class="bg=blue-4 p=10px br=4px">ثابت</div>'
+    '<div class="bg=blue-6 p=10px br=4px flex-grow=1">رشد می‌کند</div>'
+    '<div class="bg=blue-4 p=10px br=4px">ثابت</div>'
     "</div>",
 )}
 {h2("dir", "جهت و شکستن خط")}
 {ex(
-    '<div class="d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">آیتم ۱</div>\n'
-    '  <div class="bg=teal-5 p=8px radius=4px">آیتم ۲</div>\n'
-    '  <div class="bg=teal-6 p=8px radius=4px">آیتم ۳</div>\n'
+    '<div class="d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px br=6px">\n'
+    '  <div class="bg=teal-4 p=8px br=4px">آیتم ۱</div>\n'
+    '  <div class="bg=teal-5 p=8px br=4px">آیتم ۲</div>\n'
+    '  <div class="bg=teal-6 p=8px br=4px">آیتم ۳</div>\n'
     '</div>',
-    '<div class="d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px radius=6px">'
-    '<div class="bg=teal-4 p=8px radius=4px">آیتم ۱</div>'
-    '<div class="bg=teal-5 p=8px radius=4px">آیتم ۲</div>'
-    '<div class="bg=teal-6 p=8px radius=4px">آیتم ۳</div>'
+    '<div class="d=flex flex-dir=col flex-gap=8px bg=slate-2 p=10px br=6px">'
+    '<div class="bg=teal-4 p=8px br=4px">آیتم ۱</div>'
+    '<div class="bg=teal-5 p=8px br=4px">آیتم ۲</div>'
+    '<div class="bg=teal-6 p=8px br=4px">آیتم ۳</div>'
     "</div>",
 )}
 {h2("self", "تراز یک آیتم خاص")}
 <p><code>flex-self</code> تراز یک آیتم را جدا از بقیه تنظیم می‌کند:</p>
 {ex(
-    '<div class="d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px radius=6px" style="height:110px">\n'
-    '  <div class="bg=pink-4 p=8px radius=4px">بالا</div>\n'
-    '  <div class="bg=pink-6 p=8px radius=4px flex-self=center">وسط</div>\n'
-    '  <div class="bg=pink-4 p=8px radius=4px flex-self=end">پایین</div>\n'
+    '<div class="d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px br=6px" style="height:110px">\n'
+    '  <div class="bg=pink-4 p=8px br=4px">بالا</div>\n'
+    '  <div class="bg=pink-6 p=8px br=4px flex-self=center">وسط</div>\n'
+    '  <div class="bg=pink-4 p=8px br=4px flex-self=end">پایین</div>\n'
     '</div>',
-    '<div class="d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px radius=6px" style="height:110px">'
-    '<div class="bg=pink-4 p=8px radius=4px">بالا</div>'
-    '<div class="bg=pink-6 p=8px radius=4px flex-self=center">وسط</div>'
-    '<div class="bg=pink-4 p=8px radius=4px flex-self=end">پایین</div>'
+    '<div class="d=flex flex-items=start flex-gap=10px bg=slate-2 p=10px br=6px" style="height:110px">'
+    '<div class="bg=pink-4 p=8px br=4px">بالا</div>'
+    '<div class="bg=pink-6 p=8px br=4px flex-self=center">وسط</div>'
+    '<div class="bg=pink-4 p=8px br=4px flex-self=end">پایین</div>'
     "</div>",
 )}
 {h2("order", "ترتیب نمایش")}
 <p><code>flex-order</code> ترتیب دیده‌شدن آیتم‌ها را عوض می‌کند، بدون تغییر ترتیب کد:</p>
 {ex(
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="flex-order=2 bg=blue-4 p=8px radius=4px">اول در کد</div>\n'
-    '  <div class="flex-order=1 bg=blue-6 p=8px radius=4px">دوم در کد</div>\n'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">\n'
+    '  <div class="flex-order=2 bg=blue-4 p=8px br=4px">اول در کد</div>\n'
+    '  <div class="flex-order=1 bg=blue-6 p=8px br=4px">دوم در کد</div>\n'
     '</div>',
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">'
-    '<div class="flex-order=2 bg=blue-4 p=8px radius=4px">اول در کد</div>'
-    '<div class="flex-order=1 bg=blue-6 p=8px radius=4px">دوم در کد</div>'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">'
+    '<div class="flex-order=2 bg=blue-4 p=8px br=4px">اول در کد</div>'
+    '<div class="flex-order=1 bg=blue-6 p=8px br=4px">دوم در کد</div>'
     "</div>",
 )}
 {h2("basis", "عرض پایه")}
 <p><code>flex-basis</code> اندازه‌ی اولیه‌ی آیتم را تعیین می‌کند و
 <code>flex-grow</code> فضای باقی‌مانده را پر می‌کند:</p>
 {ex(
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="flex-basis=180px bg=green-4 p=8px radius=4px">basis=180px</div>\n'
-    '  <div class="flex-grow=1 bg=green-6 p=8px radius=4px">grow=1</div>\n'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">\n'
+    '  <div class="flex-basis=180px bg=green-4 p=8px br=4px">basis=180px</div>\n'
+    '  <div class="flex-grow=1 bg=green-6 p=8px br=4px">grow=1</div>\n'
     '</div>',
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">'
-    '<div class="flex-basis=180px bg=green-4 p=8px radius=4px">basis=180px</div>'
-    '<div class="flex-grow=1 bg=green-6 p=8px radius=4px">grow=1</div>'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">'
+    '<div class="flex-basis=180px bg=green-4 p=8px br=4px">basis=180px</div>'
+    '<div class="flex-grow=1 bg=green-6 p=8px br=4px">grow=1</div>'
     "</div>",
 )}
 {h2("wrap", "شکستن خط")}
 <p>با <code>flex-wrap=wrap</code> آیتم‌ها وقتی جا نشوند به خط بعد می‌روند:</p>
 {ex(
-    '<div class="d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px">\n'
-    '  <div class="bg=orange-4 p=8px radius=4px">آیتم ۱</div>\n'
-    '  <div class="bg=orange-5 p=8px radius=4px">آیتم ۲</div>\n'
-    '  <div class="bg=orange-6 p=8px radius=4px">آیتم ۳</div>\n'
-    '  <div class="bg=orange-7 p=8px radius=4px">آیتم ۴</div>\n'
-    '  <div class="bg=orange-8 p=8px radius=4px">آیتم ۵</div>\n'
+    '<div class="d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px br=6px" style="max-width:260px">\n'
+    '  <div class="bg=orange-4 p=8px br=4px">آیتم ۱</div>\n'
+    '  <div class="bg=orange-5 p=8px br=4px">آیتم ۲</div>\n'
+    '  <div class="bg=orange-6 p=8px br=4px">آیتم ۳</div>\n'
+    '  <div class="bg=orange-7 p=8px br=4px">آیتم ۴</div>\n'
+    '  <div class="bg=orange-8 p=8px br=4px">آیتم ۵</div>\n'
     '</div>',
-    '<div class="d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px">'
-    '<div class="bg=orange-4 p=8px radius=4px">آیتم ۱</div>'
-    '<div class="bg=orange-5 p=8px radius=4px">آیتم ۲</div>'
-    '<div class="bg=orange-6 p=8px radius=4px">آیتم ۳</div>'
-    '<div class="bg=orange-7 p=8px radius=4px">آیتم ۴</div>'
-    '<div class="bg=orange-8 p=8px radius=4px">آیتم ۵</div>'
+    '<div class="d=flex flex-wrap=wrap flex-gap=8px bg=slate-2 p=10px br=6px" style="max-width:260px">'
+    '<div class="bg=orange-4 p=8px br=4px">آیتم ۱</div>'
+    '<div class="bg=orange-5 p=8px br=4px">آیتم ۲</div>'
+    '<div class="bg=orange-6 p=8px br=4px">آیتم ۳</div>'
+    '<div class="bg=orange-7 p=8px br=4px">آیتم ۴</div>'
+    '<div class="bg=orange-8 p=8px br=4px">آیتم ۵</div>'
     "</div>",
 )}
 {h2("shrink", "کوچک نشدن (flex-shrink)")}
 <p><code>flex-shrink=0</code> مانع کوچک‌شدن آیتم می‌شود. کادر را باریک کنید:</p>
 {ex(
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px">\n'
-    '  <div class="flex-basis=160px flex-shrink=0 bg=red-4 p=8px radius=4px">shrink=0</div>\n'
-    '  <div class="flex-basis=160px bg=red-6 p=8px radius=4px">عادی</div>\n'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px" style="max-width:260px">\n'
+    '  <div class="flex-basis=160px flex-shrink=0 bg=red-4 p=8px br=4px">shrink=0</div>\n'
+    '  <div class="flex-basis=160px bg=red-6 p=8px br=4px">عادی</div>\n'
     '</div>',
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px" style="max-width:260px">'
-    '<div class="flex-basis=160px flex-shrink=0 bg=red-4 p=8px radius=4px">shrink=0</div>'
-    '<div class="flex-basis=160px bg=red-6 p=8px radius=4px">عادی</div>'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px" style="max-width:260px">'
+    '<div class="flex-basis=160px flex-shrink=0 bg=red-4 p=8px br=4px">shrink=0</div>'
+    '<div class="flex-basis=160px bg=red-6 p=8px br=4px">عادی</div>'
     "</div>",
 )}
 {h2("flow", "جهت و شکستن با هم (flex-flow)")}
 <p><code>flex-flow</code> ترکیب <code>dir|wrap</code> است:</p>
 {ex(
-    '<div class="d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:120px">\n'
-    '  <div class="bg=violet-4 p=8px radius=4px">۱</div>\n'
-    '  <div class="bg=violet-5 p=8px radius=4px">۲</div>\n'
-    '  <div class="bg=violet-6 p=8px radius=4px">۳</div>\n'
-    '  <div class="bg=violet-7 p=8px radius=4px">۴</div>\n'
+    '<div class="d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px br=6px" style="height:120px">\n'
+    '  <div class="bg=violet-4 p=8px br=4px">۱</div>\n'
+    '  <div class="bg=violet-5 p=8px br=4px">۲</div>\n'
+    '  <div class="bg=violet-6 p=8px br=4px">۳</div>\n'
+    '  <div class="bg=violet-7 p=8px br=4px">۴</div>\n'
     '</div>',
-    '<div class="d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:120px">'
-    '<div class="bg=violet-4 p=8px radius=4px">۱</div>'
-    '<div class="bg=violet-5 p=8px radius=4px">۲</div>'
-    '<div class="bg=violet-6 p=8px radius=4px">۳</div>'
-    '<div class="bg=violet-7 p=8px radius=4px">۴</div>'
+    '<div class="d=flex flex-flow=col|wrap flex-gap=8px bg=slate-2 p=10px br=6px" style="height:120px">'
+    '<div class="bg=violet-4 p=8px br=4px">۱</div>'
+    '<div class="bg=violet-5 p=8px br=4px">۲</div>'
+    '<div class="bg=violet-6 p=8px br=4px">۳</div>'
+    '<div class="bg=violet-7 p=8px br=4px">۴</div>'
     "</div>",
 )}
 {h2("content", "تراز خطوط (flex-content)")}
 <p>وقتی آیتم‌ها به چند خط می‌روند، <code>flex-content</code> خطوط را تراز می‌کند:</p>
 {ex(
-    '<div class="d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:150px;max-width:240px">\n'
-    '  <div class="bg=teal-4 p=8px radius=4px">۱</div>\n'
-    '  <div class="bg=teal-5 p=8px radius=4px">۲</div>\n'
-    '  <div class="bg=teal-6 p=8px radius=4px">۳</div>\n'
-    '  <div class="bg=teal-7 p=8px radius=4px">۴</div>\n'
+    '<div class="d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px br=6px" style="height:150px;max-width:240px">\n'
+    '  <div class="bg=teal-4 p=8px br=4px">۱</div>\n'
+    '  <div class="bg=teal-5 p=8px br=4px">۲</div>\n'
+    '  <div class="bg=teal-6 p=8px br=4px">۳</div>\n'
+    '  <div class="bg=teal-7 p=8px br=4px">۴</div>\n'
     '</div>',
-    '<div class="d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px radius=6px" style="height:150px;max-width:240px">'
-    '<div class="bg=teal-4 p=8px radius=4px">۱</div>'
-    '<div class="bg=teal-5 p=8px radius=4px">۲</div>'
-    '<div class="bg=teal-6 p=8px radius=4px">۳</div>'
-    '<div class="bg=teal-7 p=8px radius=4px">۴</div>'
+    '<div class="d=flex flex-wrap=wrap flex-content=between flex-gap=8px bg=slate-2 p=10px br=6px" style="height:150px;max-width:240px">'
+    '<div class="bg=teal-4 p=8px br=4px">۱</div>'
+    '<div class="bg=teal-5 p=8px br=4px">۲</div>'
+    '<div class="bg=teal-6 p=8px br=4px">۳</div>'
+    '<div class="bg=teal-7 p=8px br=4px">۴</div>'
     "</div>",
 )}
 {h2("gap-axes", "فاصله‌ی افقی و عمودی جدا (flex-gap-x و flex-gap-y)")}
 {ex(
-    '<div class="d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px radius=6px" style="max-width:240px">\n'
-    '  <div class="bg=blue-4 p=8px radius=4px">۱</div>\n'
-    '  <div class="bg=blue-5 p=8px radius=4px">۲</div>\n'
-    '  <div class="bg=blue-6 p=8px radius=4px">۳</div>\n'
-    '  <div class="bg=blue-7 p=8px radius=4px">۴</div>\n'
+    '<div class="d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px br=6px" style="max-width:240px">\n'
+    '  <div class="bg=blue-4 p=8px br=4px">۱</div>\n'
+    '  <div class="bg=blue-5 p=8px br=4px">۲</div>\n'
+    '  <div class="bg=blue-6 p=8px br=4px">۳</div>\n'
+    '  <div class="bg=blue-7 p=8px br=4px">۴</div>\n'
     '</div>',
-    '<div class="d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px radius=6px" style="max-width:240px">'
-    '<div class="bg=blue-4 p=8px radius=4px">۱</div>'
-    '<div class="bg=blue-5 p=8px radius=4px">۲</div>'
-    '<div class="bg=blue-6 p=8px radius=4px">۳</div>'
-    '<div class="bg=blue-7 p=8px radius=4px">۴</div>'
+    '<div class="d=flex flex-wrap=wrap flex-gap-x=24px flex-gap-y=6px bg=slate-2 p=10px br=6px" style="max-width:240px">'
+    '<div class="bg=blue-4 p=8px br=4px">۱</div>'
+    '<div class="bg=blue-5 p=8px br=4px">۲</div>'
+    '<div class="bg=blue-6 p=8px br=4px">۳</div>'
+    '<div class="bg=blue-7 p=8px br=4px">۴</div>'
     "</div>",
 )}
 {h2("short", "شورت‌هند flex (flex-short)")}
 <p><code>flex-short=grow|shrink|basis</code> هر سه مقدار را با هم می‌دهد:</p>
 {ex(
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="flex-short=1|1|0 bg=green-4 p=8px radius=4px">flex-short=1|1|0</div>\n'
-    '  <div class="flex-short=0|0|120px bg=green-6 p=8px radius=4px">0|0|120px</div>\n'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">\n'
+    '  <div class="flex-short=1|1|0 bg=green-4 p=8px br=4px">flex-short=1|1|0</div>\n'
+    '  <div class="flex-short=0|0|120px bg=green-6 p=8px br=4px">0|0|120px</div>\n'
     '</div>',
-    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px radius=6px">'
-    '<div class="flex-short=1|1|0 bg=green-4 p=8px radius=4px">flex-short=1|1|0</div>'
-    '<div class="flex-short=0|0|120px bg=green-6 p=8px radius=4px">0|0|120px</div>'
+    '<div class="d=flex flex-gap=8px bg=slate-2 p=10px br=6px">'
+    '<div class="flex-short=1|1|0 bg=green-4 p=8px br=4px">flex-short=1|1|0</div>'
+    '<div class="flex-short=0|0|120px bg=green-6 p=8px br=4px">0|0|120px</div>'
     "</div>",
 )}
 """
@@ -3037,58 +3138,58 @@ def page_grid():
 <p>سه ستون مساوی:</p>
 {ex(
     '<div class="grid=3 grid-gap=10px">\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">۱</div>\n'
-    '  <div class="bg=blue-4 p=12px radius=6px">۲</div>\n'
-    '  <div class="bg=blue-5 p=12px radius=6px">۳</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">۱</div>\n'
+    '  <div class="bg=blue-4 p=12px br=6px">۲</div>\n'
+    '  <div class="bg=blue-5 p=12px br=6px">۳</div>\n'
     '</div>',
     '<div class="grid=3 grid-gap=10px">'
-    '<div class="bg=blue-3 p=12px radius=6px">۱</div>'
-    '<div class="bg=blue-4 p=12px radius=6px">۲</div>'
-    '<div class="bg=blue-5 p=12px radius=6px">۳</div>'
+    '<div class="bg=blue-3 p=12px br=6px">۱</div>'
+    '<div class="bg=blue-4 p=12px br=6px">۲</div>'
+    '<div class="bg=blue-5 p=12px br=6px">۳</div>'
     "</div>",
 )}
 <p>دو ستون و سه ردیف:</p>
 {ex(
     '<div class="grid=2x3 grid-gap=10px">\n'
-    '  <div class="bg=teal-3 p=12px radius=6px">۱</div>\n'
-    '  <div class="bg=teal-4 p=12px radius=6px">۲</div>\n'
-    '  <div class="bg=teal-5 p=12px radius=6px">۳</div>\n'
-    '  <div class="bg=teal-6 p=12px radius=6px">۴</div>\n'
-    '  <div class="bg=teal-7 p=12px radius=6px">۵</div>\n'
-    '  <div class="bg=teal-8 p=12px radius=6px">۶</div>\n'
+    '  <div class="bg=teal-3 p=12px br=6px">۱</div>\n'
+    '  <div class="bg=teal-4 p=12px br=6px">۲</div>\n'
+    '  <div class="bg=teal-5 p=12px br=6px">۳</div>\n'
+    '  <div class="bg=teal-6 p=12px br=6px">۴</div>\n'
+    '  <div class="bg=teal-7 p=12px br=6px">۵</div>\n'
+    '  <div class="bg=teal-8 p=12px br=6px">۶</div>\n'
     '</div>',
     '<div class="grid=2x3 grid-gap=10px">'
-    '<div class="bg=teal-3 p=12px radius=6px">۱</div>'
-    '<div class="bg=teal-4 p=12px radius=6px">۲</div>'
-    '<div class="bg=teal-5 p=12px radius=6px">۳</div>'
-    '<div class="bg=teal-6 p=12px radius=6px">۴</div>'
-    '<div class="bg=teal-7 p=12px radius=6px">۵</div>'
-    '<div class="bg=teal-8 p=12px radius=6px">۶</div>'
+    '<div class="bg=teal-3 p=12px br=6px">۱</div>'
+    '<div class="bg=teal-4 p=12px br=6px">۲</div>'
+    '<div class="bg=teal-5 p=12px br=6px">۳</div>'
+    '<div class="bg=teal-6 p=12px br=6px">۴</div>'
+    '<div class="bg=teal-7 p=12px br=6px">۵</div>'
+    '<div class="bg=teal-8 p=12px br=6px">۶</div>'
     "</div>",
 )}
 <p><code>grid=auto-200px</code> ستون‌ها را خودکار می‌چیند و در عرض کم می‌شکند.
 برای کارت‌های واکنش‌گرا بسیار مناسب است:</p>
 {ex(
     '<div class="grid=auto-200px grid-gap=10px">\n'
-    '  <div class="bg=orange-3 p=12px radius=6px">کارت ۱</div>\n'
-    '  <div class="bg=orange-4 p=12px radius=6px">کارت ۲</div>\n'
-    '  <div class="bg=orange-5 p=12px radius=6px">کارت ۳</div>\n'
-    '  <div class="bg=orange-6 p=12px radius=6px">کارت ۴</div>\n'
+    '  <div class="bg=orange-3 p=12px br=6px">کارت ۱</div>\n'
+    '  <div class="bg=orange-4 p=12px br=6px">کارت ۲</div>\n'
+    '  <div class="bg=orange-5 p=12px br=6px">کارت ۳</div>\n'
+    '  <div class="bg=orange-6 p=12px br=6px">کارت ۴</div>\n'
     '</div>',
     '<div class="grid=auto-200px grid-gap=10px">'
-    '<div class="bg=orange-3 p=12px radius=6px">کارت ۱</div>'
-    '<div class="bg=orange-4 p=12px radius=6px">کارت ۲</div>'
-    '<div class="bg=orange-5 p=12px radius=6px">کارت ۳</div>'
-    '<div class="bg=orange-6 p=12px radius=6px">کارت ۴</div>'
+    '<div class="bg=orange-3 p=12px br=6px">کارت ۱</div>'
+    '<div class="bg=orange-4 p=12px br=6px">کارت ۲</div>'
+    '<div class="bg=orange-5 p=12px br=6px">کارت ۳</div>'
+    '<div class="bg=orange-6 p=12px br=6px">کارت ۴</div>'
     "</div>",
 )}
 <p><code>grid=center</code> یک خانه می‌سازد و محتوای داخلش را وسط‌چین می‌کند:</p>
 {ex(
-    '<div class="grid=center bg=violet-2 radius=8px" style="height:160px">\n'
-    '  <div class="bg=violet-6 text=#fff p=16px radius=6px">وسط کادر</div>\n'
+    '<div class="grid=center bg=violet-2 br=8px" style="height:160px">\n'
+    '  <div class="bg=violet-6 t=#fff p=16px br=6px">وسط کادر</div>\n'
     '</div>',
-    '<div class="grid=center bg=violet-2 radius=8px" style="height:160px">'
-    '<div class="bg=violet-6 text=#fff p=16px radius=6px">وسط کادر</div>'
+    '<div class="grid=center bg=violet-2 br=8px" style="height:160px">'
+    '<div class="bg=violet-6 t=#fff p=16px br=6px">وسط کادر</div>'
     "</div>",
 )}
 {h2("utilities", "فهرست ویژگی‌ها")}
@@ -3125,58 +3226,58 @@ def page_grid():
 <p>بخش‌ها را با <code>|</code> جدا کنید. مثلاً <code>1fr|2fr|1fr</code> یعنی ستون وسط دو برابر است:</p>
 {ex(
     '<div class="grid-cols=1fr|2fr|1fr grid-gap=10px">\n'
-    '  <div class="bg=green-3 p=12px radius=6px">۱fr</div>\n'
-    '  <div class="bg=green-5 p=12px radius=6px">۲fr</div>\n'
-    '  <div class="bg=green-3 p=12px radius=6px">۱fr</div>\n'
+    '  <div class="bg=green-3 p=12px br=6px">۱fr</div>\n'
+    '  <div class="bg=green-5 p=12px br=6px">۲fr</div>\n'
+    '  <div class="bg=green-3 p=12px br=6px">۱fr</div>\n'
     '</div>',
     '<div class="grid-cols=1fr|2fr|1fr grid-gap=10px">'
-    '<div class="bg=green-3 p=12px radius=6px">۱fr</div>'
-    '<div class="bg=green-5 p=12px radius=6px">۲fr</div>'
-    '<div class="bg=green-3 p=12px radius=6px">۱fr</div>'
+    '<div class="bg=green-3 p=12px br=6px">۱fr</div>'
+    '<div class="bg=green-5 p=12px br=6px">۲fr</div>'
+    '<div class="bg=green-3 p=12px br=6px">۱fr</div>'
     "</div>",
 )}
 <p>می‌توانید اندازه‌ی ثابت هم بدهید: <code>grid-cols=240px|1fr</code> برای یک
 ستون کنار و یک محتوای کشسان:</p>
 {ex(
     '<div class="grid-cols=200px|1fr grid-gap=10px">\n'
-    '  <div class="bg=slate-3 p=12px radius=6px">کنار</div>\n'
-    '  <div class="bg=slate-5 p=12px radius=6px">محتوا</div>\n'
+    '  <div class="bg=slate-3 p=12px br=6px">کنار</div>\n'
+    '  <div class="bg=slate-5 p=12px br=6px">محتوا</div>\n'
     '</div>',
     '<div class="grid-cols=200px|1fr grid-gap=10px">'
-    '<div class="bg=slate-3 p=12px radius=6px">کنار</div>'
-    '<div class="bg=slate-5 p=12px radius=6px">محتوا</div>'
+    '<div class="bg=slate-3 p=12px br=6px">کنار</div>'
+    '<div class="bg=slate-5 p=12px br=6px">محتوا</div>'
     "</div>",
 )}
 {h2("span", "گسترش یک آیتم (grid-col و grid-row)")}
 <p>عدد خالی یعنی «به اندازه‌ی n خانه». در مثال زیر آیتم اول دو ستون را می‌گیرد:</p>
 {ex(
     '<div class="grid=3 grid-gap=10px">\n'
-    '  <div class="grid-col=2 bg=pink-4 p=12px radius=6px">grid-col=2</div>\n'
-    '  <div class="bg=pink-3 p=12px radius=6px">۳</div>\n'
-    '  <div class="bg=pink-3 p=12px radius=6px">۴</div>\n'
-    '  <div class="bg=pink-3 p=12px radius=6px">۵</div>\n'
+    '  <div class="grid-col=2 bg=pink-4 p=12px br=6px">grid-col=2</div>\n'
+    '  <div class="bg=pink-3 p=12px br=6px">۳</div>\n'
+    '  <div class="bg=pink-3 p=12px br=6px">۴</div>\n'
+    '  <div class="bg=pink-3 p=12px br=6px">۵</div>\n'
     '</div>',
     '<div class="grid=3 grid-gap=10px">'
-    '<div class="grid-col=2 bg=pink-4 p=12px radius=6px">grid-col=2</div>'
-    '<div class="bg=pink-3 p=12px radius=6px">۳</div>'
-    '<div class="bg=pink-3 p=12px radius=6px">۴</div>'
-    '<div class="bg=pink-3 p=12px radius=6px">۵</div>'
+    '<div class="grid-col=2 bg=pink-4 p=12px br=6px">grid-col=2</div>'
+    '<div class="bg=pink-3 p=12px br=6px">۳</div>'
+    '<div class="bg=pink-3 p=12px br=6px">۴</div>'
+    '<div class="bg=pink-3 p=12px br=6px">۵</div>'
     "</div>",
 )}
 <p>با شماره‌ی خطوط هم می‌شود: <code>grid-col=1/3</code> یعنی از خط ۱ تا خط ۳.
 و <code>grid-row=2</code> آیتم را دو ردیف بلند می‌کند:</p>
 {ex(
     '<div class="grid=3 grid-gap=10px">\n'
-    '  <div class="grid-col=1/3 bg=blue-4 p=12px radius=6px">grid-col=1/3</div>\n'
-    '  <div class="grid-row=2 bg=blue-2 p=12px radius=6px">grid-row=2</div>\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">۳</div>\n'
-    '  <div class="bg=blue-3 p=12px radius=6px">۴</div>\n'
+    '  <div class="grid-col=1/3 bg=blue-4 p=12px br=6px">grid-col=1/3</div>\n'
+    '  <div class="grid-row=2 bg=blue-2 p=12px br=6px">grid-row=2</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">۳</div>\n'
+    '  <div class="bg=blue-3 p=12px br=6px">۴</div>\n'
     '</div>',
     '<div class="grid=3 grid-gap=10px">'
-    '<div class="grid-col=1/3 bg=blue-4 p=12px radius=6px">grid-col=1/3</div>'
-    '<div class="grid-row=2 bg=blue-2 p=12px radius=6px">grid-row=2</div>'
-    '<div class="bg=blue-3 p=12px radius=6px">۳</div>'
-    '<div class="bg=blue-3 p=12px radius=6px">۴</div>'
+    '<div class="grid-col=1/3 bg=blue-4 p=12px br=6px">grid-col=1/3</div>'
+    '<div class="grid-row=2 bg=blue-2 p=12px br=6px">grid-row=2</div>'
+    '<div class="bg=blue-3 p=12px br=6px">۳</div>'
+    '<div class="bg=blue-3 p=12px br=6px">۴</div>'
     "</div>",
 )}
 {h2("area", "نام‌گذاری خانه‌ها (grid-area)")}
@@ -3186,54 +3287,54 @@ def page_grid():
 {ex(
     '<div class="grid-cols=1fr|1fr grid-gap=10px"\n'
     '     style="grid-template-areas:\'header header\' \'main side\'">\n'
-    '  <div class="grid-area=header bg=teal-5 p=12px radius=6px">هدر</div>\n'
-    '  <div class="grid-area=main bg=teal-3 p=12px radius=6px">محتوا</div>\n'
-    '  <div class="grid-area=side bg=teal-4 p=12px radius=6px">کنار</div>\n'
+    '  <div class="grid-area=header bg=teal-5 p=12px br=6px">هدر</div>\n'
+    '  <div class="grid-area=main bg=teal-3 p=12px br=6px">محتوا</div>\n'
+    '  <div class="grid-area=side bg=teal-4 p=12px br=6px">کنار</div>\n'
     '</div>',
     '<div class="grid-cols=1fr|1fr grid-gap=10px" style="grid-template-areas:\'header header\' \'main side\'">'
-    '<div class="grid-area=header bg=teal-5 p=12px radius=6px">هدر</div>'
-    '<div class="grid-area=main bg=teal-3 p=12px radius=6px">محتوا</div>'
-    '<div class="grid-area=side bg=teal-4 p=12px radius=6px">کنار</div>'
+    '<div class="grid-area=header bg=teal-5 p=12px br=6px">هدر</div>'
+    '<div class="grid-area=main bg=teal-3 p=12px br=6px">محتوا</div>'
+    '<div class="grid-area=side bg=teal-4 p=12px br=6px">کنار</div>'
     "</div>",
 )}
 {h2("gap", "فاصله‌ها")}
 <p><code>grid-gap</code> هم افقی و هم عمودی را با هم تنظیم می‌کند:</p>
 {ex(
     '<div class="grid=3 grid-gap=20px">\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۱</div>\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۲</div>\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۳</div>\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۴</div>\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۵</div>\n'
-    '  <div class="bg=yellow-3 p=12px radius=6px">۶</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۱</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۲</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۳</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۴</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۵</div>\n'
+    '  <div class="bg=yellow-3 p=12px br=6px">۶</div>\n'
     '</div>',
     '<div class="grid=3 grid-gap=20px">'
-    '<div class="bg=yellow-3 p=12px radius=6px">۱</div>'
-    '<div class="bg=yellow-3 p=12px radius=6px">۲</div>'
-    '<div class="bg=yellow-3 p=12px radius=6px">۳</div>'
-    '<div class="bg=yellow-3 p=12px radius=6px">۴</div>'
-    '<div class="bg=yellow-3 p=12px radius=6px">۵</div>'
-    '<div class="bg=yellow-3 p=12px radius=6px">۶</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۱</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۲</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۳</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۴</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۵</div>'
+    '<div class="bg=yellow-3 p=12px br=6px">۶</div>'
     "</div>",
 )}
 <p>برای فاصله‌ی افقی و عمودی جدا، از <code>grid-gap-x</code> و
 <code>grid-gap-y</code> استفاده کنید:</p>
 {ex(
     '<div class="grid=3 grid-gap-x=30px grid-gap-y=6px">\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۱</div>\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۲</div>\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۳</div>\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۴</div>\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۵</div>\n'
-    '  <div class="bg=red-3 p=10px radius=6px">۶</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۱</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۲</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۳</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۴</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۵</div>\n'
+    '  <div class="bg=red-3 p=10px br=6px">۶</div>\n'
     '</div>',
     '<div class="grid=3 grid-gap-x=30px grid-gap-y=6px">'
-    '<div class="bg=red-3 p=10px radius=6px">۱</div>'
-    '<div class="bg=red-3 p=10px radius=6px">۲</div>'
-    '<div class="bg=red-3 p=10px radius=6px">۳</div>'
-    '<div class="bg=red-3 p=10px radius=6px">۴</div>'
-    '<div class="bg=red-3 p=10px radius=6px">۵</div>'
-    '<div class="bg=red-3 p=10px radius=6px">۶</div>'
+    '<div class="bg=red-3 p=10px br=6px">۱</div>'
+    '<div class="bg=red-3 p=10px br=6px">۲</div>'
+    '<div class="bg=red-3 p=10px br=6px">۳</div>'
+    '<div class="bg=red-3 p=10px br=6px">۴</div>'
+    '<div class="bg=red-3 p=10px br=6px">۵</div>'
+    '<div class="bg=red-3 p=10px br=6px">۶</div>'
     "</div>",
 )}
 {h2("auto", "ردیف‌های خودکار (grid-auto-rows)")}
@@ -3241,65 +3342,65 @@ def page_grid():
 <code>grid-auto-rows</code> ساخته می‌شوند:</p>
 {ex(
     '<div class="grid=3 grid-auto-rows=70px grid-gap=10px">\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۱</div>\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۲</div>\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۳</div>\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۴</div>\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۵</div>\n'
-    '  <div class="bg=violet-3 p=10px radius=6px">۶</div>\n'
-    '  <div class="bg=violet-5 p=10px radius=6px">۷ (ردیف خودکار)</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۱</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۲</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۳</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۴</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۵</div>\n'
+    '  <div class="bg=violet-3 p=10px br=6px">۶</div>\n'
+    '  <div class="bg=violet-5 p=10px br=6px">۷ (ردیف خودکار)</div>\n'
     '</div>',
     '<div class="grid=3 grid-auto-rows=70px grid-gap=10px">'
-    '<div class="bg=violet-3 p=10px radius=6px">۱</div>'
-    '<div class="bg=violet-3 p=10px radius=6px">۲</div>'
-    '<div class="bg=violet-3 p=10px radius=6px">۳</div>'
-    '<div class="bg=violet-3 p=10px radius=6px">۴</div>'
-    '<div class="bg=violet-3 p=10px radius=6px">۵</div>'
-    '<div class="bg=violet-3 p=10px radius=6px">۶</div>'
-    '<div class="bg=violet-5 p=10px radius=6px">۷ (ردیف خودکار)</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۱</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۲</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۳</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۴</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۵</div>'
+    '<div class="bg=violet-3 p=10px br=6px">۶</div>'
+    '<div class="bg=violet-5 p=10px br=6px">۷ (ردیف خودکار)</div>'
     "</div>",
 )}
 {h2("align", "ترازبندی")}
 <p><code>grid-justify</code> کل شبکه را افقی و <code>grid-content</code> آن را
 عمودی تراز می‌کند (وقتی فضای اضافه دارید):</p>
 {ex(
-    '<div class="grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px radius=6px" style="height:120px">\n'
-    '  <div class="bg=blue-4 p=10px radius=4px">۱</div>\n'
-    '  <div class="bg=blue-5 p=10px radius=4px">۲</div>\n'
-    '  <div class="bg=blue-6 p=10px radius=4px">۳</div>\n'
+    '<div class="grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px br=6px" style="height:120px">\n'
+    '  <div class="bg=blue-4 p=10px br=4px">۱</div>\n'
+    '  <div class="bg=blue-5 p=10px br=4px">۲</div>\n'
+    '  <div class="bg=blue-6 p=10px br=4px">۳</div>\n'
     '</div>',
-    '<div class="grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px radius=6px" style="height:120px">'
-    '<div class="bg=blue-4 p=10px radius=4px">۱</div>'
-    '<div class="bg=blue-5 p=10px radius=4px">۲</div>'
-    '<div class="bg=blue-6 p=10px radius=4px">۳</div>'
+    '<div class="grid-cols=70px|70px|70px grid-justify=between grid-items=center bg=slate-2 p=10px br=6px" style="height:120px">'
+    '<div class="bg=blue-4 p=10px br=4px">۱</div>'
+    '<div class="bg=blue-5 p=10px br=4px">۲</div>'
+    '<div class="bg=blue-6 p=10px br=4px">۳</div>'
     "</div>",
 )}
 <p><code>grid-items</code> همه‌ی آیتم‌ها را در خانه‌شان تراز می‌کند و
 <code>grid-self</code> فقط یک آیتم را:</p>
 {ex(
-    '<div class="grid=3 grid-items=center bg=slate-2 p=10px radius=6px" style="height:140px">\n'
-    '  <div class="bg=orange-4 p=10px radius=4px">وسط</div>\n'
-    '  <div class="bg=orange-5 p=10px radius=4px grid-self=end">پایین</div>\n'
-    '  <div class="bg=orange-6 p=10px radius=4px grid-self=start">بالا</div>\n'
+    '<div class="grid=3 grid-items=center bg=slate-2 p=10px br=6px" style="height:140px">\n'
+    '  <div class="bg=orange-4 p=10px br=4px">وسط</div>\n'
+    '  <div class="bg=orange-5 p=10px br=4px grid-self=end">پایین</div>\n'
+    '  <div class="bg=orange-6 p=10px br=4px grid-self=start">بالا</div>\n'
     '</div>',
-    '<div class="grid=3 grid-items=center bg=slate-2 p=10px radius=6px" style="height:140px">'
-    '<div class="bg=orange-4 p=10px radius=4px">وسط</div>'
-    '<div class="bg=orange-5 p=10px radius=4px grid-self=end">پایین</div>'
-    '<div class="bg=orange-6 p=10px radius=4px grid-self=start">بالا</div>'
+    '<div class="grid=3 grid-items=center bg=slate-2 p=10px br=6px" style="height:140px">'
+    '<div class="bg=orange-4 p=10px br=4px">وسط</div>'
+    '<div class="bg=orange-5 p=10px br=4px grid-self=end">پایین</div>'
+    '<div class="bg=orange-6 p=10px br=4px grid-self=start">بالا</div>'
     "</div>",
 )}
 <p>برای تراز افقی داخل هر خانه از <code>grid-justify-items</code> و
 <code>grid-justify-self</code> استفاده کنید:</p>
 {ex(
-    '<div class="grid=3 grid-justify-items=center bg=slate-2 p=10px radius=6px">\n'
-    '  <div class="w=60px bg=green-4 p=10px radius=4px">۱</div>\n'
-    '  <div class="w=60px bg=green-5 p=10px radius=4px">۲</div>\n'
-    '  <div class="w=60px bg=green-6 p=10px radius=4px grid-justify-self=end">۳</div>\n'
+    '<div class="grid=3 grid-justify-items=center bg=slate-2 p=10px br=6px">\n'
+    '  <div class="w=60px bg=green-4 p=10px br=4px">۱</div>\n'
+    '  <div class="w=60px bg=green-5 p=10px br=4px">۲</div>\n'
+    '  <div class="w=60px bg=green-6 p=10px br=4px grid-justify-self=end">۳</div>\n'
     '</div>',
-    '<div class="grid=3 grid-justify-items=center bg=slate-2 p=10px radius=6px">'
-    '<div class="w=60px bg=green-4 p=10px radius=4px">۱</div>'
-    '<div class="w=60px bg=green-5 p=10px radius=4px">۲</div>'
-    '<div class="w=60px bg=green-6 p=10px radius=4px grid-justify-self=end">۳</div>'
+    '<div class="grid=3 grid-justify-items=center bg=slate-2 p=10px br=6px">'
+    '<div class="w=60px bg=green-4 p=10px br=4px">۱</div>'
+    '<div class="w=60px bg=green-5 p=10px br=4px">۲</div>'
+    '<div class="w=60px bg=green-6 p=10px br=4px grid-justify-self=end">۳</div>'
     "</div>",
 )}
 {h2("flow", "جریان خودکار (grid-flow)")}
@@ -3307,16 +3408,16 @@ def page_grid():
 <code>dense</code> هم خانه‌های خالی را پر می‌کند:</p>
 {ex(
     '<div class="grid=3 grid-flow=col grid-auto-rows=60px grid-gap=10px">\n'
-    '  <div class="bg=pink-3 p=10px radius=6px">۱</div>\n'
-    '  <div class="bg=pink-3 p=10px radius=6px">۲</div>\n'
-    '  <div class="bg=pink-3 p=10px radius=6px">۳</div>\n'
-    '  <div class="bg=pink-3 p=10px radius=6px">۴</div>\n'
+    '  <div class="bg=pink-3 p=10px br=6px">۱</div>\n'
+    '  <div class="bg=pink-3 p=10px br=6px">۲</div>\n'
+    '  <div class="bg=pink-3 p=10px br=6px">۳</div>\n'
+    '  <div class="bg=pink-3 p=10px br=6px">۴</div>\n'
     '</div>',
     '<div class="grid=3 grid-flow=col grid-auto-rows=60px grid-gap=10px">'
-    '<div class="bg=pink-3 p=10px radius=6px">۱</div>'
-    '<div class="bg=pink-3 p=10px radius=6px">۲</div>'
-    '<div class="bg=pink-3 p=10px radius=6px">۳</div>'
-    '<div class="bg=pink-3 p=10px radius=6px">۴</div>'
+    '<div class="bg=pink-3 p=10px br=6px">۱</div>'
+    '<div class="bg=pink-3 p=10px br=6px">۲</div>'
+    '<div class="bg=pink-3 p=10px br=6px">۳</div>'
+    '<div class="bg=pink-3 p=10px br=6px">۴</div>'
     "</div>",
 )}
 {h2("responsive", "گرید واکنش‌گرا")}
@@ -3324,14 +3425,14 @@ def page_grid():
 مثال: یک ستون در موبایل، دو ستون از <code>sm</code> و سه ستون از <code>lg</code>:</p>
 {ex(
     '<div class="grid-cols=1fr sm:grid-cols=1fr|1fr lg:grid-cols=1fr|1fr|1fr grid-gap=10px">\n'
-    '  <div class="bg=teal-3 p=12px radius=6px">۱</div>\n'
-    '  <div class="bg=teal-4 p=12px radius=6px">۲</div>\n'
-    '  <div class="bg=teal-5 p=12px radius=6px">۳</div>\n'
+    '  <div class="bg=teal-3 p=12px br=6px">۱</div>\n'
+    '  <div class="bg=teal-4 p=12px br=6px">۲</div>\n'
+    '  <div class="bg=teal-5 p=12px br=6px">۳</div>\n'
     '</div>',
     '<div class="grid-cols=1fr sm:grid-cols=1fr|1fr lg:grid-cols=1fr|1fr|1fr grid-gap=10px">'
-    '<div class="bg=teal-3 p=12px radius=6px">۱</div>'
-    '<div class="bg=teal-4 p=12px radius=6px">۲</div>'
-    '<div class="bg=teal-5 p=12px radius=6px">۳</div>'
+    '<div class="bg=teal-3 p=12px br=6px">۱</div>'
+    '<div class="bg=teal-4 p=12px br=6px">۲</div>'
+    '<div class="bg=teal-5 p=12px br=6px">۳</div>'
     "</div>",
 )}
 {callout("tip", "پیش‌تنظیم <code>grid=auto-200px</code> خودش واکنش‌گراست و در بیشتر کارت‌ها به واریانت نیاز ندارد.")}
@@ -3399,14 +3500,14 @@ def page_display():
 <p><code>d=grid</code> یک شبکه‌ی ساده می‌سازد (ستون‌ها را با <code>style</code> تعریف می‌کنیم):</p>
 {ex(
     '<div class="d=grid flex-gap=8px" style="grid-template-columns:repeat(3,1fr)">\n'
-    '  <div class="bg=blue-3 p=10px radius=6px">۱</div>\n'
-    '  <div class="bg=blue-4 p=10px radius=6px">۲</div>\n'
-    '  <div class="bg=blue-5 p=10px radius=6px">۳</div>\n'
+    '  <div class="bg=blue-3 p=10px br=6px">۱</div>\n'
+    '  <div class="bg=blue-4 p=10px br=6px">۲</div>\n'
+    '  <div class="bg=blue-5 p=10px br=6px">۳</div>\n'
     '</div>',
     '<div class="d=grid flex-gap=8px" style="grid-template-columns:repeat(3,1fr)">'
-    '<div class="bg=blue-3 p=10px radius=6px">۱</div>'
-    '<div class="bg=blue-4 p=10px radius=6px">۲</div>'
-    '<div class="bg=blue-5 p=10px radius=6px">۳</div>'
+    '<div class="bg=blue-3 p=10px br=6px">۱</div>'
+    '<div class="bg=blue-4 p=10px br=6px">۲</div>'
+    '<div class="bg=blue-5 p=10px br=6px">۳</div>'
     '</div>',
 )}
 {callout("tip", "برای چیدمان‌های ساده، <code>d=flex</code> را با <code>flex-dir</code>، <code>flex-items</code> و <code>flex-gap</code> ترکیب کنید.")}
@@ -3425,17 +3526,18 @@ def page_display():
 # --------------------------------------------------------------------------
 def page_buttons():
     body = f"""
-<p>سه کلاس دکمه داریم که ظاهر آماده‌ی بوت‌استرپی می‌سازند: اندازه، فاصله‌ی داخلی،
+<p>کلاس <code>btn</code> ظاهر آماده‌ی بوت‌استرپی می‌سازد: فاصله‌ی داخلی،
 اندازه‌ی فونت، گوشه‌ی گرد، رنگ متن خودکار و حالت‌های hover/active/focus/disabled.
-کافی است رنگ پالت را بعد از <code>=</code> بنویسید.</p>
+کافی است رنگ پالت را بعد از <code>=</code> بنویسید. اندازه‌ی دکمه با
+<code>btn-size</code> تنظیم می‌شود و همه‌ی فاصله‌ها با <code>em</code> نسبت به آن
+اسکیل می‌شوند.</p>
 
 {h2("classes", "کلاس‌های دکمه")}
 {table(
-    ["کلاس", "سایز", "padding", "font-size", "radius"],
+    ["کلاس", "توضیح"],
     [
-        [c("btn-sm"), "small", c("0.35em 0.8em"), c("0.85rem"), c("0.45rem")],
-        [c("btn"), "normal", c("0.55em 1.15em"), c("0.95rem"), c("0.55rem")],
-        [c("btn-lg"), "large", c("0.75em 1.5em"), c("1.1rem"), c("0.65rem")],
+        [c("btn=color"), "دکمه‌ی پایه (پیش‌فرض <code>1rem</code>)."],
+        [c("btn-size=1.2rem"), "اندازه‌ی دکمه؛ هر طول CSS پذیرفته می‌شود."],
     ],
 )}
 {callout("info", "رنگ را با نام پالت بدهید؛ مثلاً <code>btn=red-14</code>، <code>btn=blue-8</code> یا <code>btn=slate-2</code>. رنگ خام مثل <code>btn=#0d6efd</code> هم پذیرفته می‌شود و رنگ متن روشن/تیره خودکار انتخاب می‌شود.")}
@@ -3452,12 +3554,12 @@ def page_buttons():
 
 {h2("sizes", "اندازه‌ها")}
 {ex(
-    '<button class="btn-sm=blue-8">کوچک</button>\n'
+    '<button class="btn=blue-8 btn-size=0.85rem">کوچک</button>\n'
     '<button class="btn=blue-8">معمولی</button>\n'
-    '<button class="btn-lg=blue-8">بزرگ</button>',
-    '<button class="btn-sm=blue-8">کوچک</button>'
+    '<button class="btn=blue-8 btn-size=1.2rem">بزرگ</button>',
+    '<button class="btn=blue-8 btn-size=0.85rem">کوچک</button>'
     '<button class="btn=blue-8">معمولی</button>'
-    '<button class="btn-lg=blue-8">بزرگ</button>',
+    '<button class="btn=blue-8 btn-size=1.2rem">بزرگ</button>',
 )}
 
 {h2("palette", "رنگ‌های مختلف")}
@@ -3479,10 +3581,10 @@ def page_buttons():
 روی قبلی را می‌پوشانند، <code>bg=none</code> را بعد از <code>btn</code> بنویسید و
 رنگ متن و حاشیه را خودتان تعیین کنید:</p>
 {ex(
-    '<button class="btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button>\n'
-    '<button class="btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14">شفاف قرمز</button>',
-    '<button class="btn=blue-8 bg=none text-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button>'
-    '<button class="btn=red-14 bg=none text-color=red-14 border=1px|solid|red-14">شفاف قرمز</button>',
+    '<button class="btn=blue-8 bg=none t-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button>\n'
+    '<button class="btn=red-14 bg=none t-color=red-14 border=1px|solid|red-14">شفاف قرمز</button>',
+    '<button class="btn=blue-8 bg=none t-color=blue-8 border=1px|solid|blue-8">شفاف آبی</button>'
+    '<button class="btn=red-14 bg=none t-color=red-14 border=1px|solid|red-14">شفاف قرمز</button>',
 )}
 
 {h2("link", "دکمه به شکل لینک")}
@@ -3502,45 +3604,76 @@ def page_buttons():
 {callout("tip", "دکمه‌ها به‌صورت خودکار حالت <code>hover</code>، <code>active</code>، <code>focus-visible</code> و <code>disabled</code> دارند؛ لازم نیست خودتان بنویسید.")}
 
 {h2("glass", "دکمه‌ی شیشه‌ای (btn-glass)")}
-<p>نسخه‌ی شیشه‌ای همان سه اندازه را دارد، اما پس‌زمینه‌ی نیمه‌شفاف،
-<code>backdrop-filter</code> و سایه‌ی نرم دارد. برای دیدن جلوه‌ی شیشه، آن را روی
-تصویر یا پس‌زمینه‌ی رنگی بگذارید:</p>
+<p>نسخه‌ی شیشه‌ای همان ساختار دکمه‌ی عادی را دارد (padding، radius، shadow،
+focus و disabled) و فقط پس‌زمینه‌اش شیشه‌ای می‌شود. حاشیه به رنگ انتخاب‌شده و
+متن با رنگ تم است. <code>btn-glass</code> بدون عدد پس‌زمینه‌ی شفاف و بدون بلور
+دارد؛ با افزودن سطح <code>1</code> تا <code>10</code> بلور
+(<code>level * 0.35px</code>) و اشباع (<code>100% + level * 10%</code>) بالا
+می‌رود و یک تینت خیلی کم از رنگ روی پس‌زمینه می‌نشیند:</p>
 {table(
-    ["کلاس", "padding", "font-size", "radius"],
+    ["کلاس", "بلور", "اشباع"],
     [
-        [c("btn-glass-sm"), c("0.35em 0.8em"), c("0.85rem"), c("0.45rem")],
-        [c("btn-glass"), c("0.55em 1.15em"), c("0.95rem"), c("0.55rem")],
-        [c("btn-glass-lg"), c("0.75em 1.5em"), c("1.1rem"), c("0.65rem")],
+        [c("btn-glass"), "بدون بلور", "—"],
+        [c("btn-glass-1"), c("blur(0.35px)"), c("saturate(110%)")],
+        [c("btn-glass-5"), c("blur(1.75px)"), c("saturate(150%)")],
+        [c("btn-glass-10"), c("blur(3.5px)"), c("saturate(200%)")],
     ],
 )}
 {ex(
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">\n'
-    '  <button class="btn-glass-sm=blue-4">Glass small</button>\n'
-    '  <button class="btn-glass=blue-4">Glass</button>\n'
-    '  <button class="btn-glass-lg=blue-4">Glass large</button>\n'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">\n'
+    '  <button class="btn-glass=blue-4">Outline glass</button>\n'
+    '  <button class="btn-glass-3=blue-4">Glass 3</button>\n'
+    '  <button class="btn-glass-8=blue-4">Glass 8</button>\n'
     '</div>',
-    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">'
-    '<button class="btn-glass-sm=blue-4">Glass small</button>'
-    '<button class="btn-glass=blue-4">Glass</button>'
-    '<button class="btn-glass-lg=blue-4">Glass large</button>'
+    '<div class="bg-img-url=pattern.svg bg-img-size=cover bg-img-pos=center p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">'
+    '<button class="btn-glass=blue-4">Outline glass</button>'
+    '<button class="btn-glass-3=blue-4">Glass 3</button>'
+    '<button class="btn-glass-8=blue-4">Glass 8</button>'
     '</div>',
 )}
 <p>رنگ‌های دیگر:</p>
 {ex(
-    '<div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">\n'
-    '  <button class="btn-glass=slate-2">روشن</button>\n'
-    '  <button class="btn-glass=teal-4">فیروزه‌ای</button>\n'
-    '  <button class="btn-glass=orange-4">نارنجی</button>\n'
-    '  <button class="btn-glass=red-4">قرمز</button>\n'
+    '<div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">\n'
+    '  <button class="btn-glass-5=slate-2">روشن</button>\n'
+    '  <button class="btn-glass-5=teal-4">فیروزه‌ای</button>\n'
+    '  <button class="btn-glass-5=orange-4">نارنجی</button>\n'
+    '  <button class="btn-glass-5=red-4">قرمز</button>\n'
     '</div>',
-    '<div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px radius=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">'
-    '<button class="btn-glass=slate-2">روشن</button>'
-    '<button class="btn-glass=teal-4">فیروزه‌ای</button>'
-    '<button class="btn-glass=orange-4">نارنجی</button>'
-    '<button class="btn-glass=red-4">قرمز</button>'
+    '<div class="bg-gradient=linear|135deg|violet-8|pink-10 p=24px br=14px d=flex flex-wrap=wrap flex-gap=12px flex-items=center">'
+    '<button class="btn-glass-5=slate-2">روشن</button>'
+    '<button class="btn-glass-5=teal-4">فیروزه‌ای</button>'
+    '<button class="btn-glass-5=orange-4">نارنجی</button>'
+    '<button class="btn-glass-5=red-4">قرمز</button>'
     '</div>',
 )}
-{callout("info", "در حالت <code>hover</code> پس‌زمینه کمی پررنگ‌تر و بلور بیشتر می‌شود؛ رنگ متن ثابت می‌ماند. حالت‌های <code>active</code>، <code>focus-visible</code> و <code>disabled</code> هم مثل دکمه‌های معمولی هستند.")}
+{callout("info", "در حالت <code>hover</code> یک تینت خیلی کم از رنگ به پس‌زمینه اضافه می‌شود و رنگ متن به همان رنگ انتخاب‌شده تغییر می‌کند. حالت‌های <code>active</code>، <code>focus-visible</code> و <code>disabled</code> هم مثل دکمه‌های معمولی هستند.")}
+
+{h2("neu", "دکمه‌ی نئومورفیک (btn-neu)")}
+<p><code>btn-neu=1..10</code> دکمه‌ی برجسته و <code>btn-neu-inset=1..10</code>
+دکمه‌ی فرورفته می‌سازد. مقدار می‌تواند هر طول CSS هم باشد (مثلاً
+<code>btn-neu=1rem</code>)؛ عدد
+<code>1..10</code> به همان تعداد <code>px</code> تبدیل می‌شود. فاصله، اندازه‌ی
+سایه را کنترل می‌کند (offset برابر فاصله و blur دو برابر آن).
+پس‌زمینه شفاف است تا سطح والد دیده شود و سایه/هایلایت دکمه را مشخص می‌کند.
+رنگ سایه‌ها از توکن‌های تم <code>neu-shadow</code> و <code>neu-highlight</code>
+می‌آید، پس در تم روشن و <code>data-theme="dark"</code> خودکار عوض می‌شوند.</p>
+{ex(
+    '<div class="bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center">\n'
+    '  <button class="btn-neu=3">برجسته</button>\n'
+    '  <button class="btn-neu-inset=3">فرورفته</button>\n'
+    '  <button class="btn-neu=1rem">با rem</button>\n'
+    '  <button class="btn-neu=1">نرم</button>\n'
+    '  <button class="btn-neu=10">عمیق</button>\n'
+    '</div>',
+    '<div class="bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center">'
+    '<button class="btn-neu=3">برجسته</button>'
+    '<button class="btn-neu-inset=3">فرورفته</button>'
+    '<button class="btn-neu=1rem">با rem</button>'
+    '<button class="btn-neu=1">نرم</button>'
+    '<button class="btn-neu=10">عمیق</button>'
+    '</div>',
+)}
+{callout("info", "در حالت <code>hover</code> سایه‌ها فشرده‌تر می‌شوند و حرکت transform وجود ندارد. در حالت <code>active</code> دکمه‌ی برجسته فرورفته می‌شود.")}
 """
     return {
         "slug": "buttons",
@@ -3556,9 +3689,10 @@ def page_buttons():
 # --------------------------------------------------------------------------
 def page_forms():
     body = f"""
-<p>خانواده‌ی فرم با دکمه‌ها هماهنگ است: همان مقیاس اندازه و گوشه‌ی گرد، همان حلقه‌ی
-focus با رنگ accent و همان transition. مقدار هر کلاس، رنگ accent است؛ یعنی می‌توانید
-کلید پالت (<code>pink-10</code>) یا رنگ خام (<code>#ea2d8c</code>) بدهید.</p>
+<p>خانواده‌ی فرم با دکمه‌ها هماهنگ است: بوردر رنگی، سایه‌ی کوچیک، حلقه‌ی
+focus تینت‌دار و اندازه‌گذاری با <code>em</code>. مقدار هر کلاس، رنگ accent است؛
+یعنی می‌توانید کلید پالت (<code>pink-10</code>) یا رنگ خام
+(<code>#ea2d8c</code>) بدهید.</p>
 
 {h2("classes", "یوتیلیتی‌های فرم")}
 {table(
@@ -3575,17 +3709,15 @@ focus با رنگ accent و همان transition. مقدار هر کلاس، رن
         [c("input-color"), "ورودی رنگ"],
     ],
 )}
-{callout("info", "هر یوتیلیتی پسوند سایز می‌گیرد: <code>-sm</code>، بدون پسوند (نرمال) و <code>-lg</code>. مثلاً <code>input-text-sm</code>، <code>input-text</code>، <code>input-text-lg</code>.")}
+{callout("info", "اندازه‌ی همه‌ی کنترل‌ها با <code>input-&lt;kind&gt;-size=&lt;length&gt;</code> تنظیم می‌شود؛ پیش‌فرض <code>1rem</code> است. مثلاً <code>input-text-size=1.2rem</code> یا <code>input-select-size=14px</code>.")}
 
 {h2("text", "ورودی متنی (input-text)")}
 {ex(
-    '<input type="text" class="input-text-sm=blue-8" placeholder="کوچک">\n'
     '<input type="text" class="input-text=blue-8" placeholder="معمولی">\n'
-    '<input type="text" class="input-text-lg=blue-8" placeholder="بزرگ">',
+    '<input type="text" class="input-text=blue-8 input-text-size=1.2rem" placeholder="بزرگ">',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center">'
-    '<input type="text" class="input-text-sm=blue-8" placeholder="کوچک">'
     '<input type="text" class="input-text=blue-8" placeholder="معمولی">'
-    '<input type="text" class="input-text-lg=blue-8" placeholder="بزرگ">'
+    '<input type="text" class="input-text=blue-8 input-text-size=1.2rem" placeholder="بزرگ">'
     '</div>',
 )}
 <p>روی عنصر کلیک کنید تا حلقه‌ی focus را ببینید:</p>
@@ -3618,6 +3750,10 @@ focus با رنگ accent و همان transition. مقدار هر کلاس، رن
 )}
 
 {h2("select", "انتخاب (input-select)")}
+<p>منوی بازشونده‌ی سلکت، آپشن‌ها و گروه‌ها هم استایل می‌گیرند
+(<code>::picker(select)</code>، <code>option</code>، <code>option:checked</code>
+و <code>optgroup</code>)؛ در حالت عادی با رنگ accent و در حالت شیشه‌ای/نئو با
+رنگ‌های سطح تم.</p>
 {ex(
     '<select class="input-select=green-10">\n'
     '  <option>گزینه‌ی اول</option>\n'
@@ -3691,44 +3827,94 @@ focus با رنگ accent و همان transition. مقدار هر کلاس، رن
     '<input type="color" class="input-color=pink-10" value="#ea2d8c">',
 )}
 
-{h2("sizes", "اندازه‌ها کنار هم")}
+{h2("glass", "واریانت شیشه‌ای")}
+<p>هر کنترل <code>input-&lt;kind&gt;-glass=&lt;color&gt;</code> دارد (بدون بلور و
+با پس‌زمینه‌ی شفاف) و سطوح <code>1</code> تا <code>10</code> برای بلور و تینت
+رنگ:</p>
 {ex(
-    '<input type="text" class="input-text-sm=teal-10" placeholder="small">\n'
-    '<input type="text" class="input-text=teal-10" placeholder="normal">\n'
-    '<input type="text" class="input-text-lg=teal-10" placeholder="large">',
+    '<input type="text" class="input-text-glass=pink" placeholder="بدون بلور">\n'
+    '<input type="text" class="input-text-glass-5=pink" placeholder="بلور ۵">\n'
+    '<select class="input-select-glass-5=violet-10"><option>select شیشه‌ای</option></select>',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center">'
-    '<input type="text" class="input-text-sm=teal-10" placeholder="small">'
-    '<input type="text" class="input-text=teal-10" placeholder="normal">'
-    '<input type="text" class="input-text-lg=teal-10" placeholder="large">'
+    '<input type="text" class="input-text-glass=pink" placeholder="بدون بلور">'
+    '<input type="text" class="input-text-glass-5=pink" placeholder="بلور ۵">'
+    '<select class="input-select-glass-5=violet-10"><option>select شیشه‌ای</option></select>'
     '</div>',
 )}
-<p>همه‌ی کنترل‌ها پسوند <code>-sm</code> و <code>-lg</code> را می‌پذیرند؛ مثلاً
-<code>input-select-sm</code> و <code>input-select-lg</code>:</p>
+
+{h2("neu", "واریانت نئومورفیک")}
+<p><code>input-&lt;kind&gt;-neu=1..10</code> (یا هر طول CSS مثل
+<code>1rem</code>) برجسته و <code>-neu-inset</code> فرورفته است. پس‌زمینه شفاف
+است و سایه/هایلایت از توکن‌های تم می‌آید؛ برجسته در فوکوس inset می‌شود و inset
+در فوکوس سایه‌های پررنگ‌تر می‌گیرد. در حالت نئو، انتخاب‌شدن چک‌باکس، رادیو و
+سوییچ رنگ اضافه نمی‌کند؛ فقط حالت سایه بین برجسته و فرورفته جابه‌جا می‌شود
+(برجسته ← فرورفته و فرورفته ← برجسته). دستگیره‌ی سوییچ مثل قبل جابه‌جا می‌شود.</p>
 {ex(
-    '<select class="input-select-sm=violet-10"><option>small</option></select>\n'
-    '<select class="input-select=violet-10"><option>normal</option></select>\n'
-    '<select class="input-select-lg=violet-10"><option>large</option></select>',
+    '<div class="bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center">\n'
+    '  <input type="text" class="input-text-neu=3" placeholder="برجسته">\n'
+    '  <input type="text" class="input-text-neu-inset=3" placeholder="فرورفته">\n'
+    '  <select class="input-select-neu=1rem"><option>select نئو</option></select>\n'
+    '  <label class="d=inline-flex flex-items=center flex-gap=8px m=0">\n'
+    '    <input type="radio" name="neu-r" class="input-radio-neu=3" checked> رادیو\n'
+    '  </label>\n'
+    '  <label class="d=inline-flex flex-items=center flex-gap=8px m=0">\n'
+    '    <input type="checkbox" class="input-check-neu=3" checked> چک‌باکس\n'
+    '  </label>\n'
+    '  <label class="d=inline-flex flex-items=center flex-gap=8px m=0">\n'
+    '    <input type="checkbox" class="input-switch-neu=3" checked> سوییچ\n'
+    '  </label>\n'
+    '</div>',
+    '<div class="bg=surface p=24px br=14px d=flex flex-wrap=wrap flex-gap=16px flex-items=center">'
+    '<input type="text" class="input-text-neu=3" placeholder="برجسته">'
+    '<input type="text" class="input-text-neu-inset=3" placeholder="فرورفته">'
+    '<select class="input-select-neu=1rem"><option>select نئو</option></select>'
+    '<label class="d=inline-flex flex-items=center flex-gap=8px m=0">'
+    '<input type="radio" name="neu-r" class="input-radio-neu=3" checked> رادیو</label>'
+    '<label class="d=inline-flex flex-items=center flex-gap=8px m=0">'
+    '<input type="checkbox" class="input-check-neu=3" checked> چک‌باکس</label>'
+    '<label class="d=inline-flex flex-items=center flex-gap=8px m=0">'
+    '<input type="checkbox" class="input-switch-neu=3" checked> سوییچ</label>'
+    '</div>',
+)}
+
+{h2("sizes", "اندازه‌ها کنار هم")}
+{ex(
+    '<input type="text" class="input-text=teal-10 input-text-size=0.85rem" placeholder="small">\n'
+    '<input type="text" class="input-text=teal-10" placeholder="normal">\n'
+    '<input type="text" class="input-text=teal-10 input-text-size=1.2rem" placeholder="large">',
     '<div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center">'
-    '<select class="input-select-sm=violet-10"><option>small</option></select>'
+    '<input type="text" class="input-text=teal-10 input-text-size=0.85rem" placeholder="small">'
+    '<input type="text" class="input-text=teal-10" placeholder="normal">'
+    '<input type="text" class="input-text=teal-10 input-text-size=1.2rem" placeholder="large">'
+    '</div>',
+)}
+<p>همه‌ی کنترل‌ها یوتیلیتی <code>input-&lt;kind&gt;-size</code> دارند؛ مثلاً
+<code>input-select-size</code> و <code>input-check-size</code>:</p>
+{ex(
+    '<select class="input-select=violet-10 input-select-size=0.85rem"><option>small</option></select>\n'
+    '<select class="input-select=violet-10"><option>normal</option></select>\n'
+    '<select class="input-select=violet-10 input-select-size=1.2rem"><option>large</option></select>',
+    '<div class="d=flex flex-wrap=wrap flex-gap=10px flex-items=center">'
+    '<select class="input-select=violet-10 input-select-size=0.85rem"><option>small</option></select>'
     '<select class="input-select=violet-10"><option>normal</option></select>'
-    '<select class="input-select-lg=violet-10"><option>large</option></select>'
+    '<select class="input-select=violet-10 input-select-size=1.2rem"><option>large</option></select>'
     '</div>',
 )}
 {table(
-    ["کنترل", "small", "normal", "large"],
+    ["کنترل", "یوتیلیتی سایز"],
     [
-        [c("text"), c("input-text-sm"), c("input-text"), c("input-text-lg")],
-        [c("area"), c("input-area-sm"), c("input-area"), c("input-area-lg")],
-        [c("select"), c("input-select-sm"), c("input-select"), c("input-select-lg")],
-        [c("check"), c("input-check-sm"), c("input-check"), c("input-check-lg")],
-        [c("radio"), c("input-radio-sm"), c("input-radio"), c("input-radio-lg")],
-        [c("switch"), c("input-switch-sm"), c("input-switch"), c("input-switch-lg")],
-        [c("range"), c("input-range-sm"), c("input-range"), c("input-range-lg")],
-        [c("file"), c("input-file-sm"), c("input-file"), c("input-file-lg")],
-        [c("color"), c("input-color-sm"), c("input-color"), c("input-color-lg")],
+        [c("t"), c("input-text-size")],
+        [c("area"), c("input-area-size")],
+        [c("select"), c("input-select-size")],
+        [c("check"), c("input-check-size")],
+        [c("radio"), c("input-radio-size")],
+        [c("switch"), c("input-switch-size")],
+        [c("range"), c("input-range-size")],
+        [c("file"), c("input-file-size")],
+        [c("color"), c("input-color-size")],
     ],
 )}
-{callout("tip", "همه‌ی کنترل‌ها حالت‌های <code>:focus</code>، <code>:disabled</code>، <code>::placeholder</code> و (برای چک‌باکس و سوییچ) <code>:checked</code> را خودکار دارند. رنگ accent روی حلقه‌ی focus و عناصر انتخاب‌شده اثر می‌گذارد.")}
+{callout("tip", "همه‌ی کنترل‌ها حالت‌های <code>:focus</code>، <code>:disabled</code>، <code>::placeholder</code> و (برای چک‌باکس و سوییچ) <code>:checked</code> را خودکار دارند. رنگ accent روی بوردر، حلقه‌ی focus و عناصر انتخاب‌شده اثر می‌گذارد.")}
 """
     return {
         "slug": "forms",
@@ -3762,12 +3948,12 @@ def page_dividers():
 
 {h2("y", "خط افقی بین ردیف‌ها (divide)")}
 {ex(
-    '<div class="divide=1px|slate-6 bg=#fff radius=8px overflow=hidden">\n'
+    '<div class="divide=1px|slate-6 bg=#fff br=8px overflow=hidden">\n'
     '  <div class="p=12px">ردیف اول</div>\n'
     '  <div class="p=12px">ردیف دوم</div>\n'
     '  <div class="p=12px">ردیف سوم</div>\n'
     '</div>',
-    '<div class="divide=1px|slate-6 bg=#fff radius=8px overflow=hidden">'
+    '<div class="divide=1px|slate-6 bg=#fff br=8px overflow=hidden">'
     '<div class="p=12px">ردیف اول</div>'
     '<div class="p=12px">ردیف دوم</div>'
     '<div class="p=12px">ردیف سوم</div>'
@@ -3776,12 +3962,12 @@ def page_dividers():
 
 {h2("x", "خط عمودی بین ستون‌ها (divide-x)")}
 {ex(
-    '<div class="divide-x=1px|slate-6 d=flex bg=#fff radius=8px overflow=hidden">\n'
+    '<div class="divide-x=1px|slate-6 d=flex bg=#fff br=8px overflow=hidden">\n'
     '  <div class="p=12px flex-grow=1">ستون ۱</div>\n'
     '  <div class="p=12px flex-grow=1">ستون ۲</div>\n'
     '  <div class="p=12px flex-grow=1">ستون ۳</div>\n'
     '</div>',
-    '<div class="divide-x=1px|slate-6 d=flex bg=#fff radius=8px overflow=hidden">'
+    '<div class="divide-x=1px|slate-6 d=flex bg=#fff br=8px overflow=hidden">'
     '<div class="p=12px flex-grow=1">ستون ۱</div>'
     '<div class="p=12px flex-grow=1">ستون ۲</div>'
     '<div class="p=12px flex-grow=1">ستون ۳</div>'
@@ -3794,22 +3980,22 @@ def page_dividers():
 <code>ضخامت|رنگ</code> است:</p>
 {ex(
     '<div class="d=flex flex-gap=14px flex-wrap=wrap">\n'
-    '  <div class="ring=2px|blue-5 bg=#fff p=12px radius=8px">ring=2px</div>\n'
-    '  <div class="ring=4px|pink-8 bg=#fff p=12px radius=8px">ring=4px</div>\n'
-    '  <div class="ring=3px|green-8 bg=#fff p=12px radius=8px">ring سبز</div>\n'
+    '  <div class="ring=2px|blue-5 bg=#fff p=12px br=8px">ring=2px</div>\n'
+    '  <div class="ring=4px|pink-8 bg=#fff p=12px br=8px">ring=4px</div>\n'
+    '  <div class="ring=3px|green-8 bg=#fff p=12px br=8px">ring سبز</div>\n'
     '</div>',
     '<div class="d=flex flex-gap=14px flex-wrap=wrap">'
-    '<div class="ring=2px|blue-5 bg=#fff p=12px radius=8px">ring=2px</div>'
-    '<div class="ring=4px|pink-8 bg=#fff p=12px radius=8px">ring=4px</div>'
-    '<div class="ring=3px|green-8 bg=#fff p=12px radius=8px">ring سبز</div>'
+    '<div class="ring=2px|blue-5 bg=#fff p=12px br=8px">ring=2px</div>'
+    '<div class="ring=4px|pink-8 bg=#fff p=12px br=8px">ring=4px</div>'
+    '<div class="ring=3px|green-8 bg=#fff p=12px br=8px">ring سبز</div>'
     '</div>',
 )}
 <p>برای ترکیب قطعی، <code>ring-width</code> و <code>ring-color</code> را جدا بدهید:</p>
 {ex(
-    '<div class="ring-width=3px ring-color=violet-8 bg=#fff p=12px radius=8px">ring-width + ring-color</div>',
-    '<div class="ring-width=3px ring-color=violet-8 bg=#fff p=12px radius=8px">ring-width + ring-color</div>',
+    '<div class="ring-width=3px ring-color=violet-8 bg=#fff p=12px br=8px">ring-width + ring-color</div>',
+    '<div class="ring-width=3px ring-color=violet-8 bg=#fff p=12px br=8px">ring-width + ring-color</div>',
 )}
-{callout("warn", "<code>ring</code> از <code>box-shadow</code> استفاده می‌کند؛ اگر بعداً <code>shadow</code> یا <code>ring</code> دیگری بدهید، قبلی را بازنویسی می‌کند.")}
+{callout("warn", "<code>ring</code> از <code>box-shadow</code> استفاده می‌کند؛ اگر بعداً <code>sh</code> یا <code>ring</code> دیگری بدهید، قبلی را بازنویسی می‌کند.")}
 """
     return {
         "slug": "dividers",
@@ -3845,17 +4031,17 @@ def page_tables():
 <code>auto</code> (پیش‌فرض) بر اساس محتوا. <code>border-collapse=collapse</code>
 حاشیه‌های مجاور را یکی می‌کند:</p>
 {ex(
-    '<table class="d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff radius=8px overflow=hidden">\n'
+    '<table class="d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff br=8px overflow=hidden">\n'
     '  <thead class="bg=slate-2">\n'
-    '    <tr><th class="p=8px text-align=right">نام</th><th class="p=8px text-align=right">تعداد</th></tr>\n'
+    '    <tr><th class="p=8px t-align=right">نام</th><th class="p=8px t-align=right">تعداد</th></tr>\n'
     '  </thead>\n'
     '  <tbody>\n'
     '    <tr><td class="p=8px border=1px|solid|slate-4">سیب</td><td class="p=8px border=1px|solid|slate-4">۳</td></tr>\n'
     '    <tr><td class="p=8px border=1px|solid|slate-4">موز</td><td class="p=8px border=1px|solid|slate-4">۵</td></tr>\n'
     '  </tbody>\n'
     '</table>',
-    '<table class="d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff radius=8px overflow=hidden">'
-    '<thead class="bg=slate-2"><tr><th class="p=8px text-align=right">نام</th><th class="p=8px text-align=right">تعداد</th></tr></thead>'
+    '<table class="d=table w=100% border-collapse=collapse table-layout=fixed bg=#fff br=8px overflow=hidden">'
+    '<thead class="bg=slate-2"><tr><th class="p=8px t-align=right">نام</th><th class="p=8px t-align=right">تعداد</th></tr></thead>'
     '<tbody>'
     '<tr><td class="p=8px border=1px|solid|slate-4">سیب</td><td class="p=8px border=1px|solid|slate-4">۳</td></tr>'
     '<tr><td class="p=8px border=1px|solid|slate-4">موز</td><td class="p=8px border=1px|solid|slate-4">۵</td></tr>'
@@ -3867,12 +4053,12 @@ def page_tables():
 فاصله‌ی افقی و عمودی خانه‌ها را تعیین می‌کند:</p>
 {ex(
     '<table class="d=table border-collapse=separate border-spacing=0|8px">\n'
-    '  <tr><td class="bg=sky-3 p=8px radius=4px">A</td><td class="bg=sky-3 p=8px radius=4px">B</td></tr>\n'
-    '  <tr><td class="bg=sky-5 p=8px radius=4px">C</td><td class="bg=sky-5 p=8px radius=4px">D</td></tr>\n'
+    '  <tr><td class="bg=sky-3 p=8px br=4px">A</td><td class="bg=sky-3 p=8px br=4px">B</td></tr>\n'
+    '  <tr><td class="bg=sky-5 p=8px br=4px">C</td><td class="bg=sky-5 p=8px br=4px">D</td></tr>\n'
     '</table>',
     '<table class="d=table border-collapse=separate border-spacing=0|8px">'
-    '<tr><td class="bg=sky-3 p=8px radius=4px">A</td><td class="bg=sky-3 p=8px radius=4px">B</td></tr>'
-    '<tr><td class="bg=sky-5 p=8px radius=4px">C</td><td class="bg=sky-5 p=8px radius=4px">D</td></tr>'
+    '<tr><td class="bg=sky-3 p=8px br=4px">A</td><td class="bg=sky-3 p=8px br=4px">B</td></tr>'
+    '<tr><td class="bg=sky-5 p=8px br=4px">C</td><td class="bg=sky-5 p=8px br=4px">D</td></tr>'
     '</table>',
 )}
 
@@ -3881,11 +4067,11 @@ def page_tables():
 <code>empty-cells=hide</code> خانه‌های خالی را پنهان می‌کند:</p>
 {ex(
     '<table class="d=table border-collapse=collapse caption-side=bottom">\n'
-    '  <caption class="p=6px text-color=slate-10">عنوان پایین جدول</caption>\n'
+    '  <caption class="p=6px t-color=slate-10">عنوان پایین جدول</caption>\n'
     '  <tr><td class="border=1px|solid|slate-4 p=8px">A</td><td class="border=1px|solid|slate-4 p=8px"></td></tr>\n'
     '</table>',
     '<table class="d=table border-collapse=collapse caption-side=bottom">'
-    '<caption class="p=6px text-color=slate-10">عنوان پایین جدول</caption>'
+    '<caption class="p=6px t-color=slate-10">عنوان پایین جدول</caption>'
     '<tr><td class="border=1px|solid|slate-4 p=8px">A</td><td class="border=1px|solid|slate-4 p=8px"></td></tr>'
     '</table>',
 )}
@@ -3911,7 +4097,7 @@ def page_variants():
 <strong>دونقطه</strong> می‌نویسید:</p>
 {ex(
     "[variant:]utility=value",
-    "<p style='margin:0;color:#495057'>مثلاً <code>hover:bg=red-5</code> یا <code>sm:text-size=40px</code>.</p>",
+    "<p style='margin:0;color:#495057'>مثلاً <code>hover:bg=red-5</code> یا <code>sm:t-size=40px</code>.</p>",
     lang="SYNTAX",
     plain=True,
 )}
@@ -3932,35 +4118,137 @@ def page_variants():
     ],
 )}
 {ex(
-    '<button class="bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9">روی من برو</button>',
-    '<button class="bg=blue-6 text=#fff border=none px=18px py=10px radius=8px hover:bg=blue-9">روی من برو</button>',
+    '<button class="bg=blue-6 t=#fff border=none px=18px py=10px br=8px hover:bg=blue-9">روی من برو</button>',
+    '<button class="bg=blue-6 t=#fff border=none px=18px py=10px br=8px hover:bg=blue-9">روی من برو</button>',
 )}
 {h2("breakpoints", "بریک‌پوینت‌ها")}
-<p>این پیشوندها کلاس را داخل یک media query می‌گذارند؛ یعنی از آن عرض به بالا فعال می‌شوند:</p>
+<p>بریک‌پوینت‌ها همان نام و عرض توکن‌های <code>container=</code> هستند:
+<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ws</code>، <code>ul</code> و
+<code>uw</code>. هر بریک‌پوینت یک «باند» دارد؛ یعنی بازه‌ای از عرض صفحه که از
+شروع آن بریک‌پوینت تا یک پیکسل قبل از بریک‌پوینت بعدی ادامه دارد:</p>
 {table(
-    ["پیشوند", "حداقل عرض"],
+    ["نام", "شروع", "باند دقیق"],
     [
-        [c("sm:"), "640px"],
-        [c("md:"), "768px"],
-        [c("lg:"), "1024px"],
-        [c("ws:"), "1280px"],
-        [c("ul:"), "1536px"],
-        [c("uw:"), "1920px"],
+        [c("sm"), "640px", "640px – 767.98px"],
+        [c("md"), "768px", "768px – 1023.98px"],
+        [c("lg"), "1024px", "1024px – 1279.98px"],
+        [c("ws"), "1280px", "1280px – 1535.98px"],
+        [c("ul"), "1536px", "1536px – 1919.98px"],
+        [c("uw"), "1920px", "1920px و بالاتر"],
     ],
 )}
-<p>نام‌های قدیمی <code>xl:</code> (1280px)، <code>2k:</code> (1920px) و
-<code>4k:</code> (2560px) هنوز به‌عنوان نام مستعار کار می‌کنند.</p>
-{callout("info", "این پیشوندها همان نام و عرض توکن‌های <code>container=</code> هستند (<code>sm</code>، <code>md</code>، <code>lg</code>، <code>ws</code>، <code>ul</code>، <code>uw</code>). پیشوند، قاعده را در media query می‌گذارد؛ توکن container عرض حداکثر تعیین می‌کند. جزئیات در <a href='containers.html'>کانتینر</a>.")}
+<p>برای هدف‌گیری هر بریک‌پوینت سه شکل داریم:</p>
+{table(
+    ["شکل", "معنی", "media query تولیدشده"],
+    [
+        [c("sm:"), "از <code>sm</code> به بالا", c("@media (min-width:640px)")],
+        [c("max-sm:"), "تا <code>sm</code> و پایین‌تر", c("@media (max-width:640px)")],
+        [c("at-sm:"), "فقط باند <code>sm</code>", c("@media (min-width:640px) and (max-width:767.98px)")],
+    ],
+)}
+<p><code>at-&lt;name&gt;</code> بریک‌پوینت بعدی را به‌عنوان سقف خودش برمی‌دارد.
+برای آخرین بریک‌پوینت یعنی <code>at-uw</code> سقفی وجود ندارد و به
+<code>@media (min-width:1920px)</code> تبدیل می‌شود. تنها نام‌های مجاز
+بریک‌پوینت همان شش نام <code>sm</code>، <code>md</code>، <code>lg</code>،
+<code>ws</code>، <code>ul</code> و <code>uw</code> هستند.</p>
+{callout("info", "سقف باندها <code>0.02px</code> کمتر از بریک‌پوینت بعدی است (<code>767.98px</code> به‌جای <code>768px</code>) تا پیکسل‌های اعشاری دستگاه هرگز دو باند مجاور را هم‌زمان فعال نکنند. این کار با <code>min-width</code>/<code>max-width</code> کلاسیک انجام می‌شود، نه سینتکس بازه‌ای CSS، تا در مرورگرهای قدیمی‌تر هم کار کند.")}
+<p>باندهای <code>at-*</code> از هم جدا هستند؛ یعنی <code>at-sm</code>،
+<code>at-md</code> و <code>at-lg</code> هیچ‌وقت روی هم نمی‌افتند. این مثال
+دقیقاً یک متن را در هر باند نشان می‌دهد:</p>
+{ex(
+    'x.p("sm", Class="d=none at-sm:d=block")   # فقط 640–767.98\n'
+    'x.p("md", Class="d=none at-md:d=block")   # فقط 768–1023.98\n'
+    'x.p("lg", Class="d=none at-lg:d=block")   # فقط 1024–1279.98',
+    '<p class="d=none at-sm:d=block m=0">sm</p>'
+    '<p class="d=none at-md:d=block m=0">md</p>'
+    '<p class="d=none at-lg:d=block m=0">lg</p>',
+    lang="PYTHON",
+)}
 <p>با <code>max-</code> می‌توانید برعکس عمل کنید؛ یعنی از آن عرض به <em>پایین</em> فعال شود:</p>
 {ex(
-    '<div class="bg=blue-2 max-md:bg=red-3 p=12px radius=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div>',
-    '<div class="bg=blue-2 max-md:bg=red-3 p=12px radius=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div>',
+    '<div class="bg=blue-2 max-md:bg=red-3 p=12px br=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div>',
+    '<div class="bg=blue-2 max-md:bg=red-3 p=12px br=6px">از عرض ۷۶۸px به بالا آبی، پایین‌تر قرمز</div>',
 )}
 {ex(
-    '<p class="text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p>',
-    '<p class="text-size=16px sm:text-size=24px md:text-size=32px lg:text-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p>',
+    '<p class="t-size=16px sm:t-size=24px md:t-size=32px lg:t-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p>',
+    '<p class="t-size=16px sm:t-size=24px md:t-size=32px lg:t-size=40px m=0">اندازه‌ی من با عرض صفحه تغییر می‌کند</p>',
 )}
 {callout("info", "پنجره‌ی مرورگر را کوچک و بزرگ کنید تا اثر <code>sm</code>، <code>md</code> و <code>lg</code> را ببینید.")}
+{h2("media-order", "ترتیب خروجی media queryها")}
+<p>ترتیب قواعد در CSS مهم است؛ چون قاعده‌ی بعدی روی قاعده‌ی قبلی می‌نشیند.
+QuickDesign ترتیب خروجی را قطعی و مستقل از ترتیب نوشتن کلاس‌ها می‌کند:</p>
+<ol>
+  <li>قواعد پایه‌ی کامپوننت‌ها قبل از utilityها می‌آیند تا utility همیشه روی
+  پیش‌فرض کامپوننت را بازنویسی کند.</li>
+  <li>در هر لایه، قواعد بدون media قبل از قواعد داخل media می‌آیند.</li>
+  <li>قواعد داخل media این‌طور مرتب می‌شوند:
+    <ul>
+      <li><code>min-width</code> صعودی: <code>sm</code> ← <code>md</code> ←
+      <code>lg</code> ← <code>ws</code> ← <code>ul</code> ← <code>uw</code>؛
+      پس <code>md:</code> در عرض ۷۶۸px به بالا روی <code>sm:</code> می‌نشیند.</li>
+      <li><code>max-width</code> نزولی: <code>max-uw</code> ← ... ←
+      <code>max-md</code> ← <code>max-sm</code>؛ پس در عرض‌های کوچک،
+      <code>max-sm:</code> روی <code>max-md:</code> می‌نشیند.</li>
+      <li>باندهای <code>at-*</code> صعودی: <code>at-sm</code> ← <code>at-md</code>
+      ← ... ← <code>at-ul</code>. (<code>at-uw</code> سقف ندارد و مثل یک
+      <code>min-width</code> ساده منتشر می‌شود.)</li>
+      <li>سایر mediaها مثل <code>print</code> و <code>motion-reduce</code> در
+      انتها و به ترتیب منبع می‌آیند.</li>
+    </ul>
+  </li>
+</ol>
+<p>نتیجه این است که این دو خط خروجی یکسان و درست می‌دهند، هرچند ترتیب
+نوشتن‌شان فرق دارد:</p>
+{ex(
+    'Class="sm:d=block d=none"   # .d=none اول، media دوم ← درست\n'
+    'Class="d=none sm:d=block"   # همان ترتیب خروجی',
+    '<div class="d=none sm:d=block bg=slate-2 p=10px br=6px">از sm به بالا دیده می‌شوم</div>',
+    lang="PYTHON",
+)}
+{callout("info", "چون <code>at-*</code> بعد از <code>sm:</code> و <code>max-*:</code> می‌آید، اگر یک باند <code>at-*</code> با آن‌ها روی یک ویژگی هم‌پوشانی داشته باشد، باند <code>at-*</code> برنده می‌شود.")}
+{h2("response-scale", "مقیاس واکنش‌گرا (response-scale)")}
+<p>اگر بخواهید همه‌ی اندازه‌ها با عرض صفحه کوچک و بزرگ شوند، لازم نیست برای
+هر ویژگی در هر بریک‌پوینت کلاس جدا بنویسید. کافی است یک بار روی والد بگذارید:</p>
+{ex(
+    'x.nav(Class="response-scale=0.6|md:0.7|lg:0.8|ws:0.9|ul:1 p=1rem gap=1rem")',
+    '<div class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 p=1rem gap=1rem bg=slate-2 br=8px">'
+    '<span class="t-size=1rem">متن و فاصله‌ها با عرض صفحه مقیاس می‌شوند</span>'
+    '</div>',
+    lang="PYTHON",
+)}
+<p>این کلاس یک متغیر ارث‌بری‌شونده به نام <code>--qd-scale</code> می‌سازد.
+مقدار پایه می‌تواند بدون واریانت باشد (<code>0.6</code>) و بقیه با
+بریک‌پوینت‌ها عوض شوند. واریانت‌های <code>min-width</code> (مثل
+<code>sm:</code>)، <code>max-width</code> (مثل <code>max-sm:</code>) و
+باندهای دقیق (مثل <code>at-sm:</code>) پشتیبانی می‌شوند و ترتیبشان طوری
+است که باریک‌ترین بریک‌پوینتِ مطابق برنده شود. باندهای <code>at-*</code>
+جدا از هم‌اند؛ اگر می‌خواهید زیر <code>sm</code> هم مقیاس داشته باشید،
+یک مقدار پایه‌ی بدون واریانت اضافه کنید:
+<code>0.6|at-sm:0.6|at-md:0.7|at-lg:0.8|at-ws:0.9|at-ul:1</code>.
+فقط طول‌های دارای واحد
+<code>px</code>، <code>pt</code>، <code>pc</code>، <code>rem</code>،
+<code>cm</code>، <code>mm</code> و <code>in</code> مقیاس می‌گیرند؛
+درصدها، واحدهای viewport، <code>em</code>، <code>fr</code>، اعداد خالی،
+کلیدواژه‌ها و رنگ‌ها دست‌نخورده می‌مانند. اگر پروژه هیچ
+<code>response-scale</code> نداشته باشد، خروجی CSS اصلاً تغییر نمی‌کند.</p>
+<p>برای اینکه یک عنصر خاص (و زیرمجموعه‌اش) مقیاس نشود، از
+<code>no-rs=*</code> استفاده کنید:</p>
+{ex(
+    'x.nav(Class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 gap=1rem")\n'
+    '    x.img(src="/static/icon/user.png", Class="w=60px no-rs=*")',
+    '<div class="response-scale=max-sm:0.7|max-md:0.85|max-lg:1 gap=1rem bg=slate-2 p=12px br=8px">'
+    '<span class="t-size=1rem">مقیاس‌شده</span>'
+    '<span class="no-rs=* t-size=1rem ml=1rem">بدون مقیاس</span>'
+    '</div>',
+    lang="PYTHON",
+)}
+<p><code>no-rs</code> مقدار <code>--qd-scale</code> را روی <code>1</code>
+می‌گذارد و چون این متغیر ارث‌بری می‌شود، کل زیرشاخه را از مقیاس خارج
+می‌کند. مقدار قابل‌قبول <code>*</code>، <code>all</code> یا <code>1</code>
+است و می‌توان آن را با واریانت هم به کار برد:
+<code>md:no-rs=*</code> (از <code>md</code> به بالا بدون مقیاس) یا
+<code>max-md:no-rs=*</code> (زیر <code>md</code> بدون مقیاس).</p>
+{callout("info", "توکن‌ها و کامپوننت‌هایی که اندازه‌شان را QuickDesign تعیین می‌کند (مثل <code>btn</code>، <code>input-*</code>، <code>neu</code>، <code>glass</code>، <code>svg-size</code>، <code>circle</code>، سایه‌ها، حاشیه‌ها و <code>hr</code>/<code>vr</code>) هم مقیاس می‌گیرند. متن‌های بدون اندازه‌ی صریح (اندازه‌ی پیش‌فرض مرورگر) مقیاس نمی‌گیرند؛ اگر می‌خواهید مقیاس شوند، <code>t-size=1rem</code> بدهید.")}
 {h2("media", "واریانت‌های مدیا و حالت")}
 <p>علاوه بر بریک‌پوینت، واریانت‌هایی برای تم تاریک، چاپ، کاهش انیمیشن،
 حالت والد/همسایه و دسترس‌پذیری داریم:</p>
@@ -3981,27 +4269,27 @@ def page_variants():
 <p><code>group-hover</code>: روی والد کلاس <code>group</code> بگذارید و روی فرزند
 <code>group-hover:</code> بدهید:</p>
 {ex(
-    '<div class="group bg=slate-2 p=14px radius=8px">\n'
-    '  <div class="bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff">روی والد برو</div>\n'
+    '<div class="group bg=slate-2 p=14px br=8px">\n'
+    '  <div class="bg=blue-3 group-hover:bg=blue-8 p=10px br=6px t=#fff">روی والد برو</div>\n'
     '</div>',
-    '<div class="group bg=slate-2 p=14px radius=8px">'
-    '<div class="bg=blue-3 group-hover:bg=blue-8 p=10px radius=6px text=#fff">روی والد برو</div>'
+    '<div class="group bg=slate-2 p=14px br=8px">'
+    '<div class="bg=blue-3 group-hover:bg=blue-8 p=10px br=6px t=#fff">روی والد برو</div>'
     '</div>',
 )}
 <p><code>peer-checked</code>: یک چک‌باکس با کلاس <code>peer</code> و یک همسایه که با
 انتخاب آن تغییر می‌کند:</p>
 {ex(
     '<input type="checkbox" class="peer">\n'
-    '<div class="bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px">با تیک زدن سبز می‌شوم</div>',
+    '<div class="bg=slate-2 peer-checked:bg=green-5 p=10px br=6px mt=8px">با تیک زدن سبز می‌شوم</div>',
     '<input type="checkbox" class="peer">'
-    '<div class="bg=slate-2 peer-checked:bg=green-5 p=10px radius=6px mt=8px">با تیک زدن سبز می‌شوم</div>',
+    '<div class="bg=slate-2 peer-checked:bg=green-5 p=10px br=6px mt=8px">با تیک زدن سبز می‌شوم</div>',
 )}
 <p><code>aria-*</code> و <code>data-*</code> بر اساس ویژگی‌های HTML فعال می‌شوند:</p>
 {ex(
-    '<div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px">aria-expanded=true</div>\n'
-    '<div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px">data-active</div>',
-    '<div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px radius=6px">aria-expanded=true</div>'
-    '<div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px radius=6px mt=8px">data-active</div>',
+    '<div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px br=6px">aria-expanded=true</div>\n'
+    '<div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px br=6px mt=8px">data-active</div>',
+    '<div aria-expanded="true" class="aria-expanded:bg=red-5 bg=slate-2 p=10px br=6px">aria-expanded=true</div>'
+    '<div data-active class="data-active:bg=blue-5 bg=slate-2 p=10px br=6px mt=8px">data-active</div>',
 )}
 {callout("info", "<code>dark:</code> و <code>light:</code> بر اساس <code>data-theme</code> روی <code>&lt;html&gt;</code> فعال می‌شوند. برای سوییچ دستی، صفحه‌ی <a href='theme.html'>تم روشن/تاریک</a> را ببینید.")}
 
@@ -4017,41 +4305,41 @@ def page_variants():
     ],
 )}
 {ex(
-    '<div class="bg=slate-2 p=10px radius=6px">\n'
-    '  <span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span>\n'
+    '<div class="bg=slate-2 p=10px br=6px">\n'
+    '  <span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:br=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span>\n'
     '</div>',
-    '<div class="bg=slate-2 p=10px radius=6px">'
-    '<span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:radius=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span>'
+    '<div class="bg=slate-2 p=10px br=6px">'
+    '<span class="before:d=inline-block before:w=10px before:h=10px before:bg=red-8 before:br=999px before:mr=8px">نقطه‌ی قرمز قبل از متن</span>'
     '</div>',
 )}
 {ex(
-    '<input type="text" class="input-text=blue-8 placeholder:text-color=slate-8" placeholder="placeholder خاکستری">',
-    '<input type="text" class="input-text=blue-8 placeholder:text-color=slate-8" placeholder="placeholder خاکستری">',
+    '<input type="text" class="input-text=blue-8 placeholder:t-color=slate-8" placeholder="placeholder خاکستری">',
+    '<input type="text" class="input-text=blue-8 placeholder:t-color=slate-8" placeholder="placeholder خاکستری">',
 )}
 {h2("stack", "ترکیب واریانت‌ها")}
 <p>واریانت‌ها را می‌شود روی هم گذاشت. ترتیب منطقی: بریک‌پوینت، بعد حالت:</p>
 {ex(
-    '<div class="bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">\n'
+    '<div class="bg=slate-2 p=16px br=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">\n'
     '  رنگ با اندازه‌ی صفحه و hover عوض می‌شود\n'
     '</div>',
-    '<div class="bg=slate-2 p=16px radius=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">'
+    '<div class="bg=slate-2 p=16px br=8px sm:bg=sky-2 lg:bg=sky-4 hover:bg=sky-6">'
     "رنگ با اندازه‌ی صفحه و hover عوض می‌شود"
     "</div>",
 )}
 {ex(
-    '<a href="#" class="text=blue-8 hover:text=blue-11 focus:text=red-9">لینک با حالت‌های مختلف</a>',
-    '<a href="#" class="text=blue-8 hover:text=blue-11 focus:text=red-9">لینک با حالت‌های مختلف</a>',
+    '<a href="#" class="t=blue-8 hover:t=blue-11 focus:t=red-9">لینک با حالت‌های مختلف</a>',
+    '<a href="#" class="t=blue-8 hover:t=blue-11 focus:t=red-9">لینک با حالت‌های مختلف</a>',
 )}
 {h2("responsive", "مثال واکنش‌گرا")}
 <p>در موبایل هر ستون تمام‌عرض است و از <code>md</code> به بالا هر کدام نصف عرض می‌شوند:</p>
 {ex(
     '<div class="flex=row">\n'
-    '  <div class="col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0">ستون ۱</div>\n'
-    '  <div class="col=12 md:col=6 bg=green-5 p=12px radius=6px">ستون ۲</div>\n'
+    '  <div class="col=12 md:col=6 bg=green-3 p=12px br=6px mb=12px md:mb=0">ستون ۱</div>\n'
+    '  <div class="col=12 md:col=6 bg=green-5 p=12px br=6px">ستون ۲</div>\n'
     '</div>',
     '<div class="flex=row">'
-    '<div class="col=12 md:col=6 bg=green-3 p=12px radius=6px mb=12px md:mb=0">ستون ۱</div>'
-    '<div class="col=12 md:col=6 bg=green-5 p=12px radius=6px">ستون ۲</div>'
+    '<div class="col=12 md:col=6 bg=green-3 p=12px br=6px mb=12px md:mb=0">ستون ۱</div>'
+    '<div class="col=12 md:col=6 bg=green-5 p=12px br=6px">ستون ۲</div>'
     "</div>",
 )}
 """
@@ -4070,15 +4358,15 @@ def page_variants():
 def page_theme():
     def card(theme_class, label):
         return (
-            f'<div class="{theme_class} w=calc(50%_-_8px) bg=bg text-color=fg '
-            'border=1px|solid|line radius=12px p=16px">'
-            f'<p class="text-color=muted m=0 mb=10px text-size=13px text-weight=600">{label}</p>'
-            '<div class="bg=surface border=1px|solid|line radius=10px p=14px">'
-            '<p class="text-color=fg m=0 text-weight=700 text-size=15px">کارت نمونه</p>'
-            '<p class="text-color=muted m=0 mt=6px text-size=13px">متن کم‌رنگ روی سطح</p>'
+            f'<div class="{theme_class} w=calc(50%_-_8px) bg=bg t-color=fg '
+            'border=1px|solid|line br=12px p=16px">'
+            f'<p class="t-color=muted m=0 mb=10px t-size=13px t-weight=600">{label}</p>'
+            '<div class="bg=surface border=1px|solid|line br=10px p=14px">'
+            '<p class="t-color=fg m=0 t-weight=700 t-size=15px">کارت نمونه</p>'
+            '<p class="t-color=muted m=0 mt=6px t-size=13px">متن کم‌رنگ روی سطح</p>'
             "</div>"
-            '<button class="bg=primary text-color=primary-fg border=0 radius=8px '
-            'p=8px|14px mt=12px text-size=14px">دکمه</button>'
+            '<button class="bg=primary t-color=primary-fg border=0 br=8px '
+            'p=8px|14px mt=12px t-size=14px">دکمه</button>'
             "</div>"
         )
 
@@ -4118,17 +4406,16 @@ def page_theme():
         [c("primary-fg"), "متن روی تأکیدی", "slate-1", "slate-1"],
     ],
 )}
-<p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. شکل
-<code>bg=@surface</code> هم برای سازگاری پذیرفته می‌شود. پشت صحنه هر توکن به
-یک متغیر CSS مثل <code>var(--qd-surface)</code> تبدیل می‌شود؛ لازم نیست خودت
-با آن متغیرها کار کنی.</p>
+<p>توکن‌ها را بدون <code>@</code> بنویسید: <code>bg=surface</code>. پشت صحنه
+هر توکن به یک متغیر CSS مثل <code>var(--qd-surface)</code> تبدیل می‌شود؛ لازم
+نیست خودت با آن متغیرها کار کنی.</p>
 
 {h2("example", "همان کلاس، دو نتیجه")}
 <p>دو کارت زیر <strong>کلاس کاملاً یکسان</strong> دارند. فقط ظرفی که داخلش
 هستند تم متفاوتی دارد. ببین چطور رنگ‌ها خودشان عوض می‌شوند:</p>
 {ex(
-    "x.div(Class='bg=surface text-color=fg border=1px|solid|line radius=10px p=14px')\n"
-    "x.button(Class='bg=primary text-color=primary-fg')",
+    "x.div(Class='bg=surface t-color=fg border=1px|solid|line br=10px p=14px')\n"
+    "x.button(Class='bg=primary t-color=primary-fg')",
     demo,
     lang="PYTHON",
     plain=True,
@@ -4141,12 +4428,12 @@ def page_theme():
     ["المنت", "کلاس", "در تم روشن", "در تم تاریک"],
     [
         ["بدنه‌ی صفحه", c("bg=bg"), "slate-1 (روشن)", "slate-20 (تیره)"],
-        ["متن اصلی", c("text-color=fg"), "slate-20 (تیره)", "slate-1 (روشن)"],
+        ["متن اصلی", c("t-color=fg"), "slate-20 (تیره)", "slate-1 (روشن)"],
         ["کارت / پنل", c("bg=surface"), "slate-2", "slate-18"],
         ["لایه‌ی دوم کارت", c("bg=surface-2"), "slate-3", "slate-16"],
-        ["متن کم‌رنگ", c("text-color=muted"), "slate-10", "slate-11"],
+        ["متن کم‌رنگ", c("t-color=muted"), "slate-10", "slate-11"],
         ["حاشیه", c("border=1px|solid|line"), "slate-6", "slate-14"],
-        ["دکمه‌ی تأکیدی", c("bg=primary text-color=primary-fg"), "blue-8 / slate-1", "blue-10 / slate-1"],
+        ["دکمه‌ی تأکیدی", c("bg=primary t-color=primary-fg"), "blue-8 / slate-1", "blue-10 / slate-1"],
     ],
 )}
 
@@ -4190,7 +4477,7 @@ def page_theme():
 <p>گاهی فقط یک المنت باید در تم تاریک فرق کند. با پیشوند <code>dark:</code> یا
 <code>light:</code> همان کلاس را فقط در آن تم اعمال کن:</p>
 {ex(
-    "x.div(Class='bg=blue-3 dark:bg=teal-16 text-color=fg p=16px radius=8px')",
+    "x.div(Class='bg=blue-3 dark:bg=teal-16 t-color=fg p=16px br=8px')",
     "<p style='margin:0;color:#495057'>در تم روشن آبی است؛ در تم تاریک سبزآبی می‌شود. <code>light:</code> هم برعکسش کار می‌کند.</p>",
     lang="PYTHON",
     plain=True,
@@ -4236,13 +4523,15 @@ def page_reference():
     ["سینتکس", "توضیح"],
     [
         [c("bg=red-5"), "رنگ پس‌زمینه از پالت یا رنگ خام."],
-        [c("text-color=navy"), "رنگ متن."],
+        [c("t-color=navy"), "رنگ متن."],
         [c("fill=teal-6"), "رنگ پرکردن SVG."],
         [c("stroke=slate-12"), "رنگ خط SVG."],
+        [c("svg-url= / svg-color="), "آیکون SVG به‌صورت mask با رنگ ارث‌بری‌شونده."],
+        [c("svg-size=30px"), "اندازه‌ی آیکون SVG."],
         [c("caret=blue-8"), "رنگ مکان‌نما."],
         [c("accent=green-8"), "رنگ کنترل‌های بومی مثل چک‌باکس."],
         [c("bg=surface"), "توکن تم روشن/تاریک برای پس‌زمینه."],
-        [c("text-color=fg"), "توکن تم برای رنگ متن."],
+        [c("t-color=fg"), "توکن تم برای رنگ متن."],
         [c("border=line"), "توکن تم برای رنگ حاشیه."],
     ],
 )}
@@ -4257,8 +4546,8 @@ def page_reference():
         [c("mx= / my= / px= / py="), "فاصله‌ی افقی یا عمودی."],
         [c("gap= / gap-x= / gap-y="), "فاصله‌ی فلکس/گرید در هر دو محور یا یک محور."],
         [c("space-x= / space-y="), "فاصله بین فرزندان در یک محور."],
-        [c("radius="), "گردی گوشه‌ها."],
-        [c("radius-tl= / radius-tr= / radius-br= / radius-bl="), "گردی یک گوشه."],
+        [c("br="), "گردی گوشه‌ها."],
+        [c("br-tl= / br-tr= / br-br= / br-bl="), "گردی یک گوشه."],
         [c("top= / right= / bottom= / left="), "جای‌گذاری یک لبه."],
     ],
 )}
@@ -4275,10 +4564,10 @@ def page_reference():
         [c("outline=2px|dashed|blue-5"), "خط دور بیرونی."],
         [c("outline-width= / outline-style= / outline-color="), "اجزای مستقل خط دور."],
         [c("outline-offset=4px"), "فاصله‌ی خط دور از کادر."],
-        [c("shadow=0|2px|8px|rgba(0,0,0,.15)"), "سایه‌ی کامل با ترتیب CSS."],
-        [c("shadow=a;b"), "چند سایه با <code>;</code>؛ هر بخش یک لایه‌ی مستقل (کاما در خروجی)."],
-        [c("shadow-x= / shadow-y= / shadow-blur= / shadow-spread= / shadow-color="), "اجزای مستقل سایه."],
-        [c("text-shadow= / text-shadow-x/y/blur/color="), "سایه‌ی متن و همه‌ی اجزای آن."],
+        [c("sh=0|2px|8px|rgba(0,0,0,.15)"), "سایه‌ی کامل با ترتیب CSS."],
+        [c("sh=a;b"), "چند سایه با <code>;</code>؛ هر بخش یک لایه‌ی مستقل (کاما در خروجی)."],
+        [c("sh-x= / sh-y= / sh-blur= / sh-spread= / sh-color="), "اجزای مستقل سایه."],
+        [c("t-shadow= / t-shadow-x/y/blur/color="), "سایه‌ی متن و همه‌ی اجزای آن."],
         [c("ring=2px|blue-5"), "حلقه‌ی رنگی با box-shadow."],
         [c("ring-width= / ring-color="), "اجزای مستقل حلقه."],
         [c("divide= / divide-x= / divide-y="), "خط بین فرزندان."],
@@ -4289,19 +4578,19 @@ def page_reference():
 {table(
     ["سینتکس", "توضیح"],
     [
-        [c("text=700") + " / " + c("text=1.2rem") + " / " + c("text=bold"), "میان‌بر وزن، اندازه یا سبک متن."],
-        [c("text-size= / text-weight= / text-style="), "اندازه، وزن و سبک فونت."],
-        [c("text-font= / text-leading= / text-tracking="), "خانواده، ارتفاع خط و فاصله‌ی حروف."],
-        [c("text-align= / text-align-x= / text-align-y="), "تراز افقی و عمودی."],
-        [c("text-decoration=underline|dashed|teal-6|2px"), "خط زیر متن با نوع و رنگ."],
-        [c("text-decoration-line= / -style= / -color= / -thickness="), "اجزای مستقل تزئین متن."],
-        [c("text-underline= / text-underline-position= / -color= / -offset="), "کنترل خط زیر."],
-        [c("text-transform= / text-indent= / text-overflow="), "تبدیل حروف، تورفتگی و سرریز."],
-        [c("text-wrap= / text-break= / text-hyphens="), "شکست و شکستن خط."],
-        [c("text-column=2|16px"), "متن چندستونی."],
-        [c("text-column-count= / text-column-width="), "تعداد یا عرض ستون‌های متن."],
-        [c("text-truncate= / text-clamp="), "کوتاه‌سازی با سه‌نقطه یا محدودکردن خط."],
-        [c("text-select= / cursor= / opacity="), "انتخاب متن، شکل نشانگر و شفافیت."],
+        [c("t=700") + " / " + c("t=1.2rem") + " / " + c("t=bold"), "میان‌بر وزن، اندازه یا سبک متن."],
+        [c("t-size= / t-weight= / t-style="), "اندازه، وزن و سبک فونت."],
+        [c("t-font= / t-leading= / t-tracking="), "خانواده، ارتفاع خط و فاصله‌ی حروف."],
+        [c("t-align= / t-align-x= / t-align-y="), "تراز افقی و عمودی."],
+        [c("t-decoration=underline|dashed|teal-6|2px"), "خط زیر متن با نوع و رنگ."],
+        [c("t-decoration-line= / -style= / -color= / -thickness="), "اجزای مستقل تزئین متن."],
+        [c("t-underline= / t-underline-position= / -color= / -offset="), "کنترل خط زیر."],
+        [c("t-transform= / t-indent= / t-overflow="), "تبدیل حروف، تورفتگی و سرریز."],
+        [c("t-wrap= / t-break= / t-hyphens="), "شکست و شکستن خط."],
+        [c("t-column=2|16px"), "متن چندستونی."],
+        [c("t-column-count= / t-column-width="), "تعداد یا عرض ستون‌های متن."],
+        [c("t-truncate= / t-clamp="), "کوتاه‌سازی با سه‌نقطه یا محدودکردن خط."],
+        [c("t-select= / cursor= / opacity= / zoom="), "انتخاب متن، شکل نشانگر، شفافیت و بزرگ‌نمایی واقعی."],
         [c("list= / list-type= / list-img= / list-position="), "شورت‌هند لیست و اجزای نوع/تصویر/موقعیت نشانگر."],
     ],
 )}
@@ -4310,7 +4599,9 @@ def page_reference():
 {table(
     ["سینتکس", "توضیح"],
     [
-        [c("container=sm|md|lg|ul|uw|100%"), "ظرف وسط‌چین با عرض حداکثر."],
+        [c("container=sm|md|lg|ws|ul|uw|100%"), "ظرف وسط‌چین با عرض حداکثر."],
+        [c("response-scale=0.8|md:1"), "مقیاس ارث‌بری‌شونده‌ی اندازه‌ها در بریک‌پوینت‌ها."],
+        [c("no-rs=*"), "خارج‌کردن یک عنصر و زیرشاخه‌اش از response-scale."],
         [c("d=flex|grid|block|none"), "نوع نمایش."],
         [c("pos= / z= / overflow= / overflow-x= / overflow-y="), "موقعیت، لایه و سرریز."],
         [c("inset= / inset-x= / inset-y="), "فاصله از لبه‌ها."],
@@ -4347,7 +4638,7 @@ def page_reference():
     [
         [c("bg-gradient=linear|135deg|teal-4|blue-8"), "گرادیانت پس‌زمینه."],
         [c("bg-gradient=a;b"), "چند گرادیانت با <code>;</code>؛ لایه‌ها روی هم می‌نشینند."],
-        [c("text-gradient=linear|teal-4|blue-8"), "گرادیانت روی متن."],
+        [c("t-gradient=linear|teal-4|blue-8"), "گرادیانت روی متن."],
         [c("border-gradient=2px|linear|teal-4|blue-8"), "گرادیانت روی حاشیه."],
         [c("bg-img= / bg-img-url= / bg-img-size= / bg-img-pos="), "شورت‌هند تصویر پس‌زمینه و اجزای آدرس/اندازه/موقعیت."],
         [c("bg-img=a;b"), "چند تصویر پس‌زمینه با <code>;</code>؛ لایه‌ها روی هم می‌نشینند."],
@@ -4362,9 +4653,13 @@ def page_reference():
 {table(
     ["سینتکس", "توضیح"],
     [
-        [c("btn=blue-8") + " / " + c("btn-sm= / btn-lg= / btn-xl="), "دکمه‌ی آماده در اندازه‌های مختلف."],
-        [c("btn-glass= / btn-glass-sm="), "دکمه‌ی شیشه‌ای."],
+        [c("btn=blue-8") + " / " + c("btn-size=1.2rem"), "دکمه‌ی آماده و اندازه‌ی نسبی آن."],
+        [c("btn-glass= / btn-glass-1..10="), "دکمه‌ی شیشه‌ای با سطوح بلور."],
+        [c("btn-neu=1..10 / btn-neu-inset=1..10"), "دکمه‌ی نئومورفیک برجسته یا فرورفته."],
         [c("input-text= / input-area= / input-select="), "ورودی‌های متنی و انتخابی."],
+        [c("input-<kind>-size=1.2rem"), "اندازه‌ی نسبی همه‌ی کنترل‌های فرم."],
+        [c("input-<kind>-glass= / input-<kind>-glass-1..10="), "واریانت شیشه‌ای کنترل‌ها."],
+        [c("input-<kind>-neu= / input-<kind>-neu-inset="), "واریانت نئومورفیک کنترل‌ها."],
         [c("input-check= / input-radio= / input-switch= / input-range="), "کنترل‌های انتخاب و بازه."],
         [c("input-file= / input-color="), "ورودی فایل و رنگ."],
         [c("table= / table-strip= / table-hover= / table-border= / table-size="), "ظاهر جدول."],
@@ -4379,8 +4674,9 @@ def page_reference():
         [c("hover: / focus: / active: / visited:"), "حالت‌های تعامل."],
         [c("disabled: / checked: / focus-visible: / focus-within:"), "حالت‌های فرم و فوکوس."],
         [c("first: / last:"), "اولین یا آخرین فرزند."],
-        [c("sm: md: lg: ws: ul: uw:"), "بریک‌پوینت از آن عرض به بالا (xl/2k/4k نام مستعار قدیمی)."],
+        [c("sm: md: lg: ws: ul: uw:"), "بریک‌پوینت از آن عرض به بالا."],
         [c("max-sm: … max-uw:"), "بریک‌پوینت از آن عرض به پایین."],
+        [c("at-sm: … at-uw:"), "فقط باند دقیق همان بریک‌پوینت."],
         [c("dark: / light:"), "فقط زیر <code>data-theme=\"dark\"</code> یا <code>\"light\"</code> روی <code>&lt;html&gt;</code>."],
         [c("print: / motion-reduce:"), "چاپ یا کاهش انیمیشن."],
         [c("group-hover: / peer-checked:"), "حالت والد یا همسایه."],
@@ -4416,54 +4712,54 @@ def page_reference():
 # --------------------------------------------------------------------------
 def page_examples():
     card_demo = (
-        '<div class="bg=#fff border=1px border=slate-6 radius=12px '
-        'shadow=0|2px|8px|rgba(0,0,0,0.15) p=18px" style="max-width:320px">'
-        '<h3 class="text=navy text-size=18px m=0 mb=8px">کارت نمونه</h3>'
-        '<p class="text=slate-14 text-size=14px text-leading=1.6 m=0 mb=14px">'
+        '<div class="bg=#fff border=1px border=slate-6 br=12px '
+        'sh=0|2px|8px|rgba(0,0,0,0.15) p=18px" style="max-width:320px">'
+        '<h3 class="t=navy t-size=18px m=0 mb=8px">کارت نمونه</h3>'
+        '<p class="t=slate-14 t-size=14px t-leading=1.6 m=0 mb=14px">'
         "این یک کارت ساده با حاشیه، گوشه‌ی گرد و سایه‌ی نرم است.</p>"
-        '<button class="bg=blue-6 text=#fff border=none radius=8px px=18px py=10px hover:bg=blue-8">'
+        '<button class="bg=blue-6 t=#fff border=none br=8px px=18px py=10px hover:bg=blue-8">'
         "دکمه</button></div>"
     )
     card_code = (
-        '<div class="bg=#fff border=1px border=slate-6 radius=12px\n'
-        '     shadow=0|2px|8px|rgba(0,0,0,0.15) p=18px">\n'
-        '  <h3 class="text=navy text-size=18px m=0 mb=8px">کارت نمونه</h3>\n'
-        '  <p class="text=slate-14 text-size=14px text-leading=1.6 m=0 mb=14px">...</p>\n'
-        '  <button class="bg=blue-6 text=#fff border=none radius=8px\n'
+        '<div class="bg=#fff border=1px border=slate-6 br=12px\n'
+        '     sh=0|2px|8px|rgba(0,0,0,0.15) p=18px">\n'
+        '  <h3 class="t=navy t-size=18px m=0 mb=8px">کارت نمونه</h3>\n'
+        '  <p class="t=slate-14 t-size=14px t-leading=1.6 m=0 mb=14px">...</p>\n'
+        '  <button class="bg=blue-6 t=#fff border=none br=8px\n'
         '                 px=18px py=10px hover:bg=blue-8">دکمه</button>\n'
         "</div>"
     )
     nav_demo = (
-        '<div class="flex=row-between-center bg=slate-19 p=12px radius=8px">'
-        '<span class="text=#fff text-size=16px">برند</span>'
+        '<div class="flex=row-between-center bg=slate-19 p=12px br=8px">'
+        '<span class="t=#fff t-size=16px">برند</span>'
         '<div class="d=flex flex-items=center flex-gap=14px">'
-        '<a href="#" class="text=slate-4 text-size=14px hover:text=#fff">خانه</a>'
-        '<a href="#" class="text=slate-4 text-size=14px hover:text=#fff">مستندات</a>'
-        '<a href="#" class="text=slate-4 text-size=14px hover:text=#fff">تماس</a>'
+        '<a href="#" class="t=slate-4 t-size=14px hover:t=#fff">خانه</a>'
+        '<a href="#" class="t=slate-4 t-size=14px hover:t=#fff">مستندات</a>'
+        '<a href="#" class="t=slate-4 t-size=14px hover:t=#fff">تماس</a>'
         "</div></div>"
     )
     nav_code = (
-        '<div class="flex=row-between-center bg=slate-19 p=12px radius=8px">\n'
-        '  <span class="text=#fff text-size=16px">برند</span>\n'
+        '<div class="flex=row-between-center bg=slate-19 p=12px br=8px">\n'
+        '  <span class="t=#fff t-size=16px">برند</span>\n'
         '  <div class="d=flex flex-items=center flex-gap=14px">\n'
-        '    <a href="#" class="text=slate-4 text-size=14px hover:text=#fff">خانه</a>\n'
-        '    <a href="#" class="text=slate-4 text-size=14px hover:text=#fff">مستندات</a>\n'
-        '    <a href="#" class="text=slate-4 text-size=14px hover:text=#fff">تماس</a>\n'
+        '    <a href="#" class="t=slate-4 t-size=14px hover:t=#fff">خانه</a>\n'
+        '    <a href="#" class="t=slate-4 t-size=14px hover:t=#fff">مستندات</a>\n'
+        '    <a href="#" class="t=slate-4 t-size=14px hover:t=#fff">تماس</a>\n'
         '  </div>\n'
         "</div>"
     )
     hero_demo = (
-        '<div class="bg=navy-18 radius=12px p=28px" style="text-align:center">'
-        '<h2 class="text=#fff text-size=28px m=0 mb=8px">عنوان اصلی</h2>'
-        '<p class="text=slate-4 text-size=15px m=0 mb=16px">یک زیرعنوان کوتاه برای معرفی.</p>'
-        '<a href="#" class="d=inline-block bg=blue-6 text=#fff radius=8px px=18px py=10px hover:bg=blue-8">'
+        '<div class="bg=navy-18 br=12px p=28px" style="text-align:center">'
+        '<h2 class="t=#fff t-size=28px m=0 mb=8px">عنوان اصلی</h2>'
+        '<p class="t=slate-4 t-size=15px m=0 mb=16px">یک زیرعنوان کوتاه برای معرفی.</p>'
+        '<a href="#" class="d=inline-block bg=blue-6 t=#fff br=8px px=18px py=10px hover:bg=blue-8">'
         "شروع کنید</a></div>"
     )
     hero_code = (
-        '<div class="bg=navy-18 radius=12px p=28px" style="text-align:center">\n'
-        '  <h2 class="text=#fff text-size=28px m=0 mb=8px">عنوان اصلی</h2>\n'
-        '  <p class="text=slate-4 text-size=15px m=0 mb=16px">زیرعنوان کوتاه.</p>\n'
-        '  <a href="#" class="d=inline-block bg=blue-6 text=#fff radius=8px\n'
+        '<div class="bg=navy-18 br=12px p=28px" style="text-align:center">\n'
+        '  <h2 class="t=#fff t-size=28px m=0 mb=8px">عنوان اصلی</h2>\n'
+        '  <p class="t=slate-4 t-size=15px m=0 mb=16px">زیرعنوان کوتاه.</p>\n'
+        '  <a href="#" class="d=inline-block bg=blue-6 t=#fff br=8px\n'
         '     px=18px py=10px hover:bg=blue-8">شروع کنید</a>\n'
         "</div>"
     )
@@ -4479,41 +4775,41 @@ def page_examples():
 {h2("pricing", "ردیف سه‌ستونی")}
 {ex(
     '<div class="flex=row">\n'
-    '  <div class="col=4 bg=slate-1 border=1px border=slate-5 radius=8px p=14px">\n'
-    '    <h3 class="text-size=16px m=0 mb=6px">پایه</h3>\n'
-    '    <p class="text=slate-12 text-size=13px m=0">مناسب شروع</p>\n'
+    '  <div class="col=4 bg=slate-1 border=1px border=slate-5 br=8px p=14px">\n'
+    '    <h3 class="t-size=16px m=0 mb=6px">پایه</h3>\n'
+    '    <p class="t=slate-12 t-size=13px m=0">مناسب شروع</p>\n'
     '  </div>\n'
-    '  <div class="col=4 bg=blue-2 border=1px border=blue-6 radius=8px p=14px">\n'
-    '    <h3 class="text-size=16px m=0 mb=6px">حرفه‌ای</h3>\n'
-    '    <p class="text=slate-12 text-size=13px m=0">پرطرفدار</p>\n'
+    '  <div class="col=4 bg=blue-2 border=1px border=blue-6 br=8px p=14px">\n'
+    '    <h3 class="t-size=16px m=0 mb=6px">حرفه‌ای</h3>\n'
+    '    <p class="t=slate-12 t-size=13px m=0">پرطرفدار</p>\n'
     '  </div>\n'
-    '  <div class="col=4 bg=slate-1 border=1px border=slate-5 radius=8px p=14px">\n'
-    '    <h3 class="text-size=16px m=0 mb=6px">سازمانی</h3>\n'
-    '    <p class="text=slate-12 text-size=13px m=0">برای تیم‌ها</p>\n'
+    '  <div class="col=4 bg=slate-1 border=1px border=slate-5 br=8px p=14px">\n'
+    '    <h3 class="t-size=16px m=0 mb=6px">سازمانی</h3>\n'
+    '    <p class="t=slate-12 t-size=13px m=0">برای تیم‌ها</p>\n'
     '  </div>\n'
     '</div>',
     '<div class="flex=row">'
-    '<div class="col=4 bg=slate-1 border=1px border=slate-5 radius=8px p=14px">'
-    '<h3 class="text-size=16px m=0 mb=6px">پایه</h3><p class="text=slate-12 text-size=13px m=0">مناسب شروع</p></div>'
-    '<div class="col=4 bg=blue-2 border=1px border=blue-6 radius=8px p=14px">'
-    '<h3 class="text-size=16px m=0 mb=6px">حرفه‌ای</h3><p class="text=slate-12 text-size=13px m=0">پرطرفدار</p></div>'
-    '<div class="col=4 bg=slate-1 border=1px border=slate-5 radius=8px p=14px">'
-    '<h3 class="text-size=16px m=0 mb=6px">سازمانی</h3><p class="text=slate-12 text-size=13px m=0">برای تیم‌ها</p></div>'
+    '<div class="col=4 bg=slate-1 border=1px border=slate-5 br=8px p=14px">'
+    '<h3 class="t-size=16px m=0 mb=6px">پایه</h3><p class="t=slate-12 t-size=13px m=0">مناسب شروع</p></div>'
+    '<div class="col=4 bg=blue-2 border=1px border=blue-6 br=8px p=14px">'
+    '<h3 class="t-size=16px m=0 mb=6px">حرفه‌ای</h3><p class="t=slate-12 t-size=13px m=0">پرطرفدار</p></div>'
+    '<div class="col=4 bg=slate-1 border=1px border=slate-5 br=8px p=14px">'
+    '<h3 class="t-size=16px m=0 mb=6px">سازمانی</h3><p class="t=slate-12 t-size=13px m=0">برای تیم‌ها</p></div>'
     "</div>",
 )}
 {h2("form", "فرم ساده")}
 {ex(
-    '<div class="bg=slate-1 p=18px radius=8px" style="max-width:360px">\n'
-    '  <label class="d=block text-size=14px mb=6px">ایمیل</label>\n'
-    '  <input class="d=block w=100% p=10px radius=6px border=1px border=slate-8 mb=12px"\n'
+    '<div class="bg=slate-1 p=18px br=8px" style="max-width:360px">\n'
+    '  <label class="d=block t-size=14px mb=6px">ایمیل</label>\n'
+    '  <input class="d=block w=100% p=10px br=6px border=1px border=slate-8 mb=12px"\n'
     '         type="email" placeholder="you@example.com">\n'
-    '  <button class="bg=green-8 text=#fff border=none radius=6px px=16px py=9px\n'
+    '  <button class="bg=green-8 t=#fff border=none br=6px px=16px py=9px\n'
     '                  hover:bg=green-10">ارسال</button>\n'
     '</div>',
-    '<div class="bg=slate-1 p=18px radius=8px" style="max-width:360px">'
-    '<label class="d=block text-size=14px mb=6px">ایمیل</label>'
-    '<input class="d=block w=100% p=10px radius=6px border=1px border=slate-8 mb=12px" type="email" placeholder="you@example.com">'
-    '<button class="bg=green-8 text=#fff border=none radius=6px px=16px py=9px hover:bg=green-10">ارسال</button>'
+    '<div class="bg=slate-1 p=18px br=8px" style="max-width:360px">'
+    '<label class="d=block t-size=14px mb=6px">ایمیل</label>'
+    '<input class="d=block w=100% p=10px br=6px border=1px border=slate-8 mb=12px" type="email" placeholder="you@example.com">'
+    '<button class="bg=green-8 t=#fff border=none br=6px px=16px py=9px hover:bg=green-10">ارسال</button>'
     "</div>",
 )}
 {callout("tip", "این نمونه‌ها را کپی کنید و رنگ/فاصله‌ها را تغییر دهید. بهترین راه یادگیری QuickDesign همین دست‌کاری کردن مثال‌هاست.")}

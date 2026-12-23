@@ -110,5 +110,5 @@ def test_build_source_emits_css_for_nested_highlight(tmp_path):
         "def w():\n    code/py: print(1)\n\nsection:\n    callFunc:w\n",
         path=str(tmp_path / "page.ntg"),
     )
-    assert "async def page():" in generated
+    assert "def page(view):" in generated
     assert 'href=x.url("./ntg.css")' in generated

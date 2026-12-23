@@ -16,8 +16,10 @@ from .map import (
     border_gradient_body,
     button_body,
     button_glass_body,
+    button_neu_body,
     clip_body,
     clamp_body,
+    circle_body,
     columns_body,
     container_body,
     divide_body,
@@ -29,6 +31,7 @@ from .map import (
     flex_short_body,
     flex_wrap_body,
     filter_body,
+    glass_container_body,
     gradient_list_value,
     inset_axis_body,
     inset_body,
@@ -36,17 +39,27 @@ from .map import (
     isolate_body,
     list_body,
     list_img_body,
+    mask_body,
+    neu_container_body,
     object_body,
     placeholder_body,
+    popup_body,
     reader_body,
     ring_body,
+    rule_body,
+    rule_gradient_body,
     rotate_body,
     rotate_axis_body,
     scale_body,
+    SCALE_ENABLED,
+    scale_value,
     selection_body,
     shadow_body,
     skew_body,
     space_body,
+    svg_color_body,
+    svg_size_body,
+    svg_url_body,
     table_body,
     table_border_body,
     table_hover_body,
@@ -58,6 +71,7 @@ from .map import (
     text_short_body,
     text_shadow_body,
     text_underline_body,
+    transition_body,
     truncate_body,
     translate_body,
     valign_body,
@@ -74,7 +88,7 @@ from .maps.grid import (
 )
 from .maps.utilities import UTILITIES
 from .reset import inherit_body
-from .theme import THEME_TOKENS, resolve_color
+from .theme import resolve_color
 
 # Variants that become a pseudo-class appended to the selector.
 PSEUDO_VARIANTS = {
@@ -98,11 +112,71 @@ MEDIA_MIN = {
     "ws": 1280,
     "ul": 1536,
     "uw": 1920,
-    # Legacy aliases kept so older classes keep working.
-    "xl": 1280,
-    "2k": 1920,
-    "4k": 2560,
 }
+
+# Canonical breakpoints in ascending order. ``at-<name>`` uses the next
+# canonical width as its upper bound.
+CANONICAL_BREAKPOINTS = ("sm", "md", "lg", "ws", "ul", "uw")
+_CANONICAL_WIDTHS = tuple(MEDIA_MIN[name] for name in CANONICAL_BREAKPOINTS)
+
+
+def at_media_query(name: str) -> str:
+    """Media query for the exact band of a breakpoint (``at-sm``).
+
+    Uses ``min-width``/``max-width`` with a ``0.02px`` gap so fractional
+    device pixels never match two adjacent bands at once.
+    """
+    width = MEDIA_MIN[name]
+    next_width = next(
+        (value for value in _CANONICAL_WIDTHS if value > width), None
+    )
+    if next_width is None:
+        return f"(min-width:{width}px)"
+    upper = next_width - 0.02
+    return f"(min-width:{width}px) and (max-width:{upper:g}px)"
+
+
+_MEDIA_MIN_RE = re.compile(
+    r"@media\s*\(min-width:\s*([\d.]+)px\)"
+    r"(?:\s+and\s+\(max-width:\s*([\d.]+)px\))?"
+)
+_MEDIA_MAX_RE = re.compile(r"@media\s*\(max-width:\s*([\d.]+)px\)")
+
+
+def media_sort_key(rule: str):
+    """Sort key for a media rule, or None when the rule is not media-scoped.
+
+    Order: non-media first (returned as None), then min-width ascending,
+    max-width descending, exact ``at`` bands ascending, then other media
+    (``print``, ``prefers-reduced-motion``, ...) in source order.
+    """
+    match = _MEDIA_MIN_RE.search(rule)
+    if match:
+        min_width = float(match.group(1))
+        if match.group(2) is not None:
+            return (2, min_width)
+        return (0, min_width)
+    match = _MEDIA_MAX_RE.search(rule)
+    if match:
+        return (1, -float(match.group(1)))
+    if "@media" in rule:
+        return (3, 0.0)
+    return None
+
+
+def order_rules(rules):
+    """Put non-media rules first, then media rules sorted by breakpoint."""
+    plain = []
+    media = []
+    for index, rule in enumerate(rules):
+        key = media_sort_key(rule)
+        if key is None:
+            plain.append(rule)
+        else:
+            media.append((key, index, rule))
+    media.sort(key=lambda item: (item[0], item[1]))
+    return plain + [rule for _key, _index, rule in media]
+
 
 # Variants that append a pseudo-element.
 PSEUDO_ELEMENTS = {"before", "after", "placeholder"}
@@ -113,7 +187,7 @@ NEGATABLE_UTILITIES = {
     "top", "right", "bottom", "left", "inset", "inset-x", "inset-y",
     "translate", "rotate", "rotate-x", "rotate-y", "rotate-z",
     "skew", "scale", "z", "order", "flex-order",
-    "text-tracking", "text-word-spacing", "space-x", "space-y",
+    "t-tracking", "t-word-spacing", "space-x", "space-y",
 }
 
 # Kinds that provide a base skin/preset. Their rules are emitted before plain
@@ -128,9 +202,17 @@ BASE_COMPONENT_KINDS = {
     "table-size",
     "btn",
     "btn-glass",
+    "btn-neu",
+    "neu",
+    "glass",
+    "svg-url",
+    "svg-color",
+    "circle",
+    "popup",
     "container",
     "flex",
     "grid",
+    "font-face",
 }
 
 DIGIT_MAP = str.maketrans(
@@ -154,12 +236,11 @@ def normalize_calc(value: str) -> str:
 def has_unresolved_variable(value: str) -> bool:
     """True when a ``|`` part is an undefined ``@name`` variable.
 
-    ``@surface`` is accepted as an alias for the theme token ``surface``.
     Unknown variables are skipped instead of leaking ``@name`` into the CSS.
     """
     for part in value.split("|"):
         part = part.strip()
-        if part.startswith("@") and part[1:] not in THEME_TOKENS:
+        if part.startswith("@"):
             return True
     return False
 
@@ -180,6 +261,76 @@ SIZE_PROPS = {
     "min-height",
     "flex-basis",
 }
+
+
+RESPONSE_SCALE_VALUE_RE = re.compile(r"^\d+(?:\.\d+)?$")
+
+
+def _response_scale_rule(selector: str, value: str, important: bool = False):
+    """``response-scale=max-sm:0.7|max-md:0.85`` -> ``--qd-scale`` rules.
+
+    Each ``variant:factor`` part becomes a media query. A bare factor (no
+    ``:``) sets the base value. Min-width parts are emitted smallest first,
+    max-width parts largest first, and exact ``at-*`` bands ascending, so the
+    narrowest matching breakpoint wins.
+    """
+    entries = []
+    for part in (item.strip() for item in value.split("|") if item.strip()):
+        if ":" in part:
+            variant, raw = part.split(":", 1)
+            variant = variant.strip()
+            raw = raw.strip()
+        else:
+            variant, raw = None, part
+        if not RESPONSE_SCALE_VALUE_RE.match(raw):
+            return None
+        if variant is None:
+            entries.append((None, raw))
+        elif variant in MEDIA_MIN:
+            width = MEDIA_MIN[variant]
+            entries.append(
+                (f"(min-width:{width}px)", raw, width, "min")
+            )
+        elif variant.startswith("max-") and variant[4:] in MEDIA_MIN:
+            width = MEDIA_MIN[variant[4:]]
+            entries.append(
+                (f"(max-width:{width}px)", raw, width, "max")
+            )
+        elif variant.startswith("at-") and variant[3:] in MEDIA_MIN:
+            name = variant[3:]
+            width = MEDIA_MIN[name]
+            entries.append(
+                (at_media_query(name), raw, width, "at")
+            )
+        else:
+            return None
+    if not entries:
+        return None
+
+    def declaration(raw: str) -> str:
+        decl = f"--qd-scale:{raw};"
+        return _important(decl) if important else decl
+
+    rules = []
+    for media, raw, *_rest in entries:
+        if media is None:
+            rules.append(f"{selector}{{{declaration(raw)}}}")
+    mins = sorted(
+        (entry for entry in entries if len(entry) == 4 and entry[3] == "min"),
+        key=lambda entry: entry[2],
+    )
+    maxs = sorted(
+        (entry for entry in entries if len(entry) == 4 and entry[3] == "max"),
+        key=lambda entry: entry[2],
+        reverse=True,
+    )
+    ats = sorted(
+        (entry for entry in entries if len(entry) == 4 and entry[3] == "at"),
+        key=lambda entry: entry[2],
+    )
+    for media, raw, _width, _kind in mins + maxs + ats:
+        rules.append(f"@media {media}{{{selector}{{{declaration(raw)}}}}}")
+    return "".join(rules)
 
 
 def size_value(prop: str, value: str) -> str:
@@ -276,23 +427,45 @@ def resolve_body(utility: str, value: str):
     if spec is None:
         return None
     kind = spec[0]
+    if kind == "no-rs":
+        if value.strip() not in ("*", "all", "1"):
+            return None
+        return "--qd-scale:1;"
     if kind == "color":
         if utility == "bg" and value == "none":
             return "background-color:transparent;"
         return f"{spec[1]}:{resolve_color(value)};"
     if kind == "size":
-        if spec[1] == "font-family" and ";" in value:
-            families = [part.strip() for part in value.split(";") if part.strip()]
-            return f"font-family:{', '.join(families)};"
+        if spec[1] == "font-family":
+            families = [
+                part.strip().replace("_", " ")
+                for part in value.split(";")
+                if part.strip()
+            ]
+            if len(families) > 1:
+                return f"font-family:{', '.join(families)};"
+            value = families[0] if families else value
+            if "|" in value:
+                value = value.replace("|", " ")
+            return f"font-family:{value};"
         if "|" in value:
-            value = value.replace("|", " ")
-        return f"{spec[1]}:{size_value(spec[1], value)};"
+            parts = [
+                scale_value(size_value(spec[1], part.strip()))
+                for part in value.split("|")
+                if part.strip()
+            ]
+            value = " ".join(parts)
+        else:
+            value = scale_value(size_value(spec[1], value))
+        return f"{spec[1]}:{value};"
     if kind == "raw":
         return f"{spec[1]}:{value.replace('-', ' ')};"
     if kind == "shadow":
         return shadow_body(value)
     if kind == "multi":
-        return "".join(f"{prop}:{value};" for prop in spec[1])
+        return "".join(
+            f"{prop}:{scale_value(value)};" for prop in spec[1]
+        )
     if kind == "border":
         return border_body(value, spec[1])
     if kind == "border-prop":
@@ -301,6 +474,8 @@ def resolve_body(utility: str, value: str):
         for prop in props:
             if prop.endswith("-color"):
                 decls.append(f"{prop}:{resolve_color(value)};")
+            elif prop.endswith("-width"):
+                decls.append(f"{prop}:{scale_value(value)};")
             else:
                 decls.append(f"{prop}:{value};")
         return "".join(decls)
@@ -308,6 +483,8 @@ def resolve_body(utility: str, value: str):
         var, composed = spec[1], spec[2]
         if var.endswith("-color"):
             value = resolve_color(value)
+        else:
+            value = scale_value(value)
         return f"{var}:{value};{composed}"
     if kind == "flex-dir":
         return flex_dir_body(value)
@@ -391,11 +568,31 @@ def resolve_body(utility: str, value: str):
     if kind == "backdrop-filter":
         return backdrop_filter_body(value)
     if kind == "btn":
-        return button_body(value, spec[1])
+        return button_body(value)
     if kind == "btn-glass":
         return button_glass_body(value, spec[1])
+    if kind == "btn-neu":
+        return button_neu_body(value, spec[1])
+    if kind == "neu":
+        return neu_container_body(value, spec[1])
+    if kind == "glass":
+        return glass_container_body(value)
+    if kind == "mask":
+        return mask_body(value)
+    if kind == "svg-url":
+        return svg_url_body(value)
+    if kind == "svg-color":
+        return svg_color_body(value)
+    if kind == "svg-size":
+        return svg_size_body(value)
     if kind.startswith("input-"):
         return input_body(kind, value, spec[1])
+    if kind == "circle":
+        return circle_body(value)
+    if kind == "popup":
+        return popup_body(value)
+    if kind == "transition":
+        return transition_body(value)
     if kind == "inset":
         return inset_body(value)
     if kind == "inset-axis":
@@ -410,6 +607,10 @@ def resolve_body(utility: str, value: str):
         return divide_body(spec[1], value)
     if kind == "ring":
         return ring_body(value)
+    if kind == "rule":
+        return rule_body(spec[1], value)
+    if kind == "rule-gradient":
+        return rule_gradient_body(spec[1], value)
     if kind == "border-spacing":
         return border_spacing_body(value)
     if kind == "space":
@@ -451,10 +652,30 @@ def resolve_body(utility: str, value: str):
     return None
 
 
+def font_face_rule(value: str):
+    """``font-face=Family|/path/font.woff2[|weight|style]`` -> ``@font-face``."""
+    parts = [part.strip() for part in value.split("|") if part.strip()]
+    if len(parts) < 2:
+        return None
+    family = parts[0].replace("_", " ")
+    src = parts[1]
+    decls = [
+        f"font-family:{family}",
+        f'src:url("{src}")',
+    ]
+    if len(parts) > 2:
+        decls.append(f"font-weight:{parts[2]}")
+    if len(parts) > 3:
+        decls.append(f"font-style:{parts[3]}")
+    decls.append("font-display:swap")
+    return "@font-face{" + ";".join(decls) + ";}"
+
+
 def build_rule(
     token: str,
     selector_override: str | None = None,
     selector_token: str | None = None,
+    scale: bool = False,
 ):
     """Build one CSS rule for a class token, or None if it cannot be resolved.
 
@@ -496,7 +717,20 @@ def build_rule(
     value = normalize_calc(value)
     if has_unresolved_variable(value):
         return None
-    body = resolve_body(utility, value)
+    if utility == "response-scale":
+        if variants:
+            return None
+        selector = selector_override or (
+            "." + css_escape(selector_token or token)
+        )
+        return _response_scale_rule(selector, value, important)
+    if utility == "font-face":
+        return font_face_rule(value)
+    scale_token = SCALE_ENABLED.set(scale)
+    try:
+        body = resolve_body(utility, value)
+    finally:
+        SCALE_ENABLED.reset(scale_token)
     if not body:
         return None
 
@@ -516,6 +750,8 @@ def build_rule(
             media = f"(min-width:{MEDIA_MIN[variant]}px)"
         elif variant.startswith("max-") and variant[4:] in MEDIA_MIN:
             media = f"(max-width:{MEDIA_MIN[variant[4:]]}px)"
+        elif variant.startswith("at-") and variant[3:] in MEDIA_MIN:
+            media = at_media_query(variant[3:])
         elif variant == "dark":
             theme = "dark"
         elif variant == "light":
@@ -607,6 +843,16 @@ def is_base_component(token: str) -> bool:
     return kind in BASE_COMPONENT_KINDS or kind.startswith("input-")
 
 
+def is_response_scale_token(token: str) -> bool:
+    """True when a class token is the ``response-scale`` control utility."""
+    if "=" not in token:
+        return False
+    utility = token.split("=", 1)[0].split(":")[-1].strip()
+    if utility.endswith("!"):
+        utility = utility[:-1].strip()
+    return utility == "response-scale"
+
+
 def generate_css(classes):
     """Return de-duplicated CSS rules in two layers.
 
@@ -621,11 +867,12 @@ def generate_css(classes):
     base_rules = []
     util_rules = []
     seen = set()
+    scale = any(is_response_scale_token(token) for token in classes)
     for token in classes:
-        rule = build_rule(token)
+        rule = build_rule(token, scale=scale)
         if rule is None or rule in seen:
             continue
         seen.add(rule)
         target = base_rules if is_base_component(token) else util_rules
         target.append(rule)
-    return base_rules + util_rules
+    return order_rules(base_rules) + order_rules(util_rules)

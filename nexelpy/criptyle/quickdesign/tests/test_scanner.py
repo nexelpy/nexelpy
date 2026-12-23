@@ -34,6 +34,16 @@ class ScannerTests(unittest.TestCase):
     def test_scan_source_syntax_error(self):
         self.assertEqual(scanner.scan_source("def (", "bad.py"), ([], {}, {}, {}))
 
+    def test_attribute_class_assignments(self):
+        source = (
+            'x.bodyTag.attribute["class"] = "bg=slate-8 t-font=Verdana"\n'
+            'x.htmlTag.attribute["Class"] = "p=1rem"\n'
+            'x.bodyTag.attribute["data-x"] = "ignored=1"\n'
+            'x.bodyTag.attribute["class"] += " mt=1rem"\n'
+        )
+        tokens = scanner.extract_classes_from_source(source)
+        self.assertEqual(tokens, ["bg=slate-8", "t-font=Verdana", "p=1rem"])
+
     def test_annassign_and_non_literal_tables(self):
         source = (
             "__QDvar__: dict = {'@a': '1px'}\n"
